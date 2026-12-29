@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quedas de energia em Manaus</title>
+<meta name="claude:search" content="Painel escuro e animado sobre as quedas de energia em Manaus: relevo 3D por hora do dia, regiões em 3D, piores temporais, dez anos semana a semana em barras 3D, ranking em pontos e efeito da chuva. Dados abertos da ANEEL e clima. Também chamado de dashboard 3D ou painel de dados.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Por que a luz cai tanto em Manaus: dez anos de interrupções da ANEEL cruzados com clima. Engenharia de dados, ML e validação em Python + DuckDB.">
+<meta property="og:title" content="Quedas de energia em Manaus">
+<meta property="og:description" content="Dez anos de interrupções da ANEEL cruzados com chuva, rajada e queimadas. Painel interativo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--card:#0d0e11;--line:#1b1d21;--ink:#eeece8;--mute:#96948e;--dim:#5b5a56;
+  --clima:#3d9ee8;--outras:#ec6a48;--r:22px;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-25vh -15vw auto auto;width:75vw;height:75vh;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(61,158,232,.2),transparent 70%),radial-gradient(closest-side at 75% 65%,rgba(236,106,72,.13),transparent 75%)}
+.grain::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main{position:relative;max-width:1240px;margin:0 auto;padding:clamp(14px,2.5vw,28px) max(16px,2.5vw) 40px}
+h1,h2,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.03;margin:0;font-weight:700}
+h2{font-size:20px;line-height:1.25;margin:0;font-weight:600}
+p{margin:0}
+.sub{color:var(--mute);font-size:13px;margin-top:3px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2vw,22px);position:relative;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(61,158,232,.11),transparent 60%)}
+.card:hover::before{opacity:1}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+@media(max-width:960px){.s8,.s7,.s6,.s5{grid-column:span 12}.s4{grid-column:span 6}}
+@media(max-width:640px){.s4{grid-column:span 12}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.chip{flex:none;font:600 13px var(--mono);padding:5px 10px;border-radius:999px;background:rgba(61,158,232,.12);color:#9fd2fb;border:1px solid rgba(61,158,232,.25)}
+.chip.c{background:rgba(236,106,72,.12);color:#ffb39e;border-color:rgba(236,106,72,.28)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;min-height:min(62vh,500px);
+  background:radial-gradient(110% 90% at 88% 10%,rgba(61,158,232,.5),transparent 55%),radial-gradient(80% 80% at 100% 100%,rgba(236,106,72,.45),transparent 60%),#0b0c0f}
+.hero .txt{padding:clamp(22px,3.4vw,42px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.hero .lede{color:#cfccc6;margin-top:14px;max-width:44ch;font-size:16px}
+.hero canvas{width:100%;height:100%;min-height:300px;display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero canvas{height:300px}}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{background:rgba(7,8,10,.55);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.fig .num{font:700 clamp(22px,2.8vw,34px)/1 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.fig small{display:block;color:var(--mute);font-size:12px;margin-top:6px;line-height:1.3}
+.fig.hot .num{color:#ffb39e}
+/* 3D */
+.stage{position:relative;height:clamp(300px,34vw,430px);margin:4px -10px -6px;touch-action:pan-y;cursor:grab}
+.stage.sm{height:clamp(270px,26vw,320px)}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,#000 72%,transparent 100%)}
+.lb{position:absolute;left:0;top:0;font:11px var(--mono);color:#8e9097;pointer-events:none;white-space:nowrap;will-change:transform}
+.lb.on{color:var(--ink);font-weight:700}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:20px}
+/* ranking em pontos */
+.rank{display:grid;gap:5px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:13px;border-radius:8px;padding:1px 4px;transition:opacity .25s,background .25s}
+.rank:hover .row{opacity:.35}.rank .row:hover{opacity:1;background:rgba(255,255,255,.04)}
+.row .n{color:#d6d3cd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{text-align:right;font:500 13px var(--mono)}
+.dots{display:flex;flex-wrap:wrap;gap:2px}
+.dots b{width:5px;height:5px;border-radius:50%;background:var(--outras)}
+.dots b.c{background:var(--clima)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}.dots b{width:4px;height:4px}}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mute);font:11px var(--mono)}
+/* teto */
+.big{font:700 clamp(44px,5.5vw,68px)/.95 var(--mono);letter-spacing:-.06em;margin-top:14px}
+.big small{font-size:.4em;color:var(--mute);letter-spacing:0}
+.g100{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:16px 0 8px}
+.g100 b{aspect-ratio:1;border-radius:50%;background:#202227}
+.g100 b.on{background:var(--clima)}
+/* causas */
+.bars{display:grid;gap:7px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13px;transition:opacity .25s}
+.bars:hover .bar{opacity:.4}.bars .bar:hover{opacity:1}
+.bar .t{height:8px;border-radius:4px;background:#1a1b1f;overflow:hidden}
+.bar .t span{display:block;height:100%;border-radius:4px;background:#5d5c58;transform-origin:left}
+.bar .t span.c{background:var(--clima)}
+.bar .v{text-align:right;font:500 13px var(--mono)}
+/* calendário + temporal */
+.calwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:12px}
+@media(max-width:860px){.calwrap{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;overflow-x:auto;padding:2px}
+.cal b{width:100%;min-width:7px;aspect-ratio:1;border-radius:50%;transition:transform .15s}
+.cal b:hover{transform:scale(1.8)}
+.storm{padding:16px;border-radius:16px;background:radial-gradient(90% 120% at 100% 100%,rgba(61,158,232,.28),transparent 60%),#121316;position:relative}
+.storm h3{margin:0 0 10px;font:600 15px "Inter Tight",sans-serif}
+.vs{display:grid;gap:9px}
+.m{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:12px;color:var(--mute)}
+.m .t{height:9px;border-radius:5px;background:#1d1f23;overflow:hidden}
+.m .t span{display:block;height:100%;border-radius:5px;transform-origin:left}
+.m .v{text-align:right;color:var(--ink);font:500 12px var(--mono)}
+/* bastidores */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st .num{font:700 clamp(22px,2.4vw,30px)/1.05 var(--mono);letter-spacing:-.04em}
+.st small{display:block;color:var(--mute);font-size:12px;margin-top:4px;line-height:1.35}
+.st .num s{color:#ff9a7e;text-decoration-thickness:2px;font-size:.62em}
+details{margin-top:10px;color:var(--mute);font-size:13px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--clima);outline-offset:2px;border-radius:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;z-index:9;pointer-events:none;background:rgba(18,19,22,.92);backdrop-filter:blur(8px);border:1px solid #2a2c31;border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.45;max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tip.on{opacity:1;transform:none}
+#tip b{font-weight:600;color:var(--ink)}
+#tip .n{font-family:var(--mono);color:var(--ink)}
+footer{color:var(--mute);font-size:12px;margin-top:18px;line-height:1.6}
+footer a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--clima);outline-offset:3px;border-radius:4px}
+::selection{background:rgba(61,158,232,.35);color:#fff}
+/* barra do projeto */
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 4px 14px;font-size:13px;color:var(--mute)}
+.bar-top b{color:var(--ink);font:600 14px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.bar-top nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar-top nav a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.bar-top nav a:hover{border-color:#34373d;background:#121318}
+.bar-top svg{width:15px;height:15px;flex:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="bar-top">
+  <span><b>Quedas de energia em Manaus</b> · ANEEL + clima, 2017–2026</span>
+  <nav aria-label="Projeto">
+    <a href="https://github.com/GregNewze/manaus-power-outages#readme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/></svg>Como foi feito</a>
+    <a href="https://github.com/GregNewze/manaus-power-outages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Código no GitHub</a>
+  </nav>
+</header>
+<div class="bento">
+
+  <section class="card hero grain s12">
+    <div class="txt">
+      <div>
+        <h1>Em João Paulo, a luz ficou 56,7 horas fora em 2025</h1>
+        <p class="lede">Seis vezes a média do Brasil. E quase metade vem de temporal.</p>
+      </div>
+      <div class="figs">
+        <div class="fig hot"><div class="num" data-n="56.7" data-d="1" data-u=" h">56,7 h</div><small>João Paulo</small></div>
+        <div class="fig"><div class="num" id="decMao" data-d="1" data-u=" h"></div><small>Manaus, média</small></div>
+        <div class="fig"><div class="num" data-n="9.3" data-d="1" data-u=" h">9,3 h</div><small>Brasil, média</small></div>
+      </div>
+    </div>
+    <canvas id="stipple" role="img" aria-label="Ilustração pontilhada de um poste sob uma nuvem de tempestade com raio"></canvas>
+  </section>
+
+  <section class="card s7">
+    <div class="top"><div><h2>A tempestade chega à tarde</h2><p class="sub">Luz perdida por clima, por hora e região · 2021–2026</p></div><span class="chip">pico 14 h</span></div>
+    <div class="stage" id="c-ridge"><canvas role="img" aria-label="Cristas 3D por região e hora do dia; picos à tarde"></canvas></div>
+  </section>
+
+  <section class="card s5">
+    <div class="top"><div><h2>Horas sem luz em 2025</h2><p class="sub">DEC oficial · 1 ponto = 1 hora</p></div></div>
+    <div class="key"><span><i style="background:var(--clima)"></i>clima</span><span><i style="background:var(--outras)"></i>demais causas</span></div>
+    <div class="rank" id="rank"></div>
+    <details><summary>Tabela</summary><div class="scroll"><table id="tab"></table></div></details>
+  </section>
+
+  <section class="card s4">
+    <div class="top"><div><h2>João Paulo destoa</h2><p class="sub">Altura: horas sem luz · chão: quedas × % clima</p></div></div>
+    <div class="stage sm" id="c-pin"><canvas role="img" aria-label="Pinos 3D: cada região é uma esfera; João Paulo é a mais alta"></canvas></div>
+  </section>
+
+  <section class="card s4">
+    <div class="top"><div><h2>Os piores temporais</h2><p class="sub">120 piores dias · chuva × rajada (INMET)</p></div></div>
+    <div class="stage sm" id="c-bolha"><canvas role="img" aria-label="Esferas 3D dos piores dias por clima"></canvas></div>
+  </section>
+
+  <section class="card s4">
+    <div class="top"><div><h2>Chuva forte, 9× mais quedas</h2><p class="sub">Mediana de luz perdida por clima, por faixa de chuva</p></div></div>
+    <svg id="chuva" height="300"></svg>
+  </section>
+
+  <section class="card s8">
+    <div class="top"><div><h2>Dez anos, semana a semana</h2><p class="sub">2017 ao fundo, 2026 na frente · altura = luz perdida</p></div><span class="chip c" id="chip25"></span></div>
+    <div class="stage" id="c-hist"><canvas role="img" aria-label="Barras 3D: luz perdida por semana, 2017 a 2026"></canvas></div>
+  </section>
+
+  <section class="card s4 grain" style="background:radial-gradient(90% 70% at 100% 0%,rgba(61,158,232,.3),transparent 60%),var(--card)">
+    <h2>O teto vem do céu</h2>
+    <p class="sub">Dias de chuva forte que a previsão da véspera viu chegando</p>
+    <div class="big"><span id="teto" data-d="0">–</span><small> de 100</small></div>
+    <div class="g100" id="g100"></div>
+    <p class="sub">Nenhum modelo antecipa o temporal que a previsão do tempo não viu.</p>
+  </section>
+
+  <section class="card s6">
+    <div class="top"><div><h2>Temporal às 14 h, manutenção às 9 h</h2><p class="sub">Luz perdida pela hora em que a queda começou</p></div></div>
+    <div class="key"><span><i style="background:var(--clima)"></i>clima</span><span><i style="background:var(--outras)"></i>demais</span></div>
+    <svg id="horas" height="250"></svg>
+  </section>
+
+  <section class="card s6">
+    <div class="top"><div><h2>O que derruba a rede</h2><p class="sub">Parte da luz perdida por causa · 2021–2026</p></div></div>
+    <div class="bars" id="causas"></div>
+  </section>
+
+  <section class="card s12">
+    <div class="top"><div><h2>2025, dia a dia</h2><p class="sub">Cada ponto é um dia · mais claro = mais luz perdida</p></div></div>
+    <div class="calwrap">
+      <div class="cal" id="cal"></div>
+      <div class="storm grain">
+        <h3>7 de dezembro: o temporal que a grade não viu</h3>
+        <div class="vs" id="vs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card s12">
+    <div class="strip" id="strip"></div>
+  </section>
+
+</div>
+<footer>
+  ANEEL Dados Abertos · INMET (A101) · Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · ERA5/Copernicus · Brasil 2025: ANEEL via <a href="https://eixos.com.br/energia-eletrica/consumidores-ficaram-93-horas-em-media-sem-energia-em-2025-diz-aneel-reducao-e-de-92-porcento/">eixos</a>.
+  Luz perdida = consumidores afetados × horas. Dados até out/2026. <span id="gerado"></span>
+</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="dados.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const D = window.DADOS;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, n = 0) => Number(x).toLocaleString('pt-BR', {minimumFractionDigits: n, maximumFractionDigits: n});
+const dataBR = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', {day: 'numeric', month: 'short', year: 'numeric'});
+const NS = 'http://www.w3.org/2000/svg';
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = window.gsap && !reduz ? window.gsap : null;
+if (G && window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
+if (G) G.ticker.lagSmoothing(0);
+
+/* roda fn quando o elemento entra na tela (uma vez) */
+function aoVer(el, fn) {
+  if (!G || !window.ScrollTrigger) { fn(); return; }
+  ScrollTrigger.create({trigger: el, start: 'top 92%', once: true, onEnter: fn});
+}
+
+/* tooltip + luz que segue o mouse nos cartões */
+const tip = $('tip');
+function mostrar(html, x, y) {
+  tip.innerHTML = html; tip.classList.add('on');
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 14) + 'px';
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+}
+const esconder = () => tip.classList.remove('on');
+document.addEventListener('pointermove', e => {
+  const card = e.target.closest && e.target.closest('.card');
+  if (card) { const b = card.getBoundingClientRect(); card.style.setProperty('--mx', (e.clientX - b.left) + 'px'); card.style.setProperty('--my', (e.clientY - b.top) + 'px'); }
+  if (e.target.closest && e.target.closest('.stage')) return;
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  t ? mostrar(t.getAttribute('data-tip'), e.clientX, e.clientY) : esconder();
+});
+
+/* números que contam */
+function contar(el) {
+  const alvo = +el.dataset.n, d = +(el.dataset.d || 0), u = el.dataset.u || '';
+  const put = v => { el.textContent = fmt(v, d) + u; };
+  if (!G) { put(alvo); return; }
+  const o = {v: 0}; G.to(o, {v: alvo, duration: 1.4, ease: 'power2.out', onUpdate: () => put(o.v)});
+}
+
+/* ---------- hero ---------- */
+const decAno = Object.fromEntries(D.dec_manaus.map(d => [d.ano, d.dec]));
+$('decMao').dataset.n = decAno[2025];
+document.querySelectorAll('.fig .num').forEach(contar);
+if (G) G.from('.hero h1, .hero .lede, .fig', {y: 18, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out'});
+
+/* ---------- ranking em pontos ---------- */
+$('rank').innerHTML = D.regioes.map(r => {
+  const n = Math.round(r.dec), c = Math.round(n * r.clima / 100);
+  const t = `<b>${esc(r.nome)}</b><br><span class="n">${fmt(r.dec, 1)} h</span> sem luz · <span class="n">${fmt(r.fec, 1)}</span> quedas<br><span class="n">${fmt(r.clima)}%</span> por clima`;
+  return `<div class="row" data-tip="${esc(t)}"><span class="n">${esc(r.nome)}</span><span class="dots">${Array.from({length: n}, (_, i) => `<b${i < c ? ' class="c"' : ''}></b>`).join('')}</span><span class="v">${fmt(r.dec, 1)}</span></div>`;
+}).join('');
+$('tab').innerHTML = '<tr><th>Região</th><th>DEC (h)</th><th>FEC</th><th>% clima</th></tr>' +
+  D.regioes.map(r => `<tr><td>${esc(r.nome)}</td><td>${fmt(r.dec, 1)}</td><td>${fmt(r.fec, 1)}</td><td>${fmt(r.clima)}</td></tr>`).join('');
+aoVer($('rank'), () => G && G.from('#rank .dots b', {scale: 0, opacity: 0, duration: .35, ease: 'back.out(3)', stagger: {each: .0016}}));
+
+/* ---------- teto ---------- */
+const pct = D.pipeline.vespera_pega_chuva_forte_pct;
+$('teto').dataset.n = pct; $('teto').textContent = pct;
+$('g100').innerHTML = Array.from({length: 100}, (_, i) => `<b${i < pct ? ' class="on"' : ''}></b>`).join('');
+aoVer($('g100'), () => { contar($('teto')); if (G) G.from('#g100 b.on', {scale: 0, duration: .4, ease: 'back.out(3)', stagger: .018}); });
+
+/* ---------- causas ---------- */
+const NOME_CAUSA = {equipamento: 'Equipamento', vegetacao: 'Árvore', nao_identificada: 'Não identificada', programada: 'Programada',
+  manutencao_emergencial: 'Manutenção urgente', descarga_atmosferica: 'Raio', vento: 'Vento', sobrecarga: 'Sobrecarga'};
+const CLIMA = new Set(['vegetacao', 'descarga_atmosferica', 'vento']);
+const top = D.causas.filter(c => NOME_CAUSA[c.cat]);
+const resto = D.causas.filter(c => !NOME_CAUSA[c.cat]).reduce((s, c) => s + c.pct, 0);
+const lc = [...top.map(c => [NOME_CAUSA[c.cat], c.pct, CLIMA.has(c.cat)]), ['Outras', resto, false]];
+const maxC = Math.max(...lc.map(l => l[1]));
+$('causas').innerHTML = lc.map(([n, v, c]) =>
+  `<div class="bar"><span>${n}</span><span class="t"><span class="${c ? 'c' : ''}" style="width:${(100 * v / maxC).toFixed(1)}%"></span></span><span class="v">${fmt(v, 1)}%</span></div>`).join('');
+aoVer($('causas'), () => G && G.from('#causas .t span', {scaleX: 0, duration: .9, ease: 'power3.out', stagger: .05}));
+
+/* ---------- calendário + temporal ---------- */
+const maxD = Math.max(...D.dias_2025.map(d => d.ch));
+const pad = new Date(D.dias_2025[0].d + 'T12:00').getDay();
+$('cal').innerHTML = Array.from({length: pad}, () => '<b style="visibility:hidden"></b>').join('') + D.dias_2025.map(d => {
+  const k = Math.sqrt(d.ch / maxD);
+  const t = `<b>${dataBR(d.d)}</b><br><span class="n">${fmt(d.ch)} mil</span> consumidor×hora<br>chuva <span class="n">${fmt(d.chuva)} mm</span>`;
+  return `<b class="dia" data-tip="${esc(t)}" style="background:rgba(61,158,232,${(0.1 + 0.9 * k).toFixed(2)});${k > .55 ? 'box-shadow:0 0 7px rgba(61,158,232,.85)' : ''}"></b>`;
+}).join('');
+aoVer($('cal'), () => G && G.from('#cal .dia', {scale: 0, opacity: 0, duration: .3, ease: 'power2.out', stagger: {each: .0025}}));
+const T = D.temporal;
+const mx = (a, b) => Math.max(a, b) || 1;
+$('vs').innerHTML = [
+  ['Chuva', 'estação', T.inmet_mm, mx(T.inmet_mm, T.era5_mm), 'mm', 'var(--clima)'],
+  ['', 'ERA5', T.era5_mm, mx(T.inmet_mm, T.era5_mm), 'mm', '#2c5a82'],
+  ['Rajada', 'estação', T.inmet_rajada_kmh, mx(T.inmet_rajada_kmh, T.era5_rajada_kmh), 'km/h', 'var(--clima)'],
+  ['', 'ERA5', T.era5_rajada_kmh, mx(T.inmet_rajada_kmh, T.era5_rajada_kmh), 'km/h', '#2c5a82'],
+].map(([g, n, v, m, u, c]) => `<div class="m"><span>${g ? '<b style="color:var(--ink);font-weight:600">' + g + '</b><br>' : ''}${n}</span><span class="t"><span style="width:${(100 * v / m).toFixed(0)}%;background:${c}"></span></span><span class="v">${fmt(v)} ${u}</span></div>`).join('') +
+  `<p class="sub" style="margin-top:4px">${fmt(T.ch_mil)} mil horas perdidas em 2 dias, ${fmt(T.arvore_vento_pct)}% por árvore e vento.</p>`;
+aoVer($('vs'), () => G && G.from('#vs .t span', {scaleX: 0, duration: 1, ease: 'power3.out', stagger: .12}));
+
+/* ---------- bastidores ---------- */
+const P = D.pipeline;
+$('strip').innerHTML = [
+  [`${fmt(P.aneel_2025_distintas / 1e6, 1)} mi <s>${fmt(P.aneel_2025_brutas / 1e6, 1)}</s>`, 'A ANEEL publicou 2025 em dobro. Achamos e corrigimos.'],
+  [`${P.validacao_ok}/${P.validacao_n}`, 'região×ano batendo com o DEC oficial (±2%)'],
+  [fmt(P.linhas_regiao_hora), 'linhas região × hora, de ' + fmt(P.interrupcoes) + ' interrupções'],
+  [`${P.testes} testes`, 'Python + DuckDB; torneio de modelos no MLflow'],
+].map(([n, s]) => `<div class="st"><div class="num">${n}</div><small>${s}</small></div>`).join('');
+aoVer($('strip'), () => G && G.from('.st', {y: 14, opacity: 0, duration: .6, stagger: .08, ease: 'power3.out'}));
+$('gerado').textContent = 'Gerado em ' + new Date(D.gerado_em).toLocaleDateString('pt-BR') + '.';
+
+/* ---------- SVG 2D ---------- */
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const limpar = svg => { while (svg.firstChild) svg.removeChild(svg.firstChild); };
+const animado = new Set();
+
+function drawChuva() {
+  const svg = $('chuva'); limpar(svg);
+  const W = svg.clientWidth, H = 300, bot = 40, n = D.chuva.length, cell = 9, step = 12;
+  const max = Math.max(...D.chuva.map(c => c.mediana)), colW = W / n, perRow = Math.max(3, Math.floor((colW - 14) / step));
+  const unit = Math.ceil(max / (perRow * Math.floor((H - 30 - bot) / step)) / 100) * 100;
+  const curtos = ['< 5 mm', '5–20', '20–50', '> 50 mm'];
+  D.chuva.forEach((c, i) => {
+    const k = Math.round(c.mediana / unit), x0 = i * colW + (colW - perRow * step) / 2;
+    const g = el('g', {'data-tip': `<b>${c.faixa}</b><br>mediana <span class="n">${fmt(c.mediana)}</span><br>10% piores: <span class="n">${fmt(c.p90)}</span><br><span class="n">${fmt(c.dias)}</span> dias`}, svg);
+    el('rect', {x: i * colW, y: 0, width: colW, height: H, fill: 'transparent'}, g);
+    for (let j = 0; j < k; j++) {
+      const r = Math.floor(j / perRow), q = j % perRow;
+      el('circle', {class: 'cd', cx: x0 + q * step + cell / 2, cy: H - bot - r * step - cell / 2, r: cell / 2, fill: 'var(--clima)', opacity: (0.4 + 0.6 * i / (n - 1)).toFixed(2)}, g);
+    }
+    el('text', {x: i * colW + colW / 2, y: H - bot - Math.ceil(k / perRow) * step - 8, 'text-anchor': 'middle', style: 'fill:var(--ink);font-weight:700'}, g).textContent = fmt(c.mediana);
+    el('text', {x: i * colW + colW / 2, y: H - bot + 18, 'text-anchor': 'middle'}, g).textContent = colW < 110 ? curtos[i] : c.faixa;
+  });
+  if (!animado.has('chuva')) { animado.add('chuva'); aoVer(svg, () => G && G.from('#chuva .cd', {attr: {r: 0}, duration: .35, ease: 'back.out(3)', stagger: .008})); }
+}
+
+function drawHoras() {
+  const svg = $('horas'); limpar(svg);
+  const W = svg.clientWidth, H = 250, l = 30, r = 8, t = 24, b = 24;
+  const max = Math.max(...D.hora_cidade.flatMap(h => [h.clima, h.outras]));
+  const x = h => l + (W - l - r) * h / 23, y = v => t + (H - t - b) * (1 - v / max);
+  [0, 3, 6, 9].filter(v => v <= max).forEach(v => {
+    el('line', {x1: l, x2: W - r, y1: y(v), y2: y(v), stroke: '#1b1d21'}, svg);
+    el('text', {x: l - 6, y: y(v) + 4, 'text-anchor': 'end'}, svg).textContent = v + '%';
+  });
+  [0, 6, 12, 18, 23].forEach(h => el('text', {x: x(h), y: H - 6, 'text-anchor': 'middle'}, svg).textContent = h + 'h');
+  const defs = el('defs', {}, svg);
+  for (const [k, cor, id] of [['outras', '#ec6a48', 'go'], ['clima', '#3d9ee8', 'gc']]) {
+    const gr = el('linearGradient', {id, x1: 0, x2: 0, y1: 0, y2: 1}, defs);
+    el('stop', {offset: 0, 'stop-color': cor, 'stop-opacity': .28}, gr); el('stop', {offset: 1, 'stop-color': cor, 'stop-opacity': 0}, gr);
+    const d = D.hora_cidade.map((h, i) => (i ? 'L' : 'M') + x(h.h).toFixed(1) + ' ' + y(h[k]).toFixed(1)).join('');
+    el('path', {class: 'ar', d: d + `L${x(23)} ${y(0)}L${x(0)} ${y(0)}Z`, fill: `url(#${id})`}, svg);
+    el('path', {class: 'ln', d, fill: 'none', stroke: cor, 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+    const pk = D.hora_cidade.reduce((a, h) => h[k] > a[k] ? h : a);
+    el('circle', {class: 'pk', cx: x(pk.h), cy: y(pk[k]), r: 4.5, fill: cor, stroke: 'var(--card)', 'stroke-width': 2}, svg);
+    el('text', {class: 'pk', x: x(pk.h) + (k === 'clima' ? 9 : -9), y: y(pk[k]) - 9, 'text-anchor': k === 'clima' ? 'start' : 'end', style: 'fill:var(--ink);font-weight:700'}, svg).textContent = pk.h + 'h';
+  }
+  const guia = el('line', {y1: t, y2: H - b, stroke: '#3a3d44', 'stroke-dasharray': '3 3', opacity: 0}, svg);
+  D.hora_cidade.forEach(h => {
+    const rc = el('rect', {x: x(h.h) - (W - l - r) / 46, y: t, width: (W - l - r) / 23, height: H - t - b, fill: 'transparent',
+      'data-tip': `<b>${h.h}h</b><br>clima <span class="n">${fmt(h.clima, 1)}%</span> · demais <span class="n">${fmt(h.outras, 1)}%</span>`}, svg);
+    rc.addEventListener('pointerenter', () => { guia.setAttribute('x1', x(h.h)); guia.setAttribute('x2', x(h.h)); guia.setAttribute('opacity', 1); });
+  });
+  svg.addEventListener('pointerleave', () => guia.setAttribute('opacity', 0));
+  if (!animado.has('horas')) {
+    animado.add('horas');
+    aoVer(svg, () => {
+      if (!G) return;
+      svg.querySelectorAll('.ln').forEach(p => { const L = p.getTotalLength(); G.fromTo(p, {strokeDasharray: L, strokeDashoffset: L}, {strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut'}); });
+      G.from(svg.querySelectorAll('.ar'), {opacity: 0, duration: 1, delay: .6});
+      G.from(svg.querySelectorAll('.pk'), {opacity: 0, duration: .4, delay: 1.4, stagger: .1});
+    });
+  }
+}
+
+/* ---------- ilustração pontilhada, desenhada aos poucos ---------- */
+function rand(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+let stippleTween;
+function drawStipple() {
+  const cv = $('stipple'), W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const off = document.createElement('canvas'); off.width = W; off.height = H;
+  const o = off.getContext('2d'), s = Math.min(W / 560, H / 540);
+  o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
+  o.save(); o.translate(W / 2, H * .53); o.scale(s, s);
+  const gn = o.createRadialGradient(80, -260, 20, 0, -160, 260);
+  gn.addColorStop(0, '#d8d8d8'); gn.addColorStop(.6, '#6a6a6a'); gn.addColorStop(1, '#2a2a2a');
+  o.fillStyle = gn;
+  [[-150, -170, 80], [-60, -205, 100], [50, -195, 95], [140, -165, 75], [-100, -130, 70], [10, -135, 85], [110, -125, 70]].forEach(([x, y, r]) => { o.beginPath(); o.arc(x, y, r, 0, 7); o.fill(); });
+  o.fillStyle = '#151515'; o.fillRect(-260, -105, 520, 30);
+  o.strokeStyle = '#3a3a3a'; o.lineWidth = 2.2; const rr = rand(7);
+  for (let i = 0; i < 46; i++) { const x = -220 + rr() * 440, y = -80 + rr() * 80; o.beginPath(); o.moveTo(x, y); o.lineTo(x - 14, y + 60 + rr() * 60); o.stroke(); }
+  o.fillStyle = '#fff';
+  o.beginPath(); o.moveTo(40, -110); o.lineTo(-5, -10); o.lineTo(28, -12); o.lineTo(-20, 95); o.lineTo(60, -30); o.lineTo(26, -28); o.lineTo(70, -110); o.closePath(); o.fill();
+  const gp = o.createLinearGradient(-150, 0, -120, 0); gp.addColorStop(0, '#9a9a9a'); gp.addColorStop(1, '#3a3a3a');
+  o.fillStyle = gp; o.fillRect(-152, -30, 28, 300);
+  o.fillStyle = '#8a8a8a'; o.fillRect(-210, -18, 145, 13);
+  [-200, -138, -80].forEach(x => { o.fillStyle = '#c4c4c4'; o.fillRect(x - 4, -34, 9, 16); });
+  o.strokeStyle = '#7a7a7a'; o.lineWidth = 3;
+  [-200, -138, -80].forEach((x, i) => { o.beginPath(); o.moveTo(x, -30); o.quadraticCurveTo(80, 40 + i * 10, 280, -10 + i * 14); o.stroke(); });
+  o.fillStyle = '#2b2b2b'; o.fillRect(-300, 270, 600, 60);
+  o.restore();
+  const bx = W / 2 + 25 * s, by = H * .53;
+  const gl = o.createRadialGradient(bx, by, 0, bx, by, 160 * s);
+  gl.addColorStop(0, 'rgba(255,255,255,.35)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  o.globalCompositeOperation = 'lighter'; o.fillStyle = gl; o.fillRect(0, 0, W, H);
+  const px = o.getImageData(0, 0, W, H).data;
+  const pts = [], rnd = rand(42), N = Math.round(W * H * .55);
+  for (let i = 0; i < N; i++) {
+    const x = rnd() * W, y = rnd() * H, b = px[((y | 0) * W + (x | 0)) * 4] / 255;
+    if (rnd() > b ** 1.6) continue;
+    pts.push([x, y, b, b > .9 && Math.abs(x - bx) < 90 * s, y + rnd() * 60]);
+  }
+  pts.sort((a, b) => a[4] - b[4]);   /* de cima para baixo, como chuva caindo */
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const pinta = (a, z) => { for (let i = a; i < z; i++) { const [x, y, b, q] = pts[i]; c.fillStyle = q ? 'rgba(255,214,190,.95)' : `rgba(236,234,230,${(.35 + .6 * b).toFixed(2)})`; c.beginPath(); c.arc(x, y, .55 + .75 * b, 0, 7); c.fill(); } };
+  if (stippleTween) stippleTween.kill();
+  if (!G) { pinta(0, pts.length); return; }
+  const st = {i: 0}; let feito = 0;
+  stippleTween = G.to(st, {i: pts.length, duration: 1.8, ease: 'power1.inOut', onUpdate: () => { const z = st.i | 0; pinta(feito, z); feito = z; },
+    onComplete: () => { pinta(feito, pts.length); G.fromTo(cv, {filter: 'brightness(1.9)'}, {filter: 'brightness(1)', duration: .5, ease: 'power2.out'}); }});
+}
+
+/* ---------- 3D (bloom, partículas, chão holográfico) ---------- */
+const FUNDO = 0x0d0e11;
+const AZUL = ['#0b2a52', '#1663b8', '#3d9ee8', '#8fd3ff', '#eef9ff'];
+const CALOR = ['#1a0b33', '#4b1590', '#a02a8c', '#ec6a48', '#ffb36b', '#fff4e0'];
+function rampa(cs, k) {
+  k = Math.max(0, Math.min(1, k)); const n = cs.length - 1, i = Math.min(n - 1, Math.floor(k * n));
+  return new THREE.Color(cs[i]).lerp(new THREE.Color(cs[i + 1]), k * n - i);
+}
+let TEX = null;
+function texBrilho() {
+  if (TEX) return TEX;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, 'rgba(255,255,255,.85)'); r.addColorStop(.45, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = r; x.fillRect(0, 0, 128, 128);
+  return (TEX = new THREE.CanvasTexture(c));
+}
+const VERT_UV = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+
+/* chão: grade holográfica que some nas bordas */
+function chao(g, W, P, cor) {
+  const S = Math.ceil(Math.max(W, P) * 1.9);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {cor: {value: new THREE.Color(cor)}, n: {value: S}},
+    vertexShader: VERT_UV,
+    fragmentShader: `uniform vec3 cor; uniform float n; varying vec2 vUv;
+      float linha(vec2 c){ vec2 g = abs(fract(c - .5) - .5) / fwidth(c); return 1. - min(min(g.x, g.y), 1.); }
+      void main(){
+        float d = distance(vUv, vec2(.5)) * 2.;
+        float fade = 1. - smoothstep(.2, .8, d);
+        float a = (linha(vUv * n) * .38 + linha(vUv * n * 4.) * .07) * fade + (1. - smoothstep(0., .8, d)) * .07;
+        gl_FragColor = vec4(cor, a);
+      }`,
+    transparent: true, depthWrite: false, extensions: {derivatives: true}
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(S, S), mat);
+  m.rotation.x = -Math.PI / 2; m.position.set(W / 2, -.01, P / 2); g.add(m);
+}
+
+/* partículas que sobem devagar */
+function poeira(g, W, H, P, cor, n = 280) {
+  const pos = new Float32Array(n * 3), vel = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    pos[3 * i] = -W * .25 + Math.random() * W * 1.5; pos[3 * i + 1] = Math.random() * H * 1.5; pos[3 * i + 2] = -P * .25 + Math.random() * P * 1.5;
+    vel[i] = .002 + Math.random() * .006;
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.add(new THREE.Points(geo, new THREE.PointsMaterial({size: .07, map: texBrilho(), color: cor, transparent: true, opacity: .75, depthWrite: false, blending: THREE.AdditiveBlending})));
+  return () => {
+    for (let i = 0; i < n; i++) { pos[3 * i + 1] += vel[i]; if (pos[3 * i + 1] > H * 1.5) pos[3 * i + 1] = 0; }
+    geo.attributes.position.needsUpdate = true;
+  };
+}
+
+/* esfera holográfica: borda acesa (fresnel), somada à luz */
+function matHolo(cor) {
+  return new THREE.ShaderMaterial({
+    uniforms: {cor: {value: new THREE.Color(cor)}, k: {value: 1}},
+    vertexShader: `varying vec3 vN; varying vec3 vV;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 cor; uniform float k; varying vec3 vN; varying vec3 vV;
+      void main(){ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.); vec3 c = cor * (.16 + 1.15 * f) + vec3(1.) * pow(f, 6.) * .55; gl_FragColor = vec4(c * k, 1.); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+}
+function nucleo(cor, s) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: texBrilho(), color: cor, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
+  sp.scale.set(s, s, 1); return sp;
+}
+
+function cena3d(id, montar, o) {
+  const wrap = $(id), canvas = wrap.querySelector('canvas');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); }
+  catch (e) { wrap.insertAdjacentHTML('beforeend', '<div class="fallback">Este navegador não abriu o 3D (WebGL).</div>'); return; }
+  const pr = Math.min(2, Math.max(1.5, devicePixelRatio || 1));
+  renderer.setPixelRatio(pr); renderer.setClearColor(FUNDO, 1);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, .1, 500);
+  const g = new THREE.Group(); scene.add(g);
+  const info = montar(g);
+  g.position.set(-info.W / 2, 0, -info.P / 2);
+  let composer = null;
+  if (THREE.EffectComposer && THREE.UnrealBloomPass) {
+    const rt = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget
+      ? new THREE.WebGLMultisampleRenderTarget(2, 2, {format: THREE.RGBAFormat}) : undefined;
+    composer = new THREE.EffectComposer(renderer, rt);
+    composer.addPass(new THREE.RenderPass(scene, camera));
+    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(2, 2), o.bloom ?? .9, .6, o.limiar ?? .1));
+  }
+  for (const l of info.rotulos) { l.el = document.createElement('span'); l.el.className = 'lb' + (l.on ? ' on' : ''); l.el.textContent = l.txt; wrap.appendChild(l.el); }
+  const base = o.rot ?? .62;
+  let rot = base, tilt = o.tilt ?? .45, arr = null, livre = false, visivel = false, t0 = performance.now(), atual = null;
+  const alvo = new THREE.Vector3(0, info.H * .36, 0), ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), v = new THREE.Vector3();
+  ray.params.Points.threshold = .05;
+  function desenhar(t) {
+    camera.position.set(Math.sin(rot) * Math.cos(tilt) * o.dist, Math.sin(tilt) * o.dist + alvo.y, Math.cos(rot) * Math.cos(tilt) * o.dist);
+    camera.lookAt(alvo);
+    if (info.tick && !reduz) info.tick(t || 0);
+    composer ? composer.render() : renderer.render(scene, camera);
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    for (const l of info.rotulos) {
+      v.set(l.pos[0] - info.W / 2, l.pos[1], l.pos[2] - info.P / 2).project(camera);
+      const lw = l.w || (l.w = l.el.offsetWidth), ox = l.ax === '0%' ? 0 : l.ax === '-100%' ? -lw : -lw / 2;
+      const x = Math.max(16, Math.min(w - 16 - lw, (v.x + 1) / 2 * w + ox));
+      l.el.style.transform = `translate(${x.toFixed(1)}px,${((1 - v.y) / 2 * h).toFixed(1)}px) translate(0,-50%)`;
+    }
+  }
+  function medir() {
+    const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    if (composer) { composer.setPixelRatio(pr); composer.setSize(w, h); }
+    camera.aspect = w / h; camera.fov = 30 * Math.max(1, (o.larg || 520) / w * .9); camera.updateProjectionMatrix(); desenhar();
+  }
+  canvas.addEventListener('pointerdown', e => { arr = {x: e.clientX, y: e.clientY, r: rot, t: tilt}; livre = true; canvas.setPointerCapture(e.pointerId); esconder(); });
+  canvas.addEventListener('pointerup', () => { arr = null; });
+  canvas.addEventListener('pointercancel', () => { arr = null; });
+  canvas.addEventListener('pointerleave', () => { esconder(); if (atual !== null) { info.realce(null); atual = null; } });
+  canvas.addEventListener('pointermove', e => {
+    if (arr) { rot = Math.max(-.2, Math.min(1.5, arr.r - (e.clientX - arr.x) * .007)); tilt = Math.max(.12, Math.min(1.1, arr.t + (e.clientY - arr.y) * .005)); return; }
+    if (e.pointerType !== 'mouse') return;
+    const b = canvas.getBoundingClientRect();
+    mouse.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(info.alvos, false)[0];
+    const chave = hit ? info.chave(hit) : null;
+    if (chave !== atual) { info.realce(hit); atual = chave; }
+    hit ? mostrar(info.texto(hit), e.clientX, e.clientY) : esconder();
+  });
+  new ResizeObserver(medir).observe(wrap);
+  let entrou = false;
+  new IntersectionObserver(es => {
+    visivel = es[0].isIntersecting;
+    if (visivel && !entrou) { entrou = true; info.entrada(); }
+  }, {threshold: .25}).observe(wrap);
+  (function quadro(t) {
+    if (visivel) { if (!reduz && !livre) rot = base + .2 * Math.sin((t - t0) / 4500); desenhar(t); }
+    requestAnimationFrame(quadro);
+  })(t0);
+}
+
+/* 1. cristas: região × hora — cortina de luz + linha de partículas */
+function montarCristas(g) {
+  const R = D.hora_regioes, n = R.length, W = 10, H = 4.4, P = 7.6, max = Math.max(...R.flatMap(r => r.v));
+  chao(g, W, P, '#3d9ee8');
+  const alvos = [], itens = [], tex = texBrilho();
+  R.forEach((r, i) => {
+    const z = P * (i + .5) / n;
+    const curva = new THREE.SplineCurve(r.v.map((val, h) => new THREE.Vector2(W * h / 23, H * val / max))).getPoints(220);
+    const pos = [], cor = [], pp = [], pc = [];
+    curva.forEach(p => {
+      const y = Math.max(p.y, .01), k = y / H, c = rampa(AZUL, .15 + .8 * k).multiplyScalar(.2);
+      pos.push(p.x, 0, z, p.x, y, z); cor.push(0, 0, 0, c.r, c.g, c.b);
+      const cp = rampa(AZUL, .4 + .6 * k); pp.push(p.x, y, z); pc.push(cp.r, cp.g, cp.b);
+    });
+    const idx = []; for (let j = 0; j < curva.length - 1; j++) { const a = 2 * j; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3)); geo.setIndex(idx);
+    const mat = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false});
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
+    const pmat = new THREE.PointsMaterial({size: .07, map: tex, vertexColors: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending});
+    const grupo = new THREE.Group();
+    const m = new THREE.Mesh(geo, mat); m.userData.i = i; grupo.add(m); alvos.push(m);
+    grupo.add(new THREE.Points(pg, pmat));
+    grupo.scale.y = G ? .001 : 1; g.add(grupo); itens.push({grupo, mat, pmat});
+  });
+  const tick = poeira(g, W, H, P, '#8fd3ff', 320);
+  const rotulos = [0, 6, 12, 18, 23].map(h => ({pos: [W * h / 23, -.1, P + .6], txt: h + 'h', on: h === 12}));
+  rotulos.push({pos: [-.35, 0, P * .5 / n], txt: R[0].nome, ax: '-100%', on: true});
+  return {W, H, P, alvos, rotulos, tick,
+    chave: hit => hit.object.userData.i,
+    realce: hit => {
+      const sel = hit ? hit.object.userData.i : null;
+      itens.forEach((it, i) => {
+        const a = sel === null ? 1 : sel === i ? 1.6 : .12;
+        if (G) { G.to([it.mat, it.pmat], {opacity: Math.min(1, a), duration: .25}); G.to(it.grupo.scale, {y: sel === i ? 1.15 : 1, duration: .35, ease: 'power2.out'}); G.to(it.pmat, {size: sel === i ? .12 : .06, duration: .25}); }
+        else { it.mat.opacity = it.pmat.opacity = Math.min(1, a); }
+      });
+    },
+    texto: hit => { const i = hit.object.userData.i, h = Math.max(0, Math.min(23, Math.round((hit.point.x + W / 2) / W * 23))); return `<b>${esc(R[i].nome)}</b><br>${h}h · <span class="n">${fmt(R[i].v[h], 1)} mil</span> consumidor×hora`; },
+    entrada: () => { if (G) G.to(itens.map(it => it.grupo.scale), {y: 1, duration: 1.2, ease: 'power3.out', stagger: .045}); }
+  };
+}
+
+/* 2. pinos: chão = FEC × % clima, altura = DEC — haste de luz, esfera holográfica, anel pulsando */
+function montarPinos(g) {
+  const Rg = D.regioes, W = 7.5, H = 4.6, P = 6.5;
+  const fx = v => W * (Math.max(10, Math.min(30, v)) - 10) / 20, fz = v => P * (1 - Math.min(50, v) / 50), fy = v => H * v / 60;
+  chao(g, W, P, '#3d9ee8');
+  const alvos = [], itens = [], esfera = new THREE.SphereGeometry(.17, 40, 28), hasteGeo = new THREE.CylinderGeometry(.012, .012, 1, 8), anelGeo = new THREE.RingGeometry(.13, .16, 48);
+  hasteGeo.translate(0, .5, 0);
+  Rg.forEach((r, i) => {
+    const x = fx(r.fec), z = fz(r.clima), y = fy(r.dec), c = i === 0 ? new THREE.Color('#ff8a66') : rampa(AZUL, .35 + .65 * r.dec / 36);
+    const haste = new THREE.Mesh(hasteGeo, new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false}));
+    haste.position.set(x, 0, z); haste.scale.y = G ? .001 : y; g.add(haste);
+    const m = new THREE.Mesh(esfera, matHolo(c)); m.position.set(x, G ? 0 : y, z); m.userData.i = i; g.add(m); alvos.push(m);
+    m.add(nucleo(c.clone().lerp(new THREE.Color('#ffffff'), .4), .55));
+    const anel = new THREE.Mesh(anelGeo, new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: .8, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false}));
+    anel.rotation.x = -Math.PI / 2; anel.position.set(x, .01, z); g.add(anel);
+    itens.push({m, haste, anel, y, fase: Math.random()});
+  });
+  const poe = poeira(g, W, H, P, '#6fbdf5', 200);
+  const tick = t => {
+    poe();
+    itens.forEach((it, i) => { const k = ((t / 2200) + it.fase) % 1, s = 1 + k * (i === 0 ? 4.5 : 2.6); it.anel.scale.set(s, s, s); it.anel.material.opacity = .9 * (1 - k); });
+  };
+  const rotulos = [20, 30].map(v => ({pos: [fx(v), -.1, P + .55], txt: v + ' quedas'}));
+  rotulos.push({pos: [fx(Rg[0].fec), fy(Rg[0].dec) + .55, fz(Rg[0].clima)], txt: Rg[0].nome + ' · ' + fmt(Rg[0].dec, 1) + 'h', on: true, ax: '-100%'});
+  return {W, H, P, alvos, rotulos, tick,
+    chave: hit => hit.object.userData.i,
+    realce: hit => {
+      const sel = hit ? hit.object.userData.i : null;
+      itens.forEach((it, i) => {
+        const k = sel === i ? 1.8 : 1, luz = sel === null || sel === i ? 1 : .2;
+        if (G) { G.to(it.m.scale, {x: k, y: k, z: k, duration: .3, ease: 'back.out(3)'}); G.to(it.m.material.uniforms.k, {value: luz * (sel === i ? 1.5 : 1), duration: .25}); }
+        else { it.m.scale.setScalar(k); it.m.material.uniforms.k.value = luz; }
+        it.haste.material.opacity = sel === null ? .8 : sel === i ? 1 : .12;
+      });
+    },
+    texto: hit => { const r = Rg[hit.object.userData.i]; return `<b>${esc(r.nome)}</b><br><span class="n">${fmt(r.dec, 1)} h</span> sem luz · <span class="n">${fmt(r.fec, 1)}</span> quedas<br><span class="n">${fmt(r.clima)}%</span> por clima`; },
+    entrada: () => {
+      if (!G) return;
+      itens.forEach((it, i) => {
+        G.to(it.haste.scale, {y: it.y, duration: 1, delay: i * .04, ease: 'power3.out'});
+        G.to(it.m.position, {y: it.y, duration: 1, delay: i * .04, ease: 'power3.out'});
+      });
+    }
+  };
+}
+
+/* 3. esferas: chuva × rajada (INMET), altura e tamanho = luz perdida */
+function montarBolhas(g) {
+  const B = D.piores_clima, W = 7.5, H = 4.4, P = 6.5, maxCh = Math.max(...B.map(b => b.ch));
+  const cx = Math.ceil(Math.max(...B.map(b => b.chuva)) / 20) * 20, cz = 80;
+  const fx = v => W * Math.min(v, cx) / cx, fz = v => P * (1 - Math.min(v, cz) / cz), fy = v => H * Math.sqrt(v / maxCh);
+  chao(g, W, P, '#ec6a48');
+  const alvos = [], itens = [], geo = new THREE.SphereGeometry(1, 40, 28), fios = [], fcor = [];
+  B.forEach((b, i) => {
+    const k = Math.sqrt(b.ch / maxCh), r = .08 + .28 * k, c = rampa(CALOR, .3 + .7 * k), y = Math.max(r, fy(b.ch));
+    const m = new THREE.Mesh(geo, matHolo(c));
+    m.position.set(fx(b.chuva), y, fz(b.rajada)); m.scale.setScalar(G ? .001 : r); m.userData.i = i; g.add(m); alvos.push(m);
+    m.add(nucleo(c, .9));
+    fios.push(fx(b.chuva), 0, fz(b.rajada), fx(b.chuva), y - r, fz(b.rajada));
+    const d = c.clone().multiplyScalar(.35); fcor.push(d.r, d.g, d.b, d.r, d.g, d.b);
+    itens.push({m, r});
+  });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(fios, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(fcor, 3));
+  const linhas = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: G ? 0 : 1, blending: THREE.AdditiveBlending, depthWrite: false}));
+  g.add(linhas);
+  const tick = poeira(g, W, H, P, '#ffb36b', 200);
+  const rotulos = [0, cx / 2, cx].map(v => ({pos: [fx(v), -.1, P + .55], txt: fmt(v) + ' mm'}));
+  [40, 80].forEach(v => rotulos.push({pos: [W + .3, 0, fz(v)], txt: v + ' km/h', ax: '0%'}));
+  rotulos.push({pos: [fx(B[0].chuva) + .7, fy(B[0].ch), fz(B[0].rajada)], txt: dataBR(B[0].d), on: true, ax: '0%'});
+  return {W, H, P, alvos, rotulos, tick,
+    chave: hit => hit.object.userData.i,
+    realce: hit => {
+      const sel = hit ? hit.object.userData.i : null;
+      itens.forEach((it, i) => {
+        const luz = sel === null ? 1 : sel === i ? 1.6 : .15, k = sel === i ? 1.35 : 1;
+        if (G) { G.to(it.m.material.uniforms.k, {value: luz, duration: .25}); G.to(it.m.scale, {x: it.r * k, y: it.r * k, z: it.r * k, duration: .3, ease: 'back.out(3)'}); }
+        else { it.m.material.uniforms.k.value = luz; it.m.scale.setScalar(it.r * k); }
+      });
+    },
+    texto: hit => { const b = B[hit.object.userData.i]; return `<b>${dataBR(b.d)}</b><br><span class="n">${fmt(b.ch)} mil</span> consumidor×hora<br>chuva <span class="n">${fmt(b.chuva, 1)} mm</span> · rajada <span class="n">${fmt(b.rajada)} km/h</span>`; },
+    entrada: () => {
+      if (!G) return;
+      itens.forEach(it => G.to(it.m.scale, {x: it.r, y: it.r, z: it.r, duration: .7, delay: .2 + Math.random() * .9, ease: 'back.out(2.5)'}));
+      G.to(linhas.material, {opacity: 1, duration: 1, delay: .9});
+    }
+  };
+}
+
+/* 4. barras: ano × semana — barras de luz com topo aceso, sobem em onda */
+function montarBarras(g) {
+  const S = D.semanal, anos = [...new Set(S.map(s => s.a))], W = 11, H = 3.4, P = 6, max = Math.max(...S.map(s => s.ch));
+  chao(g, W, P, '#ec6a48');
+  const dx = W / 52, dz = P / anos.length, geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0);
+  const pa = geo.attributes.position, gc = [];
+  for (let i = 0; i < pa.count; i++) { const k = .1 + .9 * Math.pow(pa.getY(i), 1.6); gc.push(k, k, k); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(gc, 3));
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({vertexColors: true}), S.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), e3 = new THREE.Vector3();
+  const cores = S.map(s => rampa(CALOR, .08 + .92 * Math.pow(s.ch / max, .9)));
+  const alturas = S.map(s => Math.max(.02, H * s.ch / max));
+  const atraso = S.map(s => (s.s / 52) * .55 + (anos.indexOf(s.a) / anos.length) * .45);
+  const st = {p: G ? 0 : 1.6};
+  function aplicar() {
+    S.forEach((s, i) => {
+      const k = Math.max(0, Math.min(1, (st.p - atraso[i]) / .6)), e = 1 - (1 - k) ** 3;
+      pos.set(dx * (s.s + .5), 0, dz * (anos.indexOf(s.a) + .5)); e3.set(dx * .62, Math.max(.001, alturas[i] * e), dz * .42);
+      m4.compose(pos, q, e3); mesh.setMatrixAt(i, m4);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+  S.forEach((s, i) => mesh.setColorAt(i, cores[i]));
+  aplicar(); g.add(mesh);
+  const tick = poeira(g, W, H, P, '#ff9a6b', 260);
+  const MES = [['jan', 0], ['abr', 13], ['jul', 26], ['out', 39]];
+  const rotulos = MES.map(([t, s]) => ({pos: [dx * (s + .5), -.1, P + .5], txt: t}));
+  anos.forEach((a, i) => { if (i % 3 === 0 || i === anos.length - 1) rotulos.push({pos: [W + .3, 0, dz * (i + .5)], txt: String(a), ax: '0%', on: a === 2025}); });
+  const branco = new THREE.Color('#ffffff'); let ant = null;
+  return {W, H, P, alvos: [mesh], rotulos, tick,
+    chave: hit => hit.instanceId,
+    realce: hit => {
+      if (ant !== null) mesh.setColorAt(ant, cores[ant]);
+      ant = hit ? hit.instanceId : null;
+      if (ant !== null) mesh.setColorAt(ant, branco);
+      mesh.instanceColor.needsUpdate = true;
+    },
+    texto: hit => { const s = S[hit.instanceId]; return `<b>${s.a}, semana ${s.s + 1}</b><br><span class="n">${fmt(s.ch)} mil</span> consumidor×hora<br><span class="n">${fmt(s.clima)} mil</span> por clima`; },
+    entrada: () => { if (G) G.to(st, {p: 1.6, duration: 2.4, ease: 'power1.inOut', onUpdate: aplicar}); }
+  };
+}
+/* chip do cartão das barras */
+{
+  const A = Object.fromEntries(D.anual.map(a => [a.a, a.ch]));
+  const v = 100 * (A[2025] / A[2024] - 1);
+  $('chip25').textContent = `2025 ${v > 0 ? '↑' : '↓'} ${fmt(Math.abs(v), 1)}%`;
+}
+
+function drawAll() { drawChuva(); drawHoras(); }
+drawAll();
+drawStipple();
+if (window.THREE) {
+  cena3d('c-ridge', montarCristas, {dist: 17, larg: 470, bloom: .8, limiar: .35});
+  cena3d('c-pin', montarPinos, {dist: 15, larg: 400, bloom: 1.1});
+  cena3d('c-bolha', montarBolhas, {dist: 15, larg: 400, bloom: 1});
+  cena3d('c-hist', montarBarras, {dist: 17.5, tilt: .55, rot: .5, larg: 520, bloom: .6, limiar: .2});
+} else {
+  for (const id of ['c-ridge', 'c-pin', 'c-bolha', 'c-hist']) $(id).insertAdjacentHTML('beforeend', '<div class="fallback">Não foi possível carregar o 3D agora.</div>');
+}
+/* redesenha os 2D só quando a largura muda de verdade */
+let espera, largura = document.querySelector('main').clientWidth;
+const roMain = new ResizeObserver(() => {
+  const w = document.querySelector('main').clientWidth; if (w === largura) return; largura = w;
+  clearTimeout(espera); espera = setTimeout(() => { drawAll(); drawStipple(); }, 150);
+});
+roMain.observe(document.querySelector('main'));
+}
+</script>
+</body>
+</html>

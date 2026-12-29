@@ -1,0 +1,318 @@
+{
+ "criterio": "ordem pela validação temporal (cv_pinball, menor é melhor); o teste é medido uma vez e só reportado",
+ "regua": "ref_nivel_recente",
+ "linhas": [
+  {
+   "modelo": "ref_nivel_recente",
+   "cv_pinball": 688.9532510063117,
+   "teste_pinball": 642.890629579642,
+   "teste_cobertura_80": 0.8005122367672168,
+   "teste_pinball_temporal": 704.0732508757562,
+   "custo_previsao_pct": 0.0,
+   "segundos": 0.8,
+   "skill_teste": 0.0,
+   "skill_cv": 0.0,
+   "skill_teste_temporal": 0.0,
+   "ganho_ic": {
+    "total": {
+     "ganho": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.009039827269590961
+  },
+  {
+   "modelo": "random_forest",
+   "cv_pinball": 697.1053221650309,
+   "teste_pinball": 635.4663369540473,
+   "teste_cobertura_80": 0.807413204325555,
+   "teste_pinball_temporal": 699.8963864900735,
+   "custo_previsao_pct": 0.38185121487870344,
+   "segundos": 25.8,
+   "skill_teste": 0.011548298083686737,
+   "skill_cv": -0.011832546180472914,
+   "skill_teste_temporal": 0.005932428735912598,
+   "ganho_ic": {
+    "total": {
+     "ganho": 0.011548298083686737,
+     "ic95": [
+      -0.003348438736345921,
+      0.02671430975303526
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": 0.015335994464785174,
+     "ic95": [
+      -0.007856041732263263,
+      0.03383376806574345
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": 0.009522442154928146,
+     "ic95": [
+      -0.010628025084307158,
+      0.028270926112593686
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.02048373073334331
+  },
+  {
+   "modelo": "ref_media_regiao_mes",
+   "cv_pinball": 699.4222157226003,
+   "teste_pinball": 648.7552651165331,
+   "teste_cobertura_80": 0.8352305065452476,
+   "teste_pinball_temporal": 712.3680175052948,
+   "custo_previsao_pct": 0.0,
+   "segundos": 0.1,
+   "skill_teste": -0.009122291206399735,
+   "skill_cv": -0.015195464570342487,
+   "skill_teste_temporal": -0.01178111314301633,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.009122291206399735,
+     "ic95": [
+      -0.03718445941385245,
+      0.016359126303943032
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": -0.0036584294129275996,
+     "ic95": [
+      -0.04848848100773999,
+      0.039731572185054326
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.012044647090957872,
+     "ic95": [
+      -0.04653988013829178,
+      0.013672366526040843
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.0
+  },
+  {
+   "modelo": "knn",
+   "cv_pinball": 702.2321158575562,
+   "teste_pinball": 648.4211600670053,
+   "teste_cobertura_80": 0.810045532157086,
+   "teste_pinball_temporal": 718.1485052254585,
+   "custo_previsao_pct": 0.413669707886255,
+   "segundos": 3.4,
+   "skill_teste": -0.008602599311456016,
+   "skill_cv": -0.019273970812749397,
+   "skill_teste_temporal": -0.019991178946501487,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.008602599311456016,
+     "ic95": [
+      -0.023665977716563834,
+      0.005145666939069827
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": -0.002866453460860008,
+     "ic95": [
+      -0.023052929024207348,
+      0.013842965402418032
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.011670586792618343,
+     "ic95": [
+      -0.03225646326282729,
+      0.005787374972949239
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.0005149939699800044
+  },
+  {
+   "modelo": "tweedie",
+   "cv_pinball": 711.5968263892471,
+   "teste_pinball": 643.377184813618,
+   "teste_cobertura_80": 0.8505264655663062,
+   "teste_pinball_temporal": 707.0365937202135,
+   "custo_previsao_pct": 0.17289331803813646,
+   "segundos": 2.6,
+   "skill_teste": -0.0007568242739734998,
+   "skill_cv": -0.03286663550808622,
+   "skill_teste_temporal": -0.004208855883633289,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.0007568242739734998,
+     "ic95": [
+      -0.01522490412240352,
+      0.013152994718848425
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": 0.006798810663966148,
+     "ic95": [
+      -0.014537262300989418,
+      0.024861365620396467
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.004797968625179561,
+     "ic95": [
+      -0.024964970112027314,
+      0.01344086901274627
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.00828984455632753
+  },
+  {
+   "modelo": "lightgbm",
+   "cv_pinball": 712.246768269576,
+   "teste_pinball": 649.5550383028566,
+   "teste_cobertura_80": 0.7378343767785999,
+   "teste_pinball_temporal": 716.1308542499976,
+   "custo_previsao_pct": 0.4404266060512585,
+   "segundos": 41.9,
+   "skill_teste": -0.01036631802764365,
+   "skill_cv": -0.033810011389366235,
+   "skill_teste_temporal": -0.017125495620297526,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.01036631802764365,
+     "ic95": [
+      -0.02879078590474709,
+      0.010055148518492018
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": -0.008724293471431332,
+     "ic95": [
+      -0.035333428950621096,
+      0.012128560470716133
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.011244557687762669,
+     "ic95": [
+      -0.035693135518886046,
+      0.013360088490433568
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": -0.001232781033661201
+  },
+  {
+   "modelo": "xgboost",
+   "cv_pinball": 722.4233353487708,
+   "teste_pinball": 643.8198701748025,
+   "teste_cobertura_80": 0.7503557199772339,
+   "teste_pinball_temporal": 704.5353896565922,
+   "custo_previsao_pct": 0.5933437794475749,
+   "segundos": 83.6,
+   "skill_teste": -0.0014454100781777779,
+   "skill_cv": -0.04858106742884427,
+   "skill_teste_temporal": -0.0006563788359537082,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.001445410078178,
+     "ic95": [
+      -0.017542997144694938,
+      0.014632596784760707
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": 0.004184109723582852,
+     "ic95": [
+      -0.01643070537935128,
+      0.02194092528429108
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.004456368433597424,
+     "ic95": [
+      -0.02749526175386141,
+      0.016674062542971577
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": 0.007607483448853536
+  },
+  {
+   "modelo": "ref_ano_anterior",
+   "cv_pinball": 726.486764180607,
+   "teste_pinball": 664.9665332397578,
+   "teste_cobertura_80": 0.7413915765509391,
+   "teste_pinball_temporal": 730.7353892806598,
+   "custo_previsao_pct": 0.0,
+   "segundos": 9.7,
+   "skill_teste": -0.03433850587393117,
+   "skill_cv": -0.05447904211130794,
+   "skill_teste_temporal": -0.03786841549759212,
+   "ganho_ic": {
+    "total": {
+     "ganho": -0.03433850587393117,
+     "ic95": [
+      -0.05457224959814754,
+      -0.014357367210528972
+     ],
+     "meses": 33
+    },
+    "oficial": {
+     "ganho": -0.02290955990680832,
+     "ic95": [
+      -0.055646892586680714,
+      0.009860844110738697
+     ],
+     "meses": 11
+    },
+    "reconstruido": {
+     "ganho": -0.04045129729578312,
+     "ic95": [
+      -0.06650139653368016,
+      -0.020741452179877547
+     ],
+     "meses": 22
+    }
+   },
+   "skill_teste_vs_media_fixa": -0.024988264442544095
+  }
+ ]
+}

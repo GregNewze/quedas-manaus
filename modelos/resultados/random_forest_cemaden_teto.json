@@ -1,0 +1,173 @@
+{
+ "modelo": "random_forest_cemaden_teto",
+ "cv": {
+  "2020": {
+   "pinball": 793.9423367739357,
+   "cobertura_80": 0.7765417642466823,
+   "mae_mediana": 2440.317448815834,
+   "n": 5124,
+   "pinball_temporal": 852.9668552730975,
+   "cobertura_80_temporal": 0.7884615384615384,
+   "n_temporal": 728
+  },
+  "2021": {
+   "pinball": 811.3536530549078,
+   "cobertura_80": 0.7851272015655577,
+   "mae_mediana": 2387.128323226253,
+   "n": 5110,
+   "pinball_temporal": 797.979230028859,
+   "cobertura_80_temporal": 0.7671957671957672,
+   "n_temporal": 756
+  },
+  "2022": {
+   "pinball": 607.1684928649732,
+   "cobertura_80": 0.7990215264187867,
+   "mae_mediana": 1820.4741443871567,
+   "n": 5110,
+   "pinball_temporal": 709.8998585765617,
+   "cobertura_80_temporal": 0.7927170868347339,
+   "n_temporal": 714
+  },
+  "2023": {
+   "pinball": 552.3835086307328,
+   "cobertura_80": 0.8207436399217222,
+   "mae_mediana": 1735.3499576619358,
+   "n": 5110,
+   "pinball_temporal": 718.2843435591936,
+   "cobertura_80_temporal": 0.7991071428571429,
+   "n_temporal": 448
+  }
+ },
+ "cv_pinball_medio": 691.2119978311374,
+ "teste_previsao_vespera": {
+  "pinball": 615.623714581304,
+  "cobertura_80": 0.8094052361980649,
+  "mae_mediana": 1858.915972479182,
+  "n": 14056,
+  "pinball_temporal": 672.0285145969655,
+  "cobertura_80_temporal": 0.8067552602436323,
+  "n_temporal": 1806
+ },
+ "teste_clima_observado": {
+  "pinball": 614.7060605207367,
+  "cobertura_80": 0.8076266363118952,
+  "mae_mediana": 1858.048426457076,
+  "n": 14056,
+  "pinball_temporal": 674.8241115819134,
+  "cobertura_80_temporal": 0.8056478405315615,
+  "n_temporal": 1806
+ },
+ "teste_por_ano": {
+  "2024": 635.2944801177432,
+  "2025": 662.2161978025274,
+  "2026": 538.005415796917
+ },
+ "teste_rotulo_oficial": {
+  "pinball": 635.2944801177432,
+  "cobertura_80": 0.7795309168443497,
+  "mae_mediana": 1909.520244548542,
+  "n": 4690,
+  "pinball_temporal": 648.1850480417608,
+  "cobertura_80_temporal": 0.7990033222591362,
+  "n_temporal": 602
+ },
+ "teste_rotulo_reconstruido": {
+  "pinball": 605.7736301945968,
+  "cobertura_80": 0.8243647234678625,
+  "mae_mediana": 1833.576015613359,
+  "n": 9366,
+  "pinball_temporal": 683.9502478745678,
+  "cobertura_80_temporal": 0.8106312292358804,
+  "n_temporal": 1204
+ },
+ "segundos": 28.1,
+ "features_sha256": "472b8aea428bfcd29264727afa8df8ee8c44d9b8dcf5c796f0ade8e0afd6a829",
+ "parametros": {
+  "n_estimators": 200,
+  "min_samples_leaf": 40,
+  "max_features": 0.5
+ },
+ "importancias": {
+  "hist_media_90d": 0.2253,
+  "hist_media_365d": 0.1833,
+  "hist_p90_365d": 0.0696,
+  "hist_frac_zero_365d": 0.0083,
+  "hist_clima_365d": 0.1031,
+  "hist_mesmo_mes_ano_ant": 0.0354,
+  "cal_mes": 0.0078,
+  "cal_doy_sen": 0.0701,
+  "cal_doy_cos": 0.018,
+  "cal_dia_semana": 0.003,
+  "wx_chuva": 0.0149,
+  "wx_chuva_pico": 0.0136,
+  "wx_chuva_media_pontos": 0.0213,
+  "wx_chuva_espalhamento": 0.0145,
+  "wx_tmax_anom": 0.0332,
+  "wx_rajada": 0.0066,
+  "passado_chuva_anteontem": 0.0126,
+  "passado_dias_sem_chuva_forte": 0.0122,
+  "fogo_7d_z": 0.0274,
+  "ctrl_aleatorio": 0.0088,
+  "regiao": 0.0445,
+  "cem_ontem": 0.0093,
+  "cem_3d": 0.0117,
+  "cem_hoje": 0.0453
+ },
+ "variaveis_extras": [
+  "cem_ontem",
+  "cem_3d",
+  "cem_hoje"
+ ],
+ "ganho_sobre_regua": {
+  "total": {
+   "ganho": 0.04241299179639113,
+   "ic95": [
+    0.021007766915428466,
+    0.06214279985161675
+   ],
+   "meses": 33
+  },
+  "oficial": {
+   "ganho": 0.05380182036669834,
+   "ic95": [
+    0.015757144173055744,
+    0.08367342230290152
+   ],
+   "meses": 11
+  },
+  "reconstruido": {
+   "ganho": 0.036321657233275295,
+   "ic95": [
+    0.013283071006211872,
+    0.05958407745533601
+   ],
+   "meses": 22
+  }
+ },
+ "ganho_sobre_random_forest": {
+  "total": {
+   "ganho": 0.031225292700560847,
+   "ic95": [
+    0.021300703719792115,
+    0.040428207899125504
+   ],
+   "meses": 33
+  },
+  "oficial": {
+   "ganho": 0.03906492538132844,
+   "ic95": [
+    0.018295312471029203,
+    0.05437315744265628
+   ],
+   "meses": 11
+  },
+  "reconstruido": {
+   "ganho": 0.027056862486266486,
+   "ic95": [
+    0.016628167686449476,
+    0.03611736434471792
+   ],
+   "meses": 22
+  }
+ }
+}

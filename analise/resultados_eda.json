@@ -1,0 +1,1154 @@
+{
+  "alvo": {
+    "linhas_regiao_dia": 75411,
+    "dias": 3591,
+    "regioes": 21,
+    "regiao_dia_zero_pct": 10.1,
+    "regiao_dia_media": 1752.0,
+    "regiao_dia_mediana": 348.0,
+    "regiao_dia_p99": 20873.0,
+    "cidade_top5pct_dias_share_pct": 21.2,
+    "cidade_top1pct_dias_share_pct": 7.8,
+    "autocorr_cidade": {
+      "lag1": 0.308,
+      "lag2": 0.18,
+      "lag7": 0.137,
+      "lag30": 0.082,
+      "lag60": 0.029
+    },
+    "autocorr_cidade_clima": {
+      "lag1": 0.278,
+      "lag2": 0.175,
+      "lag7": 0.16,
+      "lag60": 0.095
+    },
+    "figura": "figuras/00_alvo_cauda.png"
+  },
+  "sazonal": {
+    "media_dia_por_mes": {
+      "1": 34907,
+      "2": 31345,
+      "3": 34255,
+      "4": 29176,
+      "5": 30220,
+      "6": 29625,
+      "7": 29473,
+      "8": 38701,
+      "9": 54990,
+      "10": 53147,
+      "11": 36425,
+      "12": 39149
+    },
+    "chuva_media_por_mes_mm": {
+      "1": 12.6,
+      "2": 14.3,
+      "3": 15.1,
+      "4": 15.3,
+      "5": 13.6,
+      "6": 6.3,
+      "7": 2.8,
+      "8": 2.2,
+      "9": 3.3,
+      "10": 5.7,
+      "11": 8.5,
+      "12": 14.1
+    },
+    "media_dia_por_ano": {
+      "2017": 42373,
+      "2018": 39317,
+      "2019": 50908,
+      "2020": 38326,
+      "2021": 38784,
+      "2022": 28608,
+      "2023": 30818,
+      "2024": 32085,
+      "2025": 33956,
+      "2026": 32048
+    },
+    "media_dia_por_dia_semana": {
+      "0": 37719,
+      "1": 38298,
+      "2": 38077,
+      "3": 36331,
+      "4": 35018,
+      "5": 34642,
+      "6": 37519
+    },
+    "corr_mes_ch_chuva": -0.44,
+    "figura": "figuras/01_sazonal_tendencia.png"
+  },
+  "quebra_2021": {
+    "share_por_ano_pct": {
+      "2017": {
+        "clima": 7.1,
+        "equipamento": 68.0,
+        "outras": 19.0,
+        "programada": 4.7,
+        "sobrecarga": 1.2
+      },
+      "2018": {
+        "clima": 8.8,
+        "equipamento": 67.3,
+        "outras": 12.5,
+        "programada": 9.5,
+        "sobrecarga": 1.9
+      },
+      "2019": {
+        "clima": 12.9,
+        "equipamento": 66.5,
+        "outras": 12.8,
+        "programada": 7.0,
+        "sobrecarga": 0.8
+      },
+      "2020": {
+        "clima": 10.5,
+        "equipamento": 66.0,
+        "outras": 14.9,
+        "programada": 8.3,
+        "sobrecarga": 0.3
+      },
+      "2021": {
+        "clima": 18.2,
+        "equipamento": 41.2,
+        "outras": 32.4,
+        "programada": 4.3,
+        "sobrecarga": 3.9
+      },
+      "2022": {
+        "clima": 20.5,
+        "equipamento": 36.9,
+        "outras": 30.3,
+        "programada": 4.6,
+        "sobrecarga": 7.7
+      },
+      "2023": {
+        "clima": 22.9,
+        "equipamento": 49.1,
+        "outras": 20.3,
+        "programada": 5.6,
+        "sobrecarga": 2.1
+      },
+      "2024": {
+        "clima": 18.2,
+        "equipamento": 44.4,
+        "outras": 26.6,
+        "programada": 9.9,
+        "sobrecarga": 1.0
+      },
+      "2025": {
+        "clima": 29.6,
+        "equipamento": 32.0,
+        "outras": 26.7,
+        "programada": 10.5,
+        "sobrecarga": 1.2
+      },
+      "2026": {
+        "clima": 18.8,
+        "equipamento": 34.9,
+        "outras": 28.5,
+        "programada": 14.4,
+        "sobrecarga": 3.4
+      }
+    },
+    "chuva_anual_mm_era5": {
+      "2017": 3611.0,
+      "2018": 3322.0,
+      "2019": 3584.0,
+      "2020": 3611.0,
+      "2021": 3808.0,
+      "2022": 3270.0,
+      "2023": 3043.0,
+      "2024": 3175.0,
+      "2025": 3496.0,
+      "2026": 2920.0
+    },
+    "clima_share_2017_2020": 9.8,
+    "clima_share_2021_2026": 21.4,
+    "equip_share_2017_2020": 67.0,
+    "equip_share_2021_2026": 39.8,
+    "figura": "figuras/02_quebra_2021.png"
+  },
+  "H1": {
+    "por_ano": {
+      "2017": {
+        "alimentadores": 226,
+        "top10pct_share": 36.5,
+        "top20pct_share": 52.7,
+        "gini": 0.516
+      },
+      "2018": {
+        "alimentadores": 250,
+        "top10pct_share": 40.7,
+        "top20pct_share": 56.5,
+        "gini": 0.559
+      },
+      "2019": {
+        "alimentadores": 258,
+        "top10pct_share": 45.3,
+        "top20pct_share": 60.1,
+        "gini": 0.597
+      },
+      "2020": {
+        "alimentadores": 282,
+        "top10pct_share": 42.7,
+        "top20pct_share": 58.6,
+        "gini": 0.587
+      },
+      "2021": {
+        "alimentadores": 283,
+        "top10pct_share": 42.8,
+        "top20pct_share": 59.5,
+        "gini": 0.583
+      },
+      "2022": {
+        "alimentadores": 280,
+        "top10pct_share": 38.6,
+        "top20pct_share": 56.7,
+        "gini": 0.557
+      },
+      "2023": {
+        "alimentadores": 311,
+        "top10pct_share": 37.2,
+        "top20pct_share": 55.7,
+        "gini": 0.555
+      },
+      "2024": {
+        "alimentadores": 324,
+        "top10pct_share": 36.1,
+        "top20pct_share": 54.3,
+        "gini": 0.539
+      },
+      "2025": {
+        "alimentadores": 328,
+        "top10pct_share": 36.4,
+        "top20pct_share": 53.8,
+        "gini": 0.533
+      },
+      "2026": {
+        "alimentadores": 330,
+        "top10pct_share": 39.5,
+        "top20pct_share": 56.7,
+        "gini": 0.556
+      }
+    },
+    "2021_2026": {
+      "alimentadores": 334,
+      "top20pct_share": 51.4,
+      "top20pct_share_por_consumidor": 44.6,
+      "gini": 0.495
+    },
+    "estabilidade_ano_a_ano": {
+      "2018": {
+        "sobreposicao_top20_pct": 50.0,
+        "spearman": 0.65
+      },
+      "2019": {
+        "sobreposicao_top20_pct": 50.0,
+        "spearman": 0.72
+      },
+      "2020": {
+        "sobreposicao_top20_pct": 57.7,
+        "spearman": 0.8
+      },
+      "2021": {
+        "sobreposicao_top20_pct": 41.8,
+        "spearman": 0.68
+      },
+      "2022": {
+        "sobreposicao_top20_pct": 49.1,
+        "spearman": 0.74
+      },
+      "2023": {
+        "sobreposicao_top20_pct": 52.7,
+        "spearman": 0.69
+      },
+      "2024": {
+        "sobreposicao_top20_pct": 56.5,
+        "spearman": 0.71
+      },
+      "2025": {
+        "sobreposicao_top20_pct": 60.9,
+        "spearman": 0.77
+      },
+      "2026": {
+        "sobreposicao_top20_pct": 66.2,
+        "spearman": 0.85
+      }
+    },
+    "figura": "figuras/03_h1_concentracao.png"
+  },
+  "H2": {
+    "dias": 2130,
+    "dias_secos": 1052,
+    "dias_chuva_forte": 271,
+    "grupos": {
+      "clima": {
+        "razao_forte_vs_seco": 1.9,
+        "ic95": [
+          1.51,
+          2.46
+        ],
+        "spearman_chuva": 0.244,
+        "spearman_rajada": -0.066,
+        "media_por_faixa": {
+          "< 5 mm": 5122,
+          "5–20": 8588,
+          "20–50": 9093,
+          "> 50 mm": 15102
+        }
+      },
+      "equipamento": {
+        "razao_forte_vs_seco": 0.97,
+        "ic95": [
+          0.81,
+          1.15
+        ],
+        "spearman_chuva": -0.099,
+        "spearman_rajada": 0.068,
+        "media_por_faixa": {
+          "< 5 mm": 13184,
+          "5–20": 12980,
+          "20–50": 12875,
+          "> 50 mm": 11648
+        }
+      },
+      "sobrecarga": {
+        "razao_forte_vs_seco": 0.7,
+        "ic95": [
+          0.46,
+          1.03
+        ],
+        "spearman_chuva": -0.093,
+        "spearman_rajada": 0.008,
+        "media_por_faixa": {
+          "< 5 mm": 1114,
+          "5–20": 974,
+          "20–50": 837,
+          "> 50 mm": 343
+        }
+      },
+      "outras": {
+        "razao_forte_vs_seco": 1.03,
+        "ic95": [
+          0.84,
+          1.25
+        ],
+        "spearman_chuva": -0.041,
+        "spearman_rajada": 0.041,
+        "media_por_faixa": {
+          "< 5 mm": 9139,
+          "5–20": 8778,
+          "20–50": 9706,
+          "> 50 mm": 6648
+        }
+      },
+      "programada": {
+        "razao_forte_vs_seco": 0.66,
+        "ic95": [
+          0.52,
+          0.84
+        ],
+        "spearman_chuva": -0.145,
+        "spearman_rajada": 0.14,
+        "media_por_faixa": {
+          "< 5 mm": 2872,
+          "5–20": 2536,
+          "20–50": 1965,
+          "> 50 mm": 1400
+        }
+      }
+    },
+    "metodo_ic": "bootstrap em blocos de 14 dias do calendário",
+    "nota_chuva": "chuva = soma das 24 horas do máximo horário entre os 5 pontos (ERA5); fica acima do total de qualquer ponto isolado, então '20 mm' não equivale a 20 mm numa estação",
+    "robustez_inmet": {
+      "clima": 5.11,
+      "equipamento": 1.64
+    },
+    "robustez_inmet_ic95": {
+      "clima": [
+        3.87,
+        6.88
+      ],
+      "equipamento": [
+        1.42,
+        1.9
+      ]
+    },
+    "robustez_inmet_dias": 2127,
+    "figura": "figuras/04_h2_chuva_por_causa.png"
+  },
+  "H3": {
+    "nota": "anomalia da temperatura máxima; três versões, da mais ingênua para a mais controlada",
+    "chuva_media_por_quintil_mm": [
+      17.7,
+      13.0,
+      7.5,
+      5.4,
+      2.6
+    ],
+    "metodo_ic": "bootstrap em blocos de 14 dias do calendário",
+    "equipamento": {
+      "mes_todos_dias": {
+        "razao_Q5_vs_Q1": 1.06,
+        "ic95": [
+          0.92,
+          1.25
+        ],
+        "spearman": 0.118,
+        "media_por_quintil": {
+          "Q1 mais frio": 14335,
+          "Q2": 11211,
+          "Q3": 11853,
+          "Q4": 12649,
+          "Q5 mais quente": 15203
+        }
+      },
+      "mes_dias_secos": {
+        "razao_Q5_vs_Q1": 1.54,
+        "ic95": [
+          1.26,
+          1.98
+        ],
+        "spearman": 0.224,
+        "media_por_quintil": {
+          "Q1 mais frio": 11341,
+          "Q2": 12184,
+          "Q3": 13178,
+          "Q4": 11669,
+          "Q5 mais quente": 17508
+        }
+      },
+      "ano_mes_dias_secos": {
+        "razao_Q5_vs_Q1": 1.07,
+        "ic95": [
+          0.85,
+          1.38
+        ],
+        "spearman": 0.08,
+        "media_por_quintil": {
+          "Q1 mais frio": 13077,
+          "Q2": 12010,
+          "Q3": 12674,
+          "Q4": 14114,
+          "Q5 mais quente": 14013
+        }
+      }
+    },
+    "sobrecarga": {
+      "mes_todos_dias": {
+        "razao_Q5_vs_Q1": 1.07,
+        "ic95": [
+          0.74,
+          1.6
+        ],
+        "spearman": 0.038,
+        "media_por_quintil": {
+          "Q1 mais frio": 991,
+          "Q2": 960,
+          "Q3": 1229,
+          "Q4": 855,
+          "Q5 mais quente": 1063
+        }
+      },
+      "mes_dias_secos": {
+        "razao_Q5_vs_Q1": 1.32,
+        "ic95": [
+          0.73,
+          2.37
+        ],
+        "spearman": 0.059,
+        "media_por_quintil": {
+          "Q1 mais frio": 897,
+          "Q2": 1324,
+          "Q3": 1285,
+          "Q4": 874,
+          "Q5 mais quente": 1183
+        }
+      },
+      "ano_mes_dias_secos": {
+        "razao_Q5_vs_Q1": 3.0,
+        "ic95": [
+          1.72,
+          4.92
+        ],
+        "spearman": 0.1,
+        "media_por_quintil": {
+          "Q1 mais frio": 625,
+          "Q2": 749,
+          "Q3": 1245,
+          "Q4": 1074,
+          "Q5 mais quente": 1877
+        }
+      }
+    },
+    "clima": {
+      "mes_todos_dias": {
+        "razao_Q5_vs_Q1": 0.57,
+        "ic95": [
+          0.33,
+          1.04
+        ],
+        "spearman": -0.265,
+        "media_por_quintil": {
+          "Q1 mais frio": 10591,
+          "Q2": 7238,
+          "Q3": 6243,
+          "Q4": 4952,
+          "Q5 mais quente": 6016
+        }
+      },
+      "mes_dias_secos": {
+        "razao_Q5_vs_Q1": 0.5,
+        "ic95": [
+          0.32,
+          0.77
+        ],
+        "spearman": -0.154,
+        "media_por_quintil": {
+          "Q1 mais frio": 7650,
+          "Q2": 5850,
+          "Q3": 5105,
+          "Q4": 3094,
+          "Q5 mais quente": 3823
+        }
+      },
+      "ano_mes_dias_secos": {
+        "razao_Q5_vs_Q1": 0.46,
+        "ic95": [
+          0.32,
+          0.7
+        ],
+        "spearman": -0.089,
+        "media_por_quintil": {
+          "Q1 mais frio": 7530,
+          "Q2": 5703,
+          "Q3": 4844,
+          "Q4": 3977,
+          "Q5 mais quente": 3486
+        }
+      }
+    },
+    "sobrecarga_robustez": {
+      "razao_sem_5_maiores_dias": 2.39,
+      "ocorrencias_por_dia_Q1": 4.79,
+      "ocorrencias_por_dia_Q5": 7.45,
+      "parte_da_luz_perdida_2021_2026_pct": 3.2,
+      "nota": "9 comparações (3 versões × 3 grupos) sem correção: tratar como sinal a confirmar no modelo"
+    },
+    "estacao": {
+      "equip_media_dia_jan_abr": 13436,
+      "equip_media_dia_set_out": 18296,
+      "equip_razao_set_out_vs_jan_abr": 1.36,
+      "tmax_jan_abr": 29.9,
+      "tmax_set_out": 33.6,
+      "duracao_media_h_jan_abr": 3.26,
+      "duracao_media_h_set_out": 4.28,
+      "duracao_equip_h_jan_abr": 2.87,
+      "duracao_equip_h_set_out": 4.29,
+      "tmax_agosto": 33.2,
+      "equip_media_dia_agosto": 12345,
+      "spearman_mes_tmax_equip": 0.11,
+      "media_dia_por_mes_e_grupo": {
+        "1": {
+          "clima": 7655,
+          "equipamento": 12461,
+          "outras": 6598,
+          "programada": 1968,
+          "sobrecarga": 855
+        },
+        "2": {
+          "clima": 6293,
+          "equipamento": 14690,
+          "outras": 7674,
+          "programada": 2063,
+          "sobrecarga": 1294
+        },
+        "3": {
+          "clima": 8164,
+          "equipamento": 13510,
+          "outras": 6114,
+          "programada": 2209,
+          "sobrecarga": 478
+        },
+        "4": {
+          "clima": 4477,
+          "equipamento": 13083,
+          "outras": 8867,
+          "programada": 2181,
+          "sobrecarga": 359
+        },
+        "5": {
+          "clima": 4077,
+          "equipamento": 10133,
+          "outras": 7781,
+          "programada": 1850,
+          "sobrecarga": 741
+        },
+        "6": {
+          "clima": 3482,
+          "equipamento": 12773,
+          "outras": 7698,
+          "programada": 2536,
+          "sobrecarga": 543
+        },
+        "7": {
+          "clima": 3518,
+          "equipamento": 12773,
+          "outras": 6807,
+          "programada": 2817,
+          "sobrecarga": 1133
+        },
+        "8": {
+          "clima": 5294,
+          "equipamento": 12345,
+          "outras": 11002,
+          "programada": 2606,
+          "sobrecarga": 1547
+        },
+        "9": {
+          "clima": 7758,
+          "equipamento": 19576,
+          "outras": 15461,
+          "programada": 2356,
+          "sobrecarga": 1014
+        },
+        "10": {
+          "clima": 9564,
+          "equipamento": 17016,
+          "outras": 12177,
+          "programada": 2488,
+          "sobrecarga": 1742
+        },
+        "11": {
+          "clima": 8690,
+          "equipamento": 11474,
+          "outras": 9708,
+          "programada": 2636,
+          "sobrecarga": 1316
+        },
+        "12": {
+          "clima": 16873,
+          "equipamento": 10738,
+          "outras": 8384,
+          "programada": 1784,
+          "sobrecarga": 1090
+        }
+      }
+    },
+    "figura_estacao": "figuras/09_h3_estacao.png",
+    "figura": "figuras/05_h3_calor.png"
+  },
+  "H4": {
+    "regioes": [
+      {
+        "regiao": "JARAQUI",
+        "razao_forte_vs_seco": 1.6,
+        "ic95": [
+          0.95,
+          2.62
+        ],
+        "ic_inf_exato": 0.9460116268427903,
+        "h_por_consumidor_dia_chuva_forte": 0.075,
+        "h_por_consumidor_dia_seco": 0.047
+      },
+      {
+        "regiao": "JOAO PAULO",
+        "razao_forte_vs_seco": 1.72,
+        "ic95": [
+          1.15,
+          2.72
+        ],
+        "ic_inf_exato": 1.1478240595215317,
+        "h_por_consumidor_dia_chuva_forte": 0.035,
+        "h_por_consumidor_dia_seco": 0.02
+      },
+      {
+        "regiao": "SANTA ETELVINA",
+        "razao_forte_vs_seco": 1.61,
+        "ic95": [
+          0.97,
+          2.74
+        ],
+        "ic_inf_exato": 0.9714752888221634,
+        "h_por_consumidor_dia_chuva_forte": 0.026,
+        "h_por_consumidor_dia_seco": 0.016
+      },
+      {
+        "regiao": "DISTRITO INDUSTRIAL I",
+        "razao_forte_vs_seco": 1.75,
+        "ic95": [
+          0.94,
+          3.46
+        ],
+        "ic_inf_exato": 0.9380814748461743,
+        "h_por_consumidor_dia_chuva_forte": 0.023,
+        "h_por_consumidor_dia_seco": 0.013
+      },
+      {
+        "regiao": "SANTO ANTONIO",
+        "razao_forte_vs_seco": 1.6,
+        "ic95": [
+          0.8,
+          2.97
+        ],
+        "ic_inf_exato": 0.7980630228886204,
+        "h_por_consumidor_dia_chuva_forte": 0.017,
+        "h_por_consumidor_dia_seco": 0.011
+      },
+      {
+        "regiao": "DISTRITO INDUSTRIAL II",
+        "razao_forte_vs_seco": 2.17,
+        "ic95": [
+          0.89,
+          4.39
+        ],
+        "ic_inf_exato": 0.8893283676006482,
+        "h_por_consumidor_dia_chuva_forte": 0.016,
+        "h_por_consumidor_dia_seco": 0.007
+      },
+      {
+        "regiao": "MUTIRAO",
+        "razao_forte_vs_seco": 2.3,
+        "ic95": [
+          1.32,
+          3.83
+        ],
+        "ic_inf_exato": 1.3245217326584982,
+        "h_por_consumidor_dia_chuva_forte": 0.016,
+        "h_por_consumidor_dia_seco": 0.007
+      },
+      {
+        "regiao": "PONTA NEGRA",
+        "razao_forte_vs_seco": 1.83,
+        "ic95": [
+          1.16,
+          2.84
+        ],
+        "ic_inf_exato": 1.159627524750571,
+        "h_por_consumidor_dia_chuva_forte": 0.016,
+        "h_por_consumidor_dia_seco": 0.009
+      },
+      {
+        "regiao": "V 8",
+        "razao_forte_vs_seco": 1.32,
+        "ic95": [
+          0.58,
+          3.43
+        ],
+        "ic_inf_exato": 0.5768646557492023,
+        "h_por_consumidor_dia_chuva_forte": 0.016,
+        "h_por_consumidor_dia_seco": 0.012
+      },
+      {
+        "regiao": "CACHOEIRA GRANDE",
+        "razao_forte_vs_seco": 2.14,
+        "ic95": [
+          1.35,
+          3.58
+        ],
+        "ic_inf_exato": 1.3498953702559462,
+        "h_por_consumidor_dia_chuva_forte": 0.015,
+        "h_por_consumidor_dia_seco": 0.007
+      },
+      {
+        "regiao": "APARECIDA",
+        "razao_forte_vs_seco": 2.49,
+        "ic95": [
+          1.34,
+          4.6
+        ],
+        "ic_inf_exato": 1.344053291927121,
+        "h_por_consumidor_dia_chuva_forte": 0.014,
+        "h_por_consumidor_dia_seco": 0.006
+      },
+      {
+        "regiao": "REDENCAO",
+        "razao_forte_vs_seco": 1.43,
+        "ic95": [
+          0.87,
+          2.38
+        ],
+        "ic_inf_exato": 0.8735997465254067,
+        "h_por_consumidor_dia_chuva_forte": 0.014,
+        "h_por_consumidor_dia_seco": 0.01
+      },
+      {
+        "regiao": "COMPENSA",
+        "razao_forte_vs_seco": 3.42,
+        "ic95": [
+          1.47,
+          7.68
+        ],
+        "ic_inf_exato": 1.4705749980761917,
+        "h_por_consumidor_dia_chuva_forte": 0.013,
+        "h_por_consumidor_dia_seco": 0.004
+      },
+      {
+        "regiao": "SERINGAL MIRIM",
+        "razao_forte_vs_seco": 2.27,
+        "ic95": [
+          1.05,
+          5.46
+        ],
+        "ic_inf_exato": 1.0527574997966211,
+        "h_por_consumidor_dia_chuva_forte": 0.013,
+        "h_por_consumidor_dia_seco": 0.006
+      },
+      {
+        "regiao": "FLORES",
+        "razao_forte_vs_seco": 2.0,
+        "ic95": [
+          0.87,
+          4.4
+        ],
+        "ic_inf_exato": 0.8684087865274256,
+        "h_por_consumidor_dia_chuva_forte": 0.012,
+        "h_por_consumidor_dia_seco": 0.006
+      },
+      {
+        "regiao": "MARAPATA",
+        "razao_forte_vs_seco": 2.23,
+        "ic95": [
+          0.99,
+          4.44
+        ],
+        "ic_inf_exato": 0.9880988867998195,
+        "h_por_consumidor_dia_chuva_forte": 0.011,
+        "h_por_consumidor_dia_seco": 0.005
+      },
+      {
+        "regiao": "CENTRO",
+        "razao_forte_vs_seco": 1.62,
+        "ic95": [
+          0.84,
+          3.29
+        ],
+        "ic_inf_exato": 0.8413542782531089,
+        "h_por_consumidor_dia_chuva_forte": 0.01,
+        "h_por_consumidor_dia_seco": 0.006
+      },
+      {
+        "regiao": "CIDADE NOVA",
+        "razao_forte_vs_seco": 1.4,
+        "ic95": [
+          0.72,
+          2.99
+        ],
+        "ic_inf_exato": 0.7203116782535589,
+        "h_por_consumidor_dia_chuva_forte": 0.009,
+        "h_por_consumidor_dia_seco": 0.006
+      },
+      {
+        "regiao": "DISTRITO INDUSTRIAL III",
+        "razao_forte_vs_seco": 1.48,
+        "ic95": [
+          0.46,
+          3.64
+        ],
+        "ic_inf_exato": 0.45870301416865294,
+        "h_por_consumidor_dia_chuva_forte": 0.006,
+        "h_por_consumidor_dia_seco": 0.004
+      },
+      {
+        "regiao": "CACHOEIRINHA",
+        "razao_forte_vs_seco": 1.26,
+        "ic95": [
+          0.43,
+          3.03
+        ],
+        "ic_inf_exato": 0.4250095128500544,
+        "h_por_consumidor_dia_chuva_forte": 0.005,
+        "h_por_consumidor_dia_seco": 0.004
+      },
+      {
+        "regiao": "SAO JOSE",
+        "razao_forte_vs_seco": 2.32,
+        "ic95": [
+          0.99,
+          4.94
+        ],
+        "ic_inf_exato": 0.9853956749997144,
+        "h_por_consumidor_dia_chuva_forte": 0.005,
+        "h_por_consumidor_dia_seco": 0.002
+      }
+    ],
+    "amplitude_h_por_cons_chuva_forte": [
+      0.005,
+      0.075
+    ],
+    "razao_maior_menor": 15.0,
+    "nota": "chuva é a mesma para toda a cidade (ERA5 cobre Manaus com 2 células): parte da diferença pode ser chuva local diferente",
+    "razao_amplitude": [
+      1.26,
+      3.42
+    ],
+    "regioes_com_aumento_significativo": 7,
+    "significativas_em_20_sementes": [
+      7,
+      9
+    ],
+    "metodo_ic": "bootstrap em blocos de 14 dias; sem correção para 21 comparações",
+    "nota_denominador": "horas por consumidor por região usam o nº de consumidores do conjunto de 2025, que não casa exatamente com os alimentadores atribuídos à região (ex.: Jaraqui sai pior que João Paulo, ao contrário do DEC oficial); por isso a medida principal é a razão chuva forte / seco",
+    "figura": "figuras/06_h4_regioes.png"
+  },
+  "H5": {
+    "nota": "data da troca em conflito nas fontes (10/03 ou 10/04/2026); testamos as duas, comparando os mesmos meses de 2024 e 2025",
+    "desde_10_03": {
+      "2024": {
+        "media_dia": 36105,
+        "media_dia_clima": 6442,
+        "chuva_total_mm": 1777,
+        "dias_chuva_forte": 26,
+        "dias": 236,
+        "media_dia_seco": 33847
+      },
+      "2025": {
+        "media_dia": 28840,
+        "media_dia_clima": 5684,
+        "chuva_total_mm": 1656,
+        "dias_chuva_forte": 19,
+        "dias": 236,
+        "media_dia_seco": 25930
+      },
+      "2026": {
+        "media_dia": 33447,
+        "media_dia_clima": 5685,
+        "chuva_total_mm": 1959,
+        "dias_chuva_forte": 28,
+        "dias": 236,
+        "media_dia_seco": 34598
+      },
+      "razao_2026_vs_2024": {
+        "razao": 0.93,
+        "ic95": [
+          0.67,
+          1.25
+        ]
+      },
+      "razao_2026_vs_2025": {
+        "razao": 1.16,
+        "ic95": [
+          0.91,
+          1.44
+        ]
+      }
+    },
+    "desde_10_04": {
+      "2024": {
+        "media_dia": 35069,
+        "media_dia_clima": 4976,
+        "chuva_total_mm": 1382,
+        "dias_chuva_forte": 19,
+        "dias": 205,
+        "media_dia_seco": 34034
+      },
+      "2025": {
+        "media_dia": 28418,
+        "media_dia_clima": 5164,
+        "chuva_total_mm": 1191,
+        "dias_chuva_forte": 11,
+        "dias": 205,
+        "media_dia_seco": 26173
+      },
+      "2026": {
+        "media_dia": 34117,
+        "media_dia_clima": 5458,
+        "chuva_total_mm": 1485,
+        "dias_chuva_forte": 21,
+        "dias": 205,
+        "media_dia_seco": 35253
+      },
+      "razao_2026_vs_2024": {
+        "razao": 0.97,
+        "ic95": [
+          0.66,
+          1.38
+        ]
+      },
+      "razao_2026_vs_2025": {
+        "razao": 1.2,
+        "ic95": [
+          0.9,
+          1.51
+        ]
+      }
+    },
+    "figura": "figuras/07_h5_troca_controle.png"
+  },
+  "conferencia_grades": {
+    "periodo": "2024-02-01 em diante, mesmos dias para as três fontes",
+    "dias": 1002,
+    "era5": {
+      "pearson": 0.43,
+      "spearman": 0.65,
+      "pega_chuva_forte_pct": 41.2,
+      "pearson_rajada": 0.23
+    },
+    "previsao_arquivada": {
+      "pearson": 0.45,
+      "spearman": 0.61,
+      "pega_chuva_forte_pct": 53.5,
+      "pearson_rajada": 0.4
+    },
+    "previsao_vespera": {
+      "pearson": 0.4,
+      "spearman": 0.57,
+      "pega_chuva_forte_pct": 37.7,
+      "pearson_rajada": 0.29
+    }
+  },
+  "sinal_clima": {
+    "vespera_pega_chuva_forte_pct": 37.7,
+    "vespera_pega_chuva_forte_dias": 114,
+    "vespera_regra": "dias com > 20 mm na estação INMET A101 desde 2024-02-01; acerto = previsão da véspera > 20 mm (máximo dos 5 pontos)",
+    "cobertura": {
+      "obs_precipitation_max_soma": {
+        "desde": "2017-01-01",
+        "dias_com_valor": 3591
+      },
+      "arq_cape_max_dia": {
+        "desde": "2021-03-22",
+        "dias_com_valor": 2050
+      },
+      "d1_cape_max_dia": {
+        "desde": "2024-01-19",
+        "dias_com_valor": 1017
+      },
+      "d1_wind_gusts_10m_max_dia": {
+        "desde": "2024-01-19",
+        "dias_com_valor": 1017
+      },
+      "d1_precipitation_max_soma": {
+        "desde": "2024-01-19",
+        "dias_com_valor": 1017
+      },
+      "inmet_chuva_soma": {
+        "desde": "2017-01-01",
+        "dias_com_valor": 3588
+      }
+    },
+    "nota_cape": "o ERA5 observado não tem CAPE: não dá para treinar com CAPE observado e testar com CAPE previsto",
+    "periodo": "2024-01-19 em diante (existe previsão da véspera)",
+    "spearman_ch_clima": {
+      "chuva_observada_era5": 0.329,
+      "chuva_estacao_inmet": 0.464,
+      "chuva_prevista_vespera": 0.294,
+      "rajada_observada_era5": -0.113
+    },
+    "figura": "figuras/08_sinal_previsao.png"
+  },
+  "queimadas": {
+    "fonte": "INPE, satélite de referência AQUA_M-T; focos dos 7 dias anteriores (até a véspera)",
+    "hora_media_passagem_por_ano": {
+      "2017": 13.46,
+      "2018": 13.44,
+      "2019": 13.43,
+      "2020": 13.46,
+      "2021": 13.47,
+      "2022": 13.58,
+      "2023": 13.82,
+      "2024": 14.2,
+      "2025": 14.79,
+      "2026": 15.65
+    },
+    "nota_deriva": "a órbita do Aqua derivou: a passagem foi ficando mais tarde, mais perto do pico diário do fogo. Contagens de anos diferentes não usam a mesma régua; só comparações dentro do mesmo mês valem",
+    "nota_bootstrap_ago_nov": "os blocos de 14 dias juntam meses de anos diferentes (30/nov encosta em 1/ago do ano seguinte)",
+    "nota_escolhas": "3 raios, todos os dias e dias secos, a janela ago–nov e o raio de 150 km foram escolhidos olhando os dados",
+    "focos_150km_por_mes": {
+      "1": 173,
+      "2": 84,
+      "3": 81,
+      "4": 55,
+      "5": 54,
+      "6": 184,
+      "7": 978,
+      "8": 3034,
+      "9": 4556,
+      "10": 3404,
+      "11": 902,
+      "12": 344
+    },
+    "spearman_bruto": {
+      "50km": 0.178,
+      "150km": 0.227,
+      "300km": 0.231
+    },
+    "spearman_dentro_ano_mes": {
+      "50km": 0.009,
+      "150km": 0.055,
+      "300km": 0.056
+    },
+    "spearman_dentro_ano_mes_dias_secos_150km": 0.068,
+    "spearman_dentro_ano_mes_ago_nov_150km": 0.112,
+    "dias_ago_nov": 1190,
+    "razao_Q5_vs_Q1_ago_nov": 1.39,
+    "ic95_ago_nov": [
+      1.15,
+      1.67
+    ],
+    "spearman_por_grupo_dentro_ano_mes_2021": {
+      "equipamento": 0.09,
+      "outras": 0.027,
+      "clima": -0.016,
+      "sobrecarga": -0.003
+    },
+    "set_out_por_ano": {
+      "2017": {
+        "media_dia": 62757,
+        "focos_150km": 329
+      },
+      "2018": {
+        "media_dia": 57355,
+        "focos_150km": 798
+      },
+      "2019": {
+        "media_dia": 92411,
+        "focos_150km": 317
+      },
+      "2020": {
+        "media_dia": 51584,
+        "focos_150km": 497
+      },
+      "2021": {
+        "media_dia": 42465,
+        "focos_150km": 526
+      },
+      "2022": {
+        "media_dia": 39136,
+        "focos_150km": 949
+      },
+      "2023": {
+        "media_dia": 49862,
+        "focos_150km": 1700
+      },
+      "2024": {
+        "media_dia": 60694,
+        "focos_150km": 823
+      },
+      "2025": {
+        "media_dia": 30682,
+        "focos_150km": 283
+      },
+      "2026": {
+        "media_dia": 53588,
+        "focos_150km": 1738
+      }
+    },
+    "spearman_entre_anos_set_out": -0.12,
+    "controle_ago_nov": {
+      "coef_padronizado": {
+        "fogo": 0.1,
+        "chuva_7_dias": 0.007,
+        "calor_7_dias": 0.104,
+        "chuva_do_dia": 0.181
+      },
+      "ic95_fogo": [
+        0.01,
+        0.209
+      ],
+      "spearman_fogo_calor7_dentro_ano_mes": 0.72,
+      "spearman_fogo_chuva7_dentro_ano_mes": -0.51
+    },
+    "figura": "figuras/10_queimadas.png"
+  }
+}

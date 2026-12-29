@@ -1,0 +1,132 @@
+{
+ "bairros": 63,
+ "k_escolhido_em_2024": 2000,
+ "kp_escolhido_em_2024": 0,
+ "anos_no_perfil": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "alvos": {
+  "2024": {
+   "perfil": {
+    "erro_x1e6": 94.634,
+    "spearman": 0.696,
+    "ganho_sobre_ultimo_%": [
+     5.0,
+     -25.7,
+     31.9
+    ]
+   },
+   "perfil_enc": {
+    "erro_x1e6": 94.634,
+    "spearman": 0.696,
+    "ganho_sobre_ultimo_%": [
+     5.0,
+     -25.7,
+     31.9
+    ],
+    "ganho_sobre_encolhido_%": [
+     2.4,
+     -21.7,
+     24.1
+    ]
+   },
+   "ultimo": {
+    "erro_x1e6": 99.565,
+    "spearman": 0.714
+   },
+   "media": {
+    "erro_x1e6": 99.565,
+    "spearman": 0.714,
+    "ganho_sobre_ultimo_%": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "encolhido": {
+    "erro_x1e6": 97.005,
+    "spearman": 0.677,
+    "ganho_sobre_ultimo_%": [
+     2.6,
+     -13.5,
+     15.0
+    ]
+   },
+   "cidade": {
+    "erro_x1e6": 137.356,
+    "spearman": null,
+    "ganho_sobre_ultimo_%": [
+     -38.0,
+     -119.0,
+     19.4
+    ]
+   }
+  },
+  "2025": {
+   "perfil": {
+    "erro_x1e6": 132.923,
+    "spearman": 0.618,
+    "ganho_sobre_ultimo_%": [
+     11.5,
+     -14.1,
+     31.9
+    ]
+   },
+   "perfil_enc": {
+    "erro_x1e6": 132.923,
+    "spearman": 0.618,
+    "ganho_sobre_ultimo_%": [
+     11.5,
+     -14.1,
+     31.9
+    ],
+    "ganho_sobre_encolhido_%": [
+     5.9,
+     -21.6,
+     27.0
+    ]
+   },
+   "ultimo": {
+    "erro_x1e6": 150.202,
+    "spearman": 0.525
+   },
+   "media": {
+    "erro_x1e6": 183.553,
+    "spearman": 0.555,
+    "ganho_sobre_ultimo_%": [
+     -22.2,
+     -43.9,
+     -4.3
+    ]
+   },
+   "encolhido": {
+    "erro_x1e6": 141.318,
+    "spearman": 0.54,
+    "ganho_sobre_ultimo_%": [
+     5.9,
+     -2.6,
+     15.5
+    ]
+   },
+   "cidade": {
+    "erro_x1e6": 200.173,
+    "spearman": null,
+    "ganho_sobre_ultimo_%": [
+     -33.3,
+     -100.5,
+     11.6
+    ]
+   }
+  }
+ },
+ "spearman_entre_anos": {
+  "2023x2024": 0.714,
+  "2023x2025": 0.507,
+  "2024x2025": 0.525
+ }
+}

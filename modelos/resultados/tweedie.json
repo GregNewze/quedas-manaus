@@ -1,0 +1,110 @@
+{
+ "modelo": "tweedie",
+ "cv": {
+  "2020": {
+   "pinball": 811.9123676604239,
+   "cobertura_80": 0.8249414519906323,
+   "mae_mediana": 2272.9006863631034,
+   "n": 5124,
+   "pinball_temporal": 918.5988468208454,
+   "cobertura_80_temporal": 0.8324175824175825,
+   "n_temporal": 728
+  },
+  "2021": {
+   "pinball": 833.109945583175,
+   "cobertura_80": 0.8189823874755382,
+   "mae_mediana": 2352.5764554876528,
+   "n": 5110,
+   "pinball_temporal": 824.3941683205903,
+   "cobertura_80_temporal": 0.8055555555555556,
+   "n_temporal": 756
+  },
+  "2022": {
+   "pinball": 633.1250670265649,
+   "cobertura_80": 0.8796477495107632,
+   "mae_mediana": 1775.0791349766278,
+   "n": 5110,
+   "pinball_temporal": 742.9173152683957,
+   "cobertura_80_temporal": 0.8529411764705882,
+   "n_temporal": 714
+  },
+  "2023": {
+   "pinball": 568.2399252868242,
+   "cobertura_80": 0.859491193737769,
+   "mae_mediana": 1794.458291353095,
+   "n": 5110,
+   "pinball_temporal": 721.8977837331383,
+   "cobertura_80_temporal": 0.8415178571428571,
+   "n_temporal": 448
+  }
+ },
+ "cv_pinball_medio": 711.5968263892471,
+ "teste_previsao_vespera": {
+  "pinball": 643.377184813618,
+  "cobertura_80": 0.8505264655663062,
+  "mae_mediana": 1908.9602586382334,
+  "n": 14056,
+  "pinball_temporal": 707.0365937202135,
+  "cobertura_80_temporal": 0.8255813953488372,
+  "n_temporal": 1806
+ },
+ "teste_clima_observado": {
+  "pinball": 642.2667485214436,
+  "cobertura_80": 0.8476807057484348,
+  "mae_mediana": 1914.9540960349946,
+  "n": 14056,
+  "pinball_temporal": 718.2665082232055,
+  "cobertura_80_temporal": 0.8255813953488372,
+  "n_temporal": 1806
+ },
+ "teste_por_ano": {
+  "2024": 666.8531464265698,
+  "2025": 681.516946699772,
+  "2026": 571.714486692614
+ },
+ "teste_rotulo_oficial": {
+  "pinball": 666.8531464265698,
+  "cobertura_80": 0.8266524520255863,
+  "mae_mediana": 1967.3287933999275,
+  "n": 4690,
+  "pinball_temporal": 670.5078046170107,
+  "cobertura_80_temporal": 0.813953488372093,
+  "n_temporal": 602
+ },
+ "teste_rotulo_reconstruido": {
+  "pinball": 631.6216584453982,
+  "cobertura_80": 0.8624813153961136,
+  "mae_mediana": 1879.7323675393282,
+  "n": 9366,
+  "pinball_temporal": 725.3009882718147,
+  "cobertura_80_temporal": 0.8313953488372093,
+  "n_temporal": 1204
+ },
+ "segundos": 2.6,
+ "features_sha256": "472b8aea428bfcd29264727afa8df8ee8c44d9b8dcf5c796f0ade8e0afd6a829",
+ "parametros": {
+  "power": 1.5,
+  "alpha": 0.001
+ },
+ "importancias": {
+  "hist_media_90d": 0.0402,
+  "hist_media_365d": 0.2964,
+  "hist_p90_365d": 0.4659,
+  "hist_frac_zero_365d": 0.0147,
+  "hist_clima_365d": 0.215,
+  "hist_mesmo_mes_ano_ant": 0.0118,
+  "cal_mes": 0.0535,
+  "cal_doy_sen": 0.1576,
+  "cal_doy_cos": 0.0167,
+  "cal_dia_semana": 0.0219,
+  "wx_chuva": 0.0155,
+  "wx_chuva_pico": 0.0536,
+  "wx_chuva_media_pontos": 0.0021,
+  "wx_chuva_espalhamento": 0.0512,
+  "wx_tmax_anom": 0.0659,
+  "wx_rajada": 0.011,
+  "passado_chuva_anteontem": 0.0386,
+  "passado_dias_sem_chuva_forte": 0.0289,
+  "fogo_7d_z": 0.0904
+ }
+}

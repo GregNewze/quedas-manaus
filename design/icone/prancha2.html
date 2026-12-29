@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#050505;color:#9aa3b2;font:14px system-ui;display:flex;flex-direction:column;align-items:center;gap:26px;padding:34px 0}
+.l{display:flex;gap:40px}.c{display:flex;flex-direction:column;align-items:center;gap:12px}
+.p{display:flex;gap:16px;align-items:center;background:#fff;padding:12px 16px;border-radius:10px}
+.t{display:flex;gap:16px;align-items:center;background:#202124;padding:10px 16px;border-radius:10px}
+</style></head><body><div class="l">
+<div class="c"><img src="conceito-1-meia-luz.svg" width="220"><b>1 · meia-luz</b></div>
+<div class="c"><img src="conceito-2-ponte.svg" width="220"><b>2 · ponte</b></div>
+<div class="c"><img src="conceito-3-casas.svg" width="220"><b>3 · casas</b></div>
+<div class="c"><img src="conceito-4-petalas.svg" width="220"><b>4 · pétalas</b></div></div>
+<div class="p" id="p"></div><div class="t" id="t"></div>
+<script>for(const id of["p","t"])for(const w of[64,32,16])for(const n of["1-meia-luz","2-ponte","3-casas","4-petalas"])document.getElementById(id).insertAdjacentHTML("beforeend",`<img src="conceito-${n}.svg" width="${w}">`)</script>
+</body></html>

@@ -1,0 +1,175 @@
+{
+ "periodo": [
+  "2014-01-01",
+  "2026-10-01"
+ ],
+ "rio": {
+  "telemetria_x_historico": {
+   "dias_em_comum": 30,
+   "dif_media_m": -0.013,
+   "dif_max_m": 0.029
+  },
+  "minimo_por_ano_m": {
+   "2014": 19.9,
+   "2015": 15.92,
+   "2016": 17.2,
+   "2017": 17.34,
+   "2018": 17.05,
+   "2019": 18.06,
+   "2020": 16.6,
+   "2021": 19.44,
+   "2022": 16.19,
+   "2023": 12.7,
+   "2024": 12.14,
+   "2025": 18.43,
+   "2026": 15.8
+  },
+  "ultimo_dia": "2026-12-28"
+ },
+ "testes": {
+  "todas|direto": {
+   "meses": 154,
+   "rho": 0.073,
+   "p_rho": 0.551,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.012,
+   "p_seca": 0.899
+  },
+  "todas|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.026,
+   "p_rho": 0.738,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": -0.039,
+   "p_seca": 0.619
+  },
+  "nao_programada|direto": {
+   "meses": 154,
+   "rho": 0.072,
+   "p_rho": 0.528,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": 0.002,
+   "p_seca": 0.989
+  },
+  "nao_programada|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.026,
+   "p_rho": 0.738,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": -0.036,
+   "p_seca": 0.652
+  },
+  "FEC|direto": {
+   "meses": 154,
+   "rho": 0.158,
+   "p_rho": 0.302,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.044,
+   "p_seca": 0.612
+  },
+  "FEC|sem_tendencia": {
+   "meses": 154,
+   "rho": -0.023,
+   "p_rho": 0.79,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": 0.032,
+   "p_seca": 0.576
+  },
+  "interna_nao_expurgavel|direto": {
+   "meses": 154,
+   "rho": 0.164,
+   "p_rho": 0.29,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.019,
+   "p_seca": 0.803
+  },
+  "interna_nao_expurgavel|sem_tendencia": {
+   "meses": 154,
+   "rho": -0.028,
+   "p_rho": 0.741,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": 0.037,
+   "p_seca": 0.519
+  },
+  "emergencia|direto": {
+   "meses": 154,
+   "rho": -0.227,
+   "p_rho": 0.124,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": 0.794,
+   "p_seca": 0.053
+  },
+  "emergencia|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.056,
+   "p_rho": 0.643,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": 0.252,
+   "p_seca": 0.268
+  },
+  "dia_critico|direto": {
+   "meses": 154,
+   "rho": -0.138,
+   "p_rho": 0.407,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": 0.178,
+   "p_seca": 0.676
+  },
+  "dia_critico|sem_tendencia": {
+   "meses": 154,
+   "rho": -0.097,
+   "p_rho": 0.265,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": 0.083,
+   "p_seca": 0.744
+  },
+  "externa|direto": {
+   "meses": 154,
+   "rho": -0.05,
+   "p_rho": 0.519,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.094,
+   "p_seca": 0.779
+  },
+  "externa|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.005,
+   "p_rho": 0.946,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": -0.171,
+   "p_seca": 0.547
+  },
+  "programada|direto": {
+   "meses": 154,
+   "rho": 0.014,
+   "p_rho": 0.94,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.251,
+   "p_seca": 0.296
+  },
+  "programada|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.038,
+   "p_rho": 0.648,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": -0.076,
+   "p_seca": 0.505
+  },
+  "ons_racionamento|direto": {
+   "meses": 154,
+   "rho": 0.176,
+   "p_rho": 0.075,
+   "meses_de_seca": 16,
+   "seca_menos_resto_log": -0.226,
+   "p_seca": 0.604
+  },
+  "ons_racionamento|sem_tendencia": {
+   "meses": 154,
+   "rho": 0.078,
+   "p_rho": 0.258,
+   "meses_de_seca": 9,
+   "seca_menos_resto_log": -0.758,
+   "p_seca": 0.048
+  }
+ }
+}

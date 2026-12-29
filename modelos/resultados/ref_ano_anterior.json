@@ -1,0 +1,86 @@
+{
+ "modelo": "ref_ano_anterior",
+ "cv": {
+  "2020": {
+   "pinball": 804.4115510859694,
+   "cobertura_80": 0.7628805620608899,
+   "mae_mediana": 2457.171424967213,
+   "n": 5124,
+   "pinball_temporal": 886.5843272950893,
+   "cobertura_80_temporal": 0.7554945054945055,
+   "n_temporal": 728
+  },
+  "2021": {
+   "pinball": 841.735297518623,
+   "cobertura_80": 0.7199608610567515,
+   "mae_mediana": 2409.9530679091977,
+   "n": 5110,
+   "pinball_temporal": 805.8665993887945,
+   "cobertura_80_temporal": 0.701058201058201,
+   "n_temporal": 756
+  },
+  "2022": {
+   "pinball": 660.3382144458234,
+   "cobertura_80": 0.7559686888454011,
+   "mae_mediana": 1917.9816150561646,
+   "n": 5110,
+   "pinball_temporal": 785.8719206712236,
+   "cobertura_80_temporal": 0.7240896358543417,
+   "n_temporal": 714
+  },
+  "2023": {
+   "pinball": 599.4619936720122,
+   "cobertura_80": 0.7440313111545989,
+   "mae_mediana": 1789.7580646381607,
+   "n": 5110,
+   "pinball_temporal": 827.7803707929528,
+   "cobertura_80_temporal": 0.7142857142857143,
+   "n_temporal": 448
+  }
+ },
+ "cv_pinball_medio": 726.486764180607,
+ "teste_previsao_vespera": {
+  "pinball": 664.9665332397578,
+  "cobertura_80": 0.7413915765509391,
+  "mae_mediana": 1919.6452594897553,
+  "n": 14056,
+  "pinball_temporal": 730.7353892806598,
+  "cobertura_80_temporal": 0.7148394241417497,
+  "n_temporal": 1806
+ },
+ "teste_clima_observado": {
+  "pinball": 664.9665332397578,
+  "cobertura_80": 0.7413915765509391,
+  "mae_mediana": 1919.6452594897553,
+  "n": 14056,
+  "pinball_temporal": 730.7353892806598,
+  "cobertura_80_temporal": 0.7148394241417497,
+  "n_temporal": 1806
+ },
+ "teste_por_ano": {
+  "2024": 686.799880887864,
+  "2025": 710.1449262252719,
+  "2026": 586.662964483744
+ },
+ "teste_rotulo_oficial": {
+  "pinball": 686.799880887864,
+  "cobertura_80": 0.7134328358208956,
+  "mae_mediana": 2003.1676577933904,
+  "n": 4690,
+  "pinball_temporal": 696.0259493960549,
+  "cobertura_80_temporal": 0.707641196013289,
+  "n_temporal": 602
+ },
+ "teste_rotulo_reconstruido": {
+  "pinball": 654.033541517612,
+  "cobertura_80": 0.755391842835789,
+  "mae_mediana": 1877.82163702082,
+  "n": 9366,
+  "pinball_temporal": 748.0901092229622,
+  "cobertura_80_temporal": 0.71843853820598,
+  "n_temporal": 1204
+ },
+ "segundos": 9.7,
+ "features_sha256": "472b8aea428bfcd29264727afa8df8ee8c44d9b8dcf5c796f0ade8e0afd6a829",
+ "parametros": {}
+}

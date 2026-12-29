@@ -1,0 +1,226 @@
+{
+ "dias_regiao": 40066,
+ "regioes": 21,
+ "periodo": [
+  "2021-01-01",
+  "2026-10-31"
+ ],
+ "estacoes_mes_ok": 532,
+ "estacoes_mes_total": 1212,
+ "rho_medio": {
+  "cemaden": 0.166,
+  "inmet": 0.175,
+  "era5": 0.111
+ },
+ "cemaden_menos_era5": [
+  0.055,
+  0.035,
+  0.074
+ ],
+ "cemaden_menos_inmet": [
+  -0.01,
+  -0.02,
+  0.001
+ ],
+ "regioes_longe_do_inmet": {
+  "cemaden": 0.154,
+  "inmet": 0.153,
+  "era5": 0.104
+ },
+ "regioes_perto_do_inmet": {
+  "cemaden": 0.176,
+  "inmet": 0.196,
+  "era5": 0.117
+ },
+ "por_regiao": [
+  {
+   "regiao_cod": 17366,
+   "cemaden": 0.18,
+   "inmet": 0.204,
+   "era5": 0.121,
+   "dias": 1960,
+   "km_pluv": 2.557,
+   "km_inmet": 2.654
+  },
+  {
+   "regiao_cod": 17367,
+   "cemaden": 0.15,
+   "inmet": 0.161,
+   "era5": 0.098,
+   "dias": 1960,
+   "km_pluv": 2.054,
+   "km_inmet": 1.629
+  },
+  {
+   "regiao_cod": 17368,
+   "cemaden": 0.151,
+   "inmet": 0.142,
+   "era5": 0.098,
+   "dias": 1999,
+   "km_pluv": 3.622,
+   "km_inmet": 9.368
+  },
+  {
+   "regiao_cod": 17369,
+   "cemaden": 0.105,
+   "inmet": 0.119,
+   "era5": 0.077,
+   "dias": 1951,
+   "km_pluv": 7.027,
+   "km_inmet": 9.464
+  },
+  {
+   "regiao_cod": 17370,
+   "cemaden": 0.117,
+   "inmet": 0.096,
+   "era5": 0.042,
+   "dias": 1997,
+   "km_pluv": 3.542,
+   "km_inmet": 11.452
+  },
+  {
+   "regiao_cod": 17373,
+   "cemaden": 0.234,
+   "inmet": 0.26,
+   "era5": 0.171,
+   "dias": 1718,
+   "km_pluv": 0.931,
+   "km_inmet": 5.596
+  },
+  {
+   "regiao_cod": 17374,
+   "cemaden": 0.213,
+   "inmet": 0.228,
+   "era5": 0.183,
+   "dias": 1630,
+   "km_pluv": 3.478,
+   "km_inmet": 5.984
+  },
+  {
+   "regiao_cod": 17375,
+   "cemaden": 0.194,
+   "inmet": 0.181,
+   "era5": 0.13,
+   "dias": 1834,
+   "km_pluv": 7.232,
+   "km_inmet": 12.187
+  },
+  {
+   "regiao_cod": 17378,
+   "cemaden": 0.209,
+   "inmet": 0.223,
+   "era5": 0.13,
+   "dias": 1947,
+   "km_pluv": 4.347,
+   "km_inmet": 4.011
+  },
+  {
+   "regiao_cod": 17379,
+   "cemaden": 0.147,
+   "inmet": 0.151,
+   "era5": 0.165,
+   "dias": 1473,
+   "km_pluv": 3.563,
+   "km_inmet": 16.402
+  },
+  {
+   "regiao_cod": 17380,
+   "cemaden": 0.187,
+   "inmet": 0.157,
+   "era5": 0.119,
+   "dias": 1997,
+   "km_pluv": 1.626,
+   "km_inmet": 11.754
+  },
+  {
+   "regiao_cod": 17381,
+   "cemaden": 0.111,
+   "inmet": 0.154,
+   "era5": 0.08,
+   "dias": 2030,
+   "km_pluv": 3.643,
+   "km_inmet": 4.326
+  },
+  {
+   "regiao_cod": 17382,
+   "cemaden": 0.142,
+   "inmet": 0.149,
+   "era5": 0.08,
+   "dias": 1918,
+   "km_pluv": 2.352,
+   "km_inmet": 16.485
+  },
+  {
+   "regiao_cod": 17383,
+   "cemaden": 0.146,
+   "inmet": 0.146,
+   "era5": 0.079,
+   "dias": 2048,
+   "km_pluv": 4.381,
+   "km_inmet": 8.019
+  },
+  {
+   "regiao_cod": 17384,
+   "cemaden": 0.222,
+   "inmet": 0.251,
+   "era5": 0.16,
+   "dias": 2047,
+   "km_pluv": 2.816,
+   "km_inmet": 6.081
+  },
+  {
+   "regiao_cod": 17385,
+   "cemaden": 0.16,
+   "inmet": 0.197,
+   "era5": 0.12,
+   "dias": 1628,
+   "km_pluv": 3.824,
+   "km_inmet": 3.682
+  },
+  {
+   "regiao_cod": 17387,
+   "cemaden": 0.127,
+   "inmet": 0.136,
+   "era5": 0.088,
+   "dias": 1999,
+   "km_pluv": 7.217,
+   "km_inmet": 10.235
+  },
+  {
+   "regiao_cod": 17388,
+   "cemaden": 0.22,
+   "inmet": 0.227,
+   "era5": 0.126,
+   "dias": 1960,
+   "km_pluv": 0.818,
+   "km_inmet": 1.115
+  },
+  {
+   "regiao_cod": 17389,
+   "cemaden": 0.118,
+   "inmet": 0.129,
+   "era5": 0.07,
+   "dias": 1960,
+   "km_pluv": 3.026,
+   "km_inmet": 2.676
+  },
+  {
+   "regiao_cod": 17390,
+   "cemaden": 0.192,
+   "inmet": 0.213,
+   "era5": 0.112,
+   "dias": 2050,
+   "km_pluv": 5.569,
+   "km_inmet": 5.925
+  },
+  {
+   "regiao_cod": 17393,
+   "cemaden": 0.151,
+   "inmet": 0.158,
+   "era5": 0.075,
+   "dias": 1960,
+   "km_pluv": 3.437,
+   "km_inmet": 3.022
+  }
+ ]
+}

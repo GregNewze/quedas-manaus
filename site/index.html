@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vai faltar luz hoje? · Manaus</title>
+<meta name="description" content="Digite seu bairro, endereço ou CEP em Manaus e veja a chance de faltar luz hoje, com dados da ANEEL casa por casa e a previsão do tempo ao vivo.">
+<meta property="og:title" content="Vai faltar luz hoje no seu bairro?">
+<meta property="og:description" content="Chance de faltar luz por bairro de Manaus, com dados da ANEEL e previsão do tempo ao vivo.">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.open-meteo.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#ffffff;--k:#050505;--b:#548cff;--b2:#e9f0ff;--b3:#2b5fd9;--g:#6b6f78;--l:#e7e8ec;--s:#f6f7f9;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+.mono{font-family:var(--mono);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+/* nav */
+nav{border-bottom:1px solid var(--l);position:sticky;top:0;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);z-index:30}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;text-decoration:none;min-height:44px}
+.logo svg{width:28px;height:28px;flex:none}
+nav ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--g)}
+nav ul a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav ul a:hover{color:var(--k)}
+@media(max-width:700px){nav ul li:not(:last-child){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 13px var(--mono);border:1px solid var(--k);background:var(--k);color:var(--w);padding:10px 16px;border-radius:4px;cursor:pointer;text-decoration:none;min-height:40px;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:var(--b);border-color:var(--b)}
+.btn.o{background:var(--w);color:var(--k)}
+.btn.o:hover{background:var(--k);color:var(--w);border-color:var(--k)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn svg{width:16px;height:16px;flex:none}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--l);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:48px;align-items:start;padding-block:clamp(32px,5vw,72px) calc(clamp(200px,28vw,390px) - 90px)}
+@media(max-width:900px){.hero .wrap{padding-bottom:calc(clamp(200px,28vw,390px) - 30px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+.olho{display:inline-flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--g);border:1px solid var(--l);border-radius:99px;padding:5px 12px 5px 8px;background:var(--w)}
+.olho i,.tag i,.agora header i{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 0 rgba(84,140,255,.5);animation:pulso 2s infinite;flex:none}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(84,140,255,0)}100%{box-shadow:0 0 0 0 rgba(84,140,255,0)}}
+h1{font-size:clamp(40px,6.6vw,82px);line-height:1.02;font-weight:600;letter-spacing:-.035em;max-width:13ch;margin-top:18px}
+h1 span{color:var(--b)}
+.js-anim .hero .anim{visibility:hidden}
+h1 .w{display:inline-block;will-change:transform}
+.sub{margin-top:18px;font-size:clamp(16px,1.6vw,19px);color:var(--g);max-width:46ch}
+#pix{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(200px,28vw,390px);z-index:1;pointer-events:none;image-rendering:pixelated}
+.grid-v{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--l),var(--l)) left 5vw top 0/1px 100% no-repeat,linear-gradient(var(--l),var(--l)) right 5vw top 0/1px 100% no-repeat;opacity:.7}
+/* busca */
+.busca{position:relative;margin-top:28px;max-width:560px}
+.campo{display:flex;align-items:center;gap:8px;border:1px solid var(--k);border-radius:6px;background:var(--w);padding:6px 6px 6px 16px;box-shadow:0 1px 0 var(--k);transition:box-shadow .2s,transform .2s}
+.campo:focus-within{box-shadow:5px 5px 0 var(--b);transform:translate(-2px,-2px)}
+.campo>svg{flex:none;width:20px;height:20px;color:var(--g)}
+.campo input{flex:1;border:0;outline:0;font:500 17px Geist,sans-serif;background:none;color:var(--k);min-height:44px}
+.campo input::placeholder{color:#9a9ea7}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:var(--w);border:1px solid var(--k);border-radius:6px;box-shadow:5px 5px 0 var(--b2);z-index:15;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .16s,transform .16s;max-height:360px;overflow:auto}
+.sug.on{opacity:1;transform:none;pointer-events:auto}
+.sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:4px;cursor:pointer;min-height:44px}
+.sug li[aria-selected=true],.sug li:hover{background:var(--b2)}
+.sug .p{font:13px var(--mono);color:var(--g);white-space:nowrap}
+.sug .end{border-top:1px solid var(--l);margin-top:4px;color:var(--b3)}
+.sug .end span:first-child{display:flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug .end svg{width:16px;height:16px;flex:none}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:520px){.acoes .btn{flex:1;padding-inline:10px}.acoes .lg{display:none}}
+.acoes .sm{display:none}@media(max-width:520px){.acoes .sm{display:inline}}
+.st{min-height:24px;margin-top:12px;font-size:14px;color:var(--g);display:flex;align-items:center;gap:8px}
+.st.erro{color:var(--k)}
+.st.erro::before{content:"";width:8px;height:8px;background:var(--k);border-radius:1px;flex:none}
+.st button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--k)}
+.gira{width:14px;height:14px;border:2px solid var(--b2);border-top-color:var(--b);border-radius:50%;animation:gira .7s linear infinite;flex:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.priv{margin-top:4px;font-size:13px;color:var(--g)}
+.priv>button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.priv>button svg{width:14px;height:14px;color:var(--b)}
+.priv>button u{text-underline-offset:3px;color:var(--k)}
+.priv .det{overflow:hidden;height:0}
+.priv .det div{margin-top:10px;padding:14px 16px;background:var(--s);border-left:2px solid var(--b);border-radius:0 6px 6px 0;max-width:560px;line-height:1.5}
+.priv .det p+p{margin-top:6px}
+.priv .det b{color:var(--k);font-weight:600}
+.dica{margin-top:16px;color:var(--g);font-size:14px}
+.dica button{all:unset;cursor:pointer;color:var(--k);text-decoration:underline;text-underline-offset:3px;margin-right:10px}
+/* cartão "Manaus hoje" */
+.agora{border:1px solid var(--k);border-radius:8px;background:var(--w);box-shadow:6px 6px 0 var(--b2);overflow:hidden}
+.agora header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--l);font:12px var(--mono);color:var(--g)}
+.agora header span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--k)}
+.agora .big{padding:18px 16px 6px;font-size:54px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.agora .big small{font-size:.45em;color:var(--b);margin-left:2px}
+.agora .lb{padding:0 16px 16px;font-size:14px;color:var(--g);border-bottom:1px solid var(--l)}
+.agora dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.agora dl div{padding:12px 16px;border-right:1px solid var(--l)}
+.agora dl div:last-child{border-right:0}
+.agora dt{font-size:12px;color:var(--g)}
+.agora dd{margin:0;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.agora footer{padding:10px 16px;font-size:12px;color:var(--g);background:var(--s);border-top:1px solid var(--l)}
+@media(max-width:900px){.agora{max-width:420px}}
+/* resultado */
+#res{display:none}
+#res.on{display:block}
+.r1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1px;background:var(--l);border-bottom:1px solid var(--l)}
+@media(max-width:900px){.r1{grid-template-columns:minmax(0,1fr)}}
+.r1>div{background:var(--w);padding:clamp(28px,4.5vw,56px) max(5vw,18px)}
+.r1>div:first-child{padding-left:max(calc((100vw - 1180px)/2 + 5vw),max(5vw,18px))}
+.tag{display:inline-flex;align-items:center;gap:8px;font:13px var(--mono);color:var(--g)}
+.orig{margin-top:10px;font-size:14px;color:var(--g);display:none}
+.orig.on{display:block}
+.orig b{color:var(--k);font-weight:500}
+.orig button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--k)}
+.num{font-size:clamp(88px,14vw,168px);font-weight:600;letter-spacing:-.05em;line-height:.95;margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.num small{font-size:.4em;letter-spacing:-.02em;color:var(--b);margin-left:4px}
+.frase{font-size:clamp(18px,2vw,22px);max-width:32ch;line-height:1.35}
+.frase .fx{display:block;margin-top:6px;font-size:15px;color:#5b616b}
+.frase b{font-weight:600;color:var(--b)}
+/* 100 casas */
+.casas-b{margin-top:30px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:520px}
+@media(max-width:520px){.casas{grid-template-columns:repeat(10,minmax(0,1fr));max-width:300px}}
+.casas i{aspect-ratio:1/1.05;background:#dfe3ea;clip-path:polygon(50% 0,100% 42%,100% 100%,0 100%,0 42%)}
+.casas i.on{background:var(--b)}
+.casas i.off{background:var(--k)}
+.casas-b p{margin-top:12px;font-size:14px;color:var(--g);max-width:52ch}
+.casas-b p b{color:var(--k);font-weight:600}
+/* régua */
+.regua{margin-top:30px}
+.regua .t{position:relative;height:36px}
+.regua .pts{position:absolute;inset:0}
+.regua .pts i{position:absolute;top:13px;width:6px;height:10px;border-radius:1px;background:#c9d6f5;transform:translateX(-50%)}
+.regua .eu{position:absolute;top:0;transform:translateX(-50%)}
+.regua .eu b{display:block;width:3px;height:36px;background:var(--b);margin:0 auto;border-radius:2px}
+.regua .med{position:absolute;top:6px;bottom:6px;width:0;border-left:1.5px dashed var(--k)}
+.regua .esc{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--g);margin-top:6px}
+.regua p{font-size:14px;color:var(--g);margin-top:8px}
+.regua p b{color:var(--k);font-weight:600}
+/* tempo */
+.tempo h3{font-size:15px;font-weight:500;color:var(--g);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hoje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--l);border:1px solid var(--l);border-radius:8px;overflow:hidden;margin-top:14px}
+.hoje div{background:var(--w);padding:14px 16px;font-size:13px;color:var(--g)}
+.hoje strong{display:block;font-size:26px;font-weight:600;color:var(--k);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sete{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:110px;align-items:end;margin-top:20px}
+.sete div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font:12px var(--mono);color:var(--g)}
+.sete s{display:block;width:100%;max-width:30px;background:var(--b);border-radius:3px 3px 1px 1px;min-height:3px;text-decoration:none;transform-origin:bottom}
+.sete div:first-child{color:var(--k);font-weight:500}
+.sete div:not(:first-child) s{background:#b9cdfa}
+.aviso{margin-top:18px;font-size:14px;color:var(--g);padding:12px 14px;background:var(--s);border-radius:6px}
+.aviso b{color:var(--k);font-weight:600}
+.alerta{margin-top:12px;font-size:14px;padding:14px 16px;border-radius:6px;border:1px solid #dfe3ea;background:#fff}
+.alerta .t{display:flex;gap:8px;align-items:baseline;font-weight:600;color:var(--k);font-size:15px}
+.alerta .t i{width:9px;height:9px;border-radius:50%;background:#c4cad4;flex:none;transform:translateY(-1px)}
+.alerta[data-n="1"] .t i{background:#8fb2ff}.alerta[data-n="2"] .t i{background:#548cff}
+.alerta[data-n="3"]{border-color:#050505}.alerta[data-n="3"] .t i{background:#050505}
+.alerta p{margin-top:6px;color:var(--g)}
+.alerta small{display:block;margin-top:8px;font-size:12px;color:var(--g)}
+/* números */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--l)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:28px max(2.5vw,18px);border-right:1px solid var(--l);border-top:1px solid var(--l);transition:background .25s}
+.kpi:hover{background:var(--s)}
+.kpi:nth-child(4n){border-right:0}
+@media(max-width:900px){.kpi:nth-child(2n){border-right:0}}
+.kpi .v{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--g);font-size:14px;margin-top:2px}
+.kpi .c{font:12px var(--mono);margin-top:10px;display:inline-block;padding:3px 7px;border-radius:3px;background:#f2f3f5;color:var(--g)}
+.kpi .c.pior{background:var(--k);color:var(--w)}
+.kpi .c.melhor{background:var(--b2);color:var(--b3)}
+/* mapa */
+.mapa{border-bottom:1px solid var(--l);padding-block:clamp(48px,6vw,84px)}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cab h2,.painel h2{font-size:clamp(26px,3.4vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.cab h2 span{color:var(--b)}
+.cab p{color:var(--g);max-width:46ch;margin-top:8px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mbox{position:relative;border:1px solid var(--l);border-radius:10px;background:linear-gradient(var(--l) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/40px 40px;background-color:#fbfcfd;overflow:hidden;touch-action:manipulation}
+#mapa{display:block;width:100%;height:auto;cursor:crosshair}
+#mapa path{stroke:#fff;stroke-width:1.2;fill-rule:evenodd;transition:fill .25s;vector-effect:non-scaling-stroke}
+#mapa path:hover,#mapa path.hv{stroke:var(--k);stroke-width:2}
+#mapa path.sel{fill:var(--k)!important;stroke:var(--b);stroke-width:2.5}
+#mapa .pin{pointer-events:none}
+.mbox .rio{position:absolute;left:14px;bottom:12px;font:12px var(--mono);color:var(--g);z-index:2}
+.dica-m{position:absolute;pointer-events:none;z-index:3;background:var(--k);color:var(--w);font:12px var(--mono);padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-130%)}
+.lado{border:1px solid var(--l);border-radius:10px;padding:22px}
+.lado .es{font:12px var(--mono);color:var(--g)}
+.lado h3{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:6px;line-height:1.1}
+.lado .pc{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:14px;font-variant-numeric:tabular-nums}
+.lado .pc small{font-size:.42em;color:var(--b)}
+.lado .ds{color:var(--g);font-size:14px;margin-top:8px}
+.lado .btn{margin-top:18px;width:100%}
+.legenda{margin-top:22px;padding-top:18px;border-top:1px solid var(--l)}
+.legenda .esc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:8px}
+.legenda .esc i{height:10px;border-radius:2px}
+.legenda .nm{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--g);margin-top:6px}
+.legenda p{font-size:13px;color:var(--g);margin-top:12px}
+/* abas */
+.abas{padding-block:clamp(40px,5vw,72px);display:none}
+.abas.on{display:block}
+.tabs{position:relative;display:flex;gap:6px;border-bottom:1px solid var(--l);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:12px 4px;margin-right:18px;font-size:15px;color:var(--g);white-space:nowrap;min-height:24px;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--k)}
+.tabs .ind{position:absolute;bottom:-1px;left:0;height:2px;background:var(--b);width:0}
+.painel{padding-top:28px}
+.painel h2{font-size:clamp(22px,2.6vw,30px)}
+.painel>p{color:var(--g);margin-top:6px;max-width:62ch}
+.ano{display:inline-flex;border:1px solid var(--l);border-radius:6px;padding:3px;margin-top:16px}
+.ano button{all:unset;cursor:pointer;font:13px var(--mono);padding:8px 14px;border-radius:4px;color:var(--g);min-height:24px}
+.ano button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.8vw,10px);height:240px;margin-top:26px}
+.mes{display:flex;flex-direction:column;align-items:center;gap:6px;font:12px var(--mono);color:var(--g)}
+.mes .ar{position:relative;flex:1;width:100%}
+.mes .br{position:absolute;bottom:0;left:0;right:0;background:var(--b);border-radius:3px 3px 1px 1px;transform-origin:bottom}
+.mes .cd{position:absolute;left:-2px;right:-2px;border-top:1.5px dashed var(--k)}
+.mes .vl{position:absolute;left:-6px;right:-6px;text-align:center;color:var(--k);margin-bottom:4px}
+@media(max-width:600px){.mes .vl{display:none}}
+.leg{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--g);margin-top:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--b);margin-right:7px;vertical-align:-1px}
+.leg i.d{background:none;border-top:1.5px dashed var(--k);height:0;border-radius:0;vertical-align:3px}
+.rk{list-style:none;margin:22px 0 0;padding:0;columns:2 400px;column-gap:40px}
+.rk li{break-inside:avoid}
+.rk button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,10.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;width:100%;padding:6px;border-radius:4px;font-size:15px}
+.rk button:hover{background:var(--s)}
+.rk .po{font:12px var(--mono);color:var(--g);text-align:right}
+.rk .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .tr{height:8px;background:#f0f1f4;border-radius:4px;overflow:hidden}
+.rk .tr i{display:block;height:100%;background:#c9cdd6;border-radius:4px;transform-origin:left}
+.rk .pc{font:12px var(--mono);color:var(--g);text-align:right}
+.rk .eu button{background:var(--b2)}
+.rk .eu .tr i{background:var(--b)}
+.rk .eu .n{font-weight:600}
+@media(max-width:480px){.rk button{grid-template-columns:2em minmax(0,1fr) 3.4em;row-gap:6px;padding:8px 6px;min-height:44px}
+  .rk .n{grid-column:2;grid-row:1}.rk .pc{grid-column:3;grid-row:1}.rk .po{grid-row:1}
+  .rk .tr{grid-column:2/4;grid-row:2;height:6px}}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--l);border:1px solid var(--l);border-radius:8px;overflow:hidden;margin-top:24px}
+@media(max-width:900px){.met{grid-template-columns:minmax(0,1fr)}}
+.met div{background:var(--w);padding:22px}
+.met h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.met p{color:var(--g);font-size:15px}
+.scroll{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;border-bottom:1px solid var(--l);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font:12px var(--mono);color:var(--g);font-weight:400}
+/* rodapé */
+footer.rod{background:var(--k);color:#b9bcc4;font-size:14px}
+footer.rod .wrap{padding-block:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:800px){footer.rod .wrap{grid-template-columns:minmax(0,1fr)}}
+footer.rod h3{color:var(--w);font-size:14px;font-weight:600;margin-bottom:8px}
+footer.rod a{color:var(--w)}
+/* toque: alvos de pelo menos 40 px no celular/tablet (atalhos viram "chips") */
+@media(max-width:700px),(pointer:coarse){
+  .dica{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .dica button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:0;border:1px solid var(--l);border-radius:999px;text-decoration:none;font-size:14px;background:var(--w)}
+  .dica button:active{background:var(--s)}
+  .orig button,.st button{display:inline-block;padding:10px 4px;margin:-10px -4px}
+  #privb{min-height:44px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#" id="home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB3FF"/><stop offset=".48" stop-color="#548CFF"/><stop offset="1" stop-color="#1A36A8"/></linearGradient><linearGradient id="lg-a" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C9DAFF"/></linearGradient><mask id="lg-m"><rect width="64" height="64" fill="#000"/><circle cx="32" cy="32" r="18.8" fill="#fff"/><path d="M35.8,8.8 L30.1,30.8 L34.9,33.2 L28.5,55.2" stroke="#000" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></mask></defs><path d="M63.0,32.0 L62.9,44.2 L62.8,48.1 L62.5,50.9 L62.0,53.1 L61.5,54.9 L60.8,56.5 L60.0,57.8 L59.0,59.0 L57.8,60.0 L56.5,60.8 L54.9,61.5 L53.1,62.0 L50.9,62.5 L48.1,62.8 L44.2,62.9 L32.0,63.0 L19.8,62.9 L15.9,62.8 L13.1,62.5 L10.9,62.0 L9.1,61.5 L7.5,60.8 L6.2,60.0 L5.0,59.0 L4.0,57.8 L3.2,56.5 L2.5,54.9 L2.0,53.1 L1.5,50.9 L1.2,48.1 L1.1,44.2 L1.0,32.0 L1.1,19.8 L1.2,15.9 L1.5,13.1 L2.0,10.9 L2.5,9.1 L3.2,7.5 L4.0,6.2 L5.0,5.0 L6.2,4.0 L7.5,3.2 L9.1,2.5 L10.9,2.0 L13.1,1.5 L15.9,1.2 L19.8,1.1 L32.0,1.0 L44.2,1.1 L48.1,1.2 L50.9,1.5 L53.1,2.0 L54.9,2.5 L56.5,3.2 L57.8,4.0 L59.0,5.0 L60.0,6.2 L60.8,7.5 L61.5,9.1 L62.0,10.9 L62.5,13.1 L62.8,15.9 L62.9,19.8Z" fill="url(#lg-f)"/><g mask="url(#lg-m)"><path d="M0,0 L35.8,0 L35.8,8.8 L30.1,30.8 L34.9,33.2 L28.5,55.2 L28.5,64 L0,64Z" fill="url(#lg-a)"/><path class="ap" d="M64,0 L35.8,0 L35.8,8.8 L30.1,30.8 L34.9,33.2 L28.5,55.2 L28.5,64 L64,64Z" fill="#0E1A4A"/></g></svg>Luz Manaus</a>
+    <ul>
+      <li><a href="#sec-mapa">Mapa</a></li>
+      <li><a href="#abas" data-aba="ranking">Bairros</a></li>
+      <li><a href="#abas" data-aba="metodo">Como calculamos</a></li>
+      <li><a class="btn" href="#topo" id="navbusca">Buscar →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="grid-v"></div>
+  <div class="wrap">
+    <div>
+      <p class="olho anim"><i></i><span id="olho">Manaus · dados da ANEEL</span></p>
+      <h1 class="anim">Vai faltar luz <span>hoje</span> no seu bairro?</h1>
+      <p class="sub anim">Digite o bairro, o endereço ou o CEP. A chance vem das quedas que a distribuidora informou à ANEEL, casa por casa.</p>
+      <div class="busca anim" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="sug" id="cb">
+        <label class="sr" for="q">Bairro, endereço ou CEP em Manaus</label>
+        <div class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bairro, rua e número ou CEP" aria-autocomplete="list" aria-controls="sug" aria-describedby="st">
+          <button class="btn" type="button" id="ir">Ver chance</button>
+        </div>
+        <ul class="sug" id="sug" role="listbox" aria-label="Sugestões"></ul>
+      </div>
+      <div class="acoes anim">
+        <button class="btn o" type="button" id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span class="lg">Usar minha localização</span><span class="sm">Localização</span></button>
+        <a class="btn o" href="#sec-mapa" id="irmapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span class="lg">Escolher no mapa</span><span class="sm">No mapa</span></a>
+      </div>
+      <p class="st" id="st" role="status" aria-live="polite"></p>
+      <div class="priv anim">
+        <button type="button" id="privb" aria-expanded="false" aria-controls="privd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Seu endereço e sua localização não ficam com a gente. <u>Como funciona</u></span></button>
+        <div class="det" id="privd"><div>
+          <p><b>Localização do aparelho:</b> o ponto é comparado com o mapa dos bairros aqui mesmo, no seu navegador. Ele não é enviado para lugar nenhum.</p>
+          <p><b>Endereço ou CEP:</b> vai direto do seu navegador para o OpenStreetMap (mapa aberto) ou para o ViaCEP, só para virar um ponto no mapa. Não passa por este site.</p>
+          <p><b>Este site</b> não tem banco de dados nem conta, e não grava nada do que você digita. No seu aparelho fica só o nome do último bairro, para abrir mais rápido na próxima vez. Contamos as visitas de forma anônima (Vercel Web Analytics, sem cookies), sem o endereço nem a localização. A chuva de agora vem do nosso servidor, igual para todo mundo: ele não recebe a sua localização, e a conta de "perto de você" é feita no seu aparelho.</p>
+        </div></div>
+      </div>
+      <p class="dica anim">Mais buscados: <button type="button" data-n="Cidade Nova">Cidade Nova</button><button type="button" data-n="Tarumã">Tarumã</button><button type="button" data-n="Compensa">Compensa</button><button type="button" data-n="Ponta Negra">Ponta Negra</button></p>
+    </div>
+    <aside class="agora anim" aria-label="Manaus hoje">
+      <header><span><i class="tagi"></i>Manaus hoje</span><span id="ag-fonte">…</span></header>
+      <p class="big" id="ag-pc">0<small>%</small></p>
+      <p class="lb">chance média de uma casa ficar sem luz em algum momento do dia</p>
+      <dl>
+        <div><dt>chuva</dt><dd id="ag-ch">–</dd></div>
+        <div><dt>chance de chover</dt><dd id="ag-pp">–</dd></div>
+        <div><dt>máxima</dt><dd id="ag-tx">–</dd></div>
+      </dl>
+      <footer id="ag-rod">Ponte Rio Negro ao fundo: quanto mais apagada a cidade, maior a chance no bairro escolhido.</footer>
+    </aside>
+  </div>
+  <canvas id="pix" aria-hidden="true"></canvas>
+</header>
+
+<main id="res" aria-live="polite">
+  <section class="r1">
+    <div>
+      <p class="tag"><i></i><span id="quando"></span></p>
+      <p class="orig" id="orig"></p>
+      <p class="num" id="num">0<small>%</small></p>
+      <p class="frase" id="frase"></p>
+      <div class="casas-b">
+        <div class="casas" id="casas" aria-hidden="true"></div>
+        <p id="casastxt"></p>
+      </div>
+      <div class="regua">
+        <div class="t"><div class="pts" id="pts"></div><div class="med" id="med"></div><div class="eu" id="eu"><b></b></div></div>
+        <div class="esc"><span>menos queda</span><span>mais queda</span></div>
+        <p id="rtxt"></p>
+      </div>
+    </div>
+    <div class="tempo">
+      <h3><span>O tempo hoje em Manaus</span><span class="mono" id="fonte"></span></h3>
+      <div class="hoje" id="hoje"></div>
+      <div class="sete" id="sete"></div>
+      <p class="aviso" id="aviso"></p>
+      <div class="alerta" id="alerta" hidden aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="kpis" id="kpis"></section>
+</main>
+
+<section class="mapa" id="sec-mapa">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <h2 class="rev">Não sabe o nome do bairro? <span>Toque onde você mora.</span></h2>
+        <p>Os 63 bairros oficiais de Manaus, com os limites do IBGE (Censo 2022). Quanto mais escuro o azul, mais a luz cai. Tocar no mapa não envia nada.</p>
+      </div>
+    </div>
+    <div class="mgrid">
+      <div class="mbox" id="mbox">
+        <svg id="mapa" role="img" aria-label="Mapa dos bairros de Manaus pintado pela chance de faltar luz"></svg>
+        <div class="dica-m" id="dicam"></div>
+        <span class="rio">Rio Negro</span>
+      </div>
+      <div class="lado" id="lado" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="abas wrap" id="abas">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-meses" aria-selected="true">Mês a mês</button>
+    <button role="tab" id="t-ranking" aria-selected="false">Todos os bairros</button>
+    <button role="tab" id="t-metodo" aria-selected="false">Como calculamos</button>
+    <span class="ind" id="ind"></span>
+  </div>
+  <div id="painel"></div>
+</section>
+
+<footer class="rod">
+  <div class="wrap">
+    <div><h3>Dados</h3><p>ANEEL: BDGD 2024 e 2025, interrupções, DEC e FEC. Bairros: IBGE, Censo 2022. Previsão: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</p></div>
+    <div><h3>Privacidade</h3><p>Sem cadastro, sem cookies, sem banco de dados. As visitas são contadas de forma anônima pelo Vercel Web Analytics, que não recebe o que você digita. Endereço e CEP vão só para o <a href="https://nominatim.openstreetmap.org/">OpenStreetMap</a> e o <a href="https://viacep.com.br/">ViaCEP</a>.</p></div>
+    <div><h3>Atualização</h3><p id="gerado"></p></div>
+  </div>
+</footer>
+
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" integrity="sha512-wOeEC+9qERAzhliwBFPDb6t8TiFFxdxG8vhK/Ygs7TuC44bpg8pg/X2/U/u+0X4fK05wb9id1EIipnF02+CFQw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="bairros.js"></script>
+<script src="mapa.js"></script>
+<script src="local.js"></script>
+<script src="previsao.js"></script>
+<script src="alerta.js"></script>
+<script>
+{
+const D = window.BAIRROS, MP = window.MAPA, L0 = window.Local;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (x, d = 1) => Number(x).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 1) => fmt(100 * x, d);
+const chave = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+const slug = s => chave(s).toLowerCase().replace(/ /g, "-");
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESES_L = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap;
+if (window.gsap) { gsap.registerPlugin(ScrollTrigger, SplitText); gsap.config({nullTargetWarn: false}); }
+const EASE = "power3.out";
+const B = D.bairros.filter(b => b.anos["2025"]);
+const P = D.ano_principal;
+let atual = null, ano = P, aba = "meses", prev = null;
+const porNome = n => B.find(b => b.nome === n);
+
+const hj = new Date();
+const hoje = `${hj.getFullYear()}-${String(hj.getMonth() + 1).padStart(2, "0")}-${String(hj.getDate()).padStart(2, "0")}`;
+const hojeTxt = hj.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"});
+const rank = a => B.filter(b => b.anos[a]).sort((x, y) => y.anos[a].chance - x.anos[a].chance);
+// número de hoje = estimativa (perfil do bairro 2020–2025 × nível da cidade); o oficial de cada ano fica no histórico
+const E = b => b.estimativa || b.anos[P];
+const CE = {...D.cidade[P], chance: (D.cidade.estimativa || D.cidade[P]).chance};
+const R = [...B].sort((x, y) => E(y).chance - E(x).chance), HI = E(R[0]).chance, LO = E(R[R.length - 1]).chance;
+
+/* ======================================================================
+   Ponte Rio Negro em pixels pontilhados (ordered dither)
+   A cena é desenhada em baixa resolução (1 px = 1 ponto) em dois canais,
+   azul e tinta, e depois cada ponto vira um quadradinho pela matriz de Bayer.
+   ====================================================================== */
+const cv = $("pix"), cx = cv.getContext("2d");
+const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
+  3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map(v => (v + .5) / 64);
+const oA = document.createElement("canvas"), ca = oA.getContext("2d", {willReadFrequently: true});
+const oK = document.createElement("canvas"), ck = oK.getContext("2d", {willReadFrequently: true});
+const CENA = {ponte: calmo ? 1 : 0, cabos: calmo ? 1 : 0, vida: calmo ? 1 : 0, ceu: calmo ? 1 : 0, luz: 1};
+let W = 0, H = 0, S = 4, t = 0, nivel = .35, alvo = .35, mx = 0, mxA = 0, predios = [], carros = [];
+function sorteio(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+let PU = .6;                                             // posição do arco (o texto fica à esquerda)
+const HOR = .64;                                         // linha do horizonte (margem de lá)
+const deckY = u => .80 - .2 * Math.exp(-(((u - PU) / .2) ** 2));   // tabuleiro sobe até o vão central
+const ARCO_B = .93, ARCO_T = .05, ARCO_L = .043;          // pilone em arco ogival
+const arcoDx = v => ARCO_L * (1 - Math.min(1, Math.max(0, (ARCO_B - v) / (ARCO_B - ARCO_T))) ** 1.7);
+function montarCena() {
+  const r = sorteio(1966); predios = [];
+  for (let u = -.01; u < .37;) {
+    const w = .006 + r() * .016, centro = Math.exp(-(((u - .17) / .1) ** 2));
+    const h = .03 + r() * .06 + centro * (.07 + r() * .13);
+    const jan = [];
+    for (let y = HOR - h + .025; y < HOR - .01; y += 2.2 / H) for (let x = u + 1.2 / W; x < u + w - 1 / W; x += 2 / W) jan.push([x, y, r(), r() * 6.28]);
+    predios.push({u, w, h, jan, antena: r() < .2}); u += w + r() * .004;
+  }
+  carros = Array.from({length: 22}, (_, i) => ({u: r(), v: (i % 2 ? 1 : -1) * (.018 + r() * .02), f: i % 2}));
+}
+function linha(c, pts, lw, a) { c.globalAlpha = a; c.lineWidth = lw; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x * W, y * H) : c.moveTo(x * W, y * H)); c.stroke(); }
+function cena() {
+  const a = ca, k = ck, luz = CENA.luz, px = mxA;
+  a.setTransform(1, 0, 0, 1, 0, 0); k.setTransform(1, 0, 0, 1, 0, 0);
+  a.clearRect(0, 0, W, H); k.clearRect(0, 0, W, H);
+  a.fillStyle = a.strokeStyle = k.fillStyle = k.strokeStyle = "#fff"; a.lineCap = k.lineCap = "round";
+  // céu: degradê fraco e sol listrado (deslocam mais com o mouse: profundidade)
+  const g = a.createLinearGradient(0, 0, 0, HOR * H); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, `rgba(255,255,255,${.16 * CENA.ceu})`);
+  a.globalAlpha = 1; a.fillStyle = g; a.fillRect(0, 0, W, HOR * H); a.fillStyle = "#fff";
+  const sx = ((PU > .5 ? .86 : .8) - px * .012) * W, sy = (HOR - .02) * H, sr = .36 * H;
+  a.save(); a.beginPath(); a.rect(0, 0, W, HOR * H); a.clip();
+  a.globalAlpha = .34 * CENA.ceu; a.beginPath(); a.arc(sx, sy, sr, 0, 6.29); a.fill();
+  a.globalCompositeOperation = "destination-out"; a.globalAlpha = 1;
+  for (let i = 0; i < 6; i++) { const y = sy - sr * .05 - i * sr * .14; a.fillRect(sx - sr, y, sr * 2, Math.max(1, (6 - i) * .22)); }
+  a.restore(); a.globalCompositeOperation = "source-over";
+  // margem de lá: Iranduba (mata) à direita
+  a.globalAlpha = .3 * CENA.ceu; a.beginPath(); a.moveTo(.36 * W, HOR * H);
+  for (let u = .36; u <= 1.01; u += 1 / W) a.lineTo(u * W, (HOR - .025 - .018 * Math.sin(u * 61) - .012 * Math.sin(u * 23 + 1) - .008 * Math.sin(u * 140)) * H);
+  a.lineTo(W, HOR * H); a.fill();
+  // Manaus à esquerda: prédios com janelas que acendem e apagam
+  const off = .03 + nivel * .5;
+  for (const p of predios) {
+    const x = (p.u - px * .005) * W;
+    a.globalAlpha = .4 * CENA.ceu; a.fillRect(x, (HOR - p.h) * H, p.w * W, p.h * H);
+    if (p.antena) { a.globalAlpha = .6 * CENA.ceu; a.fillRect(x + p.w * W / 2, (HOR - p.h - .04) * H, .7, .04 * H); }
+    for (const [jx, jy, r0, ph] of p.jan) {
+      const pisca = .5 + .5 * Math.sin(t * .6 + ph);
+      if (r0 * luz > off + .12 * pisca * nivel) { a.globalAlpha = CENA.ceu; a.fillRect((jx - px * .005) * W, jy * H, 1, 1); }
+      else if (r0 < off * .35) { k.globalAlpha = .55 * CENA.ceu; k.fillRect((jx - px * .005) * W, jy * H, 1, 1); }
+    }
+  }
+  // rio: ondas que correm e reflexo do sol
+  a.globalAlpha = .1; a.fillRect(0, HOR * H, W, H);
+  for (let y = Math.ceil(HOR * H) + 1; y < H; y += 2) {
+    const prof = (y / H - HOR) / (1 - HOR);
+    for (let x = (y * 7) % 9 - 9; x < W; x += 9) {
+      const o = Math.sin(x * .09 + y * 1.3 + t * 1.4) * Math.sin(x * .023 - t * .5 + y * .2);
+      if (o > .25) { a.globalAlpha = .18 + .3 * o * (1 - prof * .5); a.fillRect(x, y, 3 + prof * 4, 1); }
+    }
+    const rx = sx + Math.sin(y * .7 + t * 2) * 3, rw = sr * (1 - prof) * .9;
+    if (prof < .55) { a.globalAlpha = .28 * CENA.ceu * (1 - prof * 1.6); for (let x = rx - rw; x < rx + rw; x += 5) if (Math.sin(x * .4 + t * 3 + y) > .1) a.fillRect(x, y, 3, 1); }
+  }
+  // reflexo do arco na água
+  const vis = CENA.ponte;
+  if (vis > 0) for (let y = ARCO_B * H; y < H; y += 1.5) {
+    const dv = (y / H - ARCO_B), vv = ARCO_B - dv * 2.2;
+    if (vv < ARCO_T) break;
+    const w = Math.sin(y * .8 + t * 3) * 1.2, dx = arcoDx(vv) * W;
+    a.globalAlpha = .3 * vis * (1 - dv * 5); a.fillRect(PU * W - dx + w - .8, y, 1.6, 1); a.fillRect(PU * W + dx + w - .8, y, 1.6, 1);
+  }
+  // tabuleiro e pilares (a ponte nasce do centro para as margens)
+  const meio = vis * .62, de = PU - meio * (PU / .5), ate = PU + meio * ((1 - PU) / .5);
+  if (vis > 0) {
+    for (let u = .02; u < 1; u += .028) {
+      if (Math.abs(u - PU) < .12 || u < de || u > ate) continue;
+      const y0 = deckY(u) + 2.2 / H, y1 = .9 + .02 * Math.sin(u * 40);
+      linha(a, [[u, y0], [u, y1]], 1.1, .85);
+      a.globalAlpha = .22; a.fillRect(u * W - .5, y1 * H + 1, 1, (1 - y1) * H * .4);   // reflexo do pilar
+    }
+    const pts = []; for (let u = de; u <= ate; u += .004) pts.push([u, deckY(u)]);
+    linha(a, pts, 2.4, 1);
+    linha(a, pts.map(([u, v]) => [u, v + 2 / H]), 1, .55);
+    k.setLineDash([1, 2]); linha(k, pts.map(([u, v]) => [u, v - 1.6 / H]), .8, .5); k.setLineDash([]);
+  }
+  // pilone em arco (cresce da água)
+  if (vis > 0) {
+    const topo = ARCO_B - (ARCO_B - ARCO_T) * Math.min(1, vis * 1.25);
+    for (const lado of [-1, 1]) {
+      const pts = []; for (let v = ARCO_B; v >= topo; v -= .01) pts.push([PU + lado * arcoDx(v), v]);
+      linha(a, pts, 2.6, 1);
+      if (lado > 0) linha(k, pts.map(([u, v]) => [u + .9 / W, v]), .8, .45);       // sombra do lado direito
+    }
+    if (vis > .7) { const yv = deckY(PU) + 4 / H; linha(a, [[PU - arcoDx(yv), yv], [PU + arcoDx(yv), yv]], 1.6, 1); }
+  }
+  // estais: do alto do arco até o tabuleiro, com pulsos de energia descendo
+  const N = 12, nc = Math.floor(CENA.cabos * N * 2);
+  for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+    if (i * 2 + s >= nc) continue;
+    const lado = s ? 1 : -1, va = ARCO_T + .05 + i * .021, ua = PU + lado * arcoDx(va);
+    const ud = PU + lado * (.036 + (N - 1 - i) * .029), vd = deckY(ud) - 1 / H;
+    linha(a, [[ua, va], [ud, vd]], .65, .5);
+    if (CENA.vida > 0) {
+      const p = (t * (.22 + nivel * .5) + i * .137 + s * .5) % 1, q = Math.max(0, p - .1);
+      linha(a, [[ua + (ud - ua) * q, va + (vd - va) * q], [ua + (ud - ua) * p, va + (vd - va) * p]], 1, CENA.vida);
+      k.globalAlpha = CENA.vida * luz; k.fillRect((ua + (ud - ua) * p) * W - .5, (va + (vd - va) * p) * H - .5, 1.2, 1.2);
+    }
+  }
+  // carros nos dois sentidos, com farol
+  if (CENA.vida > 0) for (const c of carros) {
+    c.u = (c.u + c.v * .016 + 1.04) % 1.04 - .02;
+    if (c.u < de || c.u > ate) continue;
+    const y = deckY(c.u) * H - 1.5 - c.f;
+    k.globalAlpha = CENA.vida; k.fillRect(c.u * W - 1, y, 2, 1);
+    a.globalAlpha = .55 * CENA.vida * luz; a.fillRect(c.u * W + (c.v > 0 ? 1 : -4), y, 3, 1);
+  }
+  // barco regional (recreio) subindo o rio, na frente da ponte
+  if (CENA.vida > 0) {
+    const bu = ((t * .006 + .08) % 1.3) - .15, bx = bu * W, by = .955 * H, bw = Math.max(16, .05 * W);
+    k.globalAlpha = CENA.vida; k.beginPath(); k.moveTo(bx, by); k.lineTo(bx + bw, by); k.lineTo(bx + bw * .93, by + 2); k.lineTo(bx + bw * .06, by + 2); k.fill();
+    a.globalAlpha = .95 * CENA.vida; a.fillRect(bx + bw * .1, by - 2.5, bw * .78, 2); a.fillRect(bx + bw * .18, by - 5, bw * .56, 2);
+    a.globalAlpha = .5 * CENA.vida; a.fillRect(bx + bw * .3, by - 7, 1, 2);
+    for (let i = 1; i < 6; i++) { a.globalAlpha = .3 * (1 - i / 6) * CENA.vida; a.fillRect(bx - i * 5, by + 1 + (i % 2), 3, 1); }
+  }
+}
+const CORES = ["#c9d9ff", "#8fb2ff", "#548cff", "#050505"];
+function pintar() {
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  const r = Math.min(devicePixelRatio || 1, 2), s = w < 700 ? 3 : 4;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r) || s !== S) {
+    cv.width = Math.round(w * r); cv.height = Math.round(h * r); S = s; PU = w < 900 ? .5 : .6;
+    W = oA.width = oK.width = Math.ceil(w / s); H = oA.height = oK.height = Math.ceil(h / s); montarCena();
+  }
+  cena();
+  const A = ca.getImageData(0, 0, W, H).data, K = ck.getImageData(0, 0, W, H).data;
+  cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
+  const camadas = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], d = s - (s > 3 ? 1.2 : .9);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, lim = BAYER[(y & 7) * 8 + (x & 7)], kk = K[i + 3] / 255, aa = A[i + 3] / 255;
+    const c = kk > lim ? 3 : aa > lim ? (aa > .8 ? 2 : aa > .42 ? 1 : 0) : -1;
+    if (c >= 0) camadas[c].rect(x * s, y * s, d, d);
+  }
+  camadas.forEach((p, i) => { cx.fillStyle = CORES[i]; cx.fill(p); });
+}
+let raf = 0, ult = 0;
+function laco(ts) {
+  raf = requestAnimationFrame(laco);
+  if (ts - ult < 33) return;                       // ~30 quadros por segundo bastam
+  t += Math.min(.1, (ts - ult) / 1000) * 1.6; ult = ts;
+  nivel += (alvo - nivel) * .05; mxA += (mx - mxA) * .06;
+  pintar();
+}
+new ResizeObserver(() => pintar()).observe(cv);
+if (!calmo) {
+  new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting && !raf) raf = requestAnimationFrame(laco); else if (!e.isIntersecting) { cancelAnimationFrame(raf); raf = 0; } } }).observe(cv);
+  $("topo").addEventListener("pointermove", e => { mx = (e.clientX / innerWidth - .5) * 2; });
+}
+/* mini apagão na ponte quando um bairro é escolhido */
+function apagao() {
+  if (calmo) { pintar(); return; }
+  gsap.timeline().to(CENA, {luz: .1, duration: .5, ease: "steps(4)"}).to(CENA, {luz: 1, duration: .9, ease: "steps(6)"}, "+=.25");
+}
+
+/* ======================================================================
+   utilidades de animação
+   ====================================================================== */
+function contar(el, fim, {d = 1, suf = "<small>%</small>", mult = 100, dur = 1.1} = {}) {
+  const o = {v: 0}, pinta = () => { el.innerHTML = `${fmt(o.v * mult, d)}${suf}`; };
+  if (calmo) { o.v = fim; pinta(); return null; }
+  return gsap.to(o, {v: fim, duration: dur, ease: "power2.out", onUpdate: pinta});
+}
+function numerosKpi() {
+  document.querySelectorAll("#kpis .v[data-v]").forEach(el => {
+    const v = +el.dataset.v, d = +el.dataset.d, pre = el.dataset.pre || "", suf = el.dataset.suf || "", o = {v: 0};
+    const pinta = () => { el.textContent = `${pre}${fmt(o.v, d)}${suf}`; };
+    if (calmo) { o.v = v; pinta(); return; }
+    gsap.to(o, {v, duration: 1.2, ease: "power2.out", delay: .45, onUpdate: pinta});
+  });
+}
+function status(html, tipo = "") {
+  const el = $("st");
+  el.className = "st " + tipo; el.innerHTML = html;
+  if (!calmo && html) gsap.fromTo(el, {y: -4, autoAlpha: 0}, {y: 0, autoAlpha: 1, duration: .3, ease: EASE});
+}
+
+/* ======================================================================
+   resultado
+   ====================================================================== */
+function hashNome(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function casas(b) {
+  const a = E(b), n = Math.max(1, Math.round(a.chance * 100)), r = sorteio(hashNome(b.nome));
+  const off = new Set(); while (off.size < n) off.add(Math.floor(r() * 100));
+  const el = $("casas");
+  el.innerHTML = Array.from({length: 100}, (_, i) => `<i data-off="${off.has(i) ? 1 : 0}"></i>`).join("");
+  $("casastxt").innerHTML = `Num dia comum, de cada 100 casas de ${esc(b.nome)}, <b>umas ${n}</b> ficam sem luz em algum momento.`;
+  const todas = el.querySelectorAll("i"), apag = el.querySelectorAll('i[data-off="1"]');
+  if (calmo) { todas.forEach(i => i.classList.add(i.dataset.off === "1" ? "off" : "on")); return null; }
+  const cols = innerWidth <= 520 ? 10 : 20;
+  return gsap.timeline()
+    .to(todas, {backgroundColor: "#548cff", duration: .25, stagger: {each: .006, grid: [100 / cols, cols], from: "start", axis: null}})
+    .to(apag, {keyframes: [{backgroundColor: "#050505", duration: .06}, {backgroundColor: "#548cff", duration: .06}, {backgroundColor: "#050505", duration: .08}, {backgroundColor: "#8fb2ff", duration: .05}, {backgroundColor: "#050505", duration: .1}], stagger: .12}, "+=.15");
+}
+
+function mostrar(b, {rolar = true, origem = null} = {}) {
+  if (!b) return;
+  const troca = atual && atual !== b;
+  atual = b;
+  const a = E(b), cid = CE, pos = R.indexOf(b) + 1;
+  $("q").value = b.nome; fechar();
+  $("res").classList.add("on"); $("abas").classList.add("on");
+  $("quando").textContent = `Hoje, ${hojeTxt} · ${b.nome}`;
+  const o = $("orig");
+  if (origem) {
+    o.classList.add("on");
+    o.innerHTML = `${origem.como}${origem.exato === false ? " · fica na divisa, confira" : ""}. <button type="button" data-ir-mapa>Ver no mapa</button>`;
+  } else o.classList.remove("on");
+  const faixa = b.estimativa ? ` Provável entre ${pct(a.baixo)}% e ${pct(a.alto)}%.` : " Estimativa simples: área mista, sem perfil de vários anos.";
+  $("frase").innerHTML = `de chance de a sua casa ficar sem luz em algum momento do dia. <b>Mais ou menos 1 dia a cada ${Math.round(1 / a.chance)}.</b><span class="fx">${faixa}</span>`;
+  const vals = R.map(x => E(x).chance);
+  const Lp = v => `${(4 + 92 * (v - LO) / (HI - LO)).toFixed(2)}%`;
+  $("pts").innerHTML = vals.map(v => `<i style="left:${Lp(v)}"></i>`).join("");
+  $("med").style.left = Lp(cid.chance);
+  const euL = Lp(a.chance), x = a.chance / cid.chance, antes = $("eu").style.left || "4%";
+  const cmp = x >= 1.05 ? `<b>${fmt(x)}×</b> a média de Manaus` : x <= .95 ? `<b>${fmt(x)}×</b> a média de Manaus, ou seja, abaixo dela` : `igual à média de Manaus`;
+  $("rtxt").innerHTML = `${esc(b.nome)} é o <b>${pos}º</b> de ${R.length} bairros: ${cmp} (${pct(cid.chance)}%, a linha tracejada).`;
+  alvo = Math.min(1, Math.max(.08, (a.chance - LO) / (HI - LO)));
+  kpis(); painel(); tempo(); marcarMapa(b); ladoMapa(b, true); alertaAgora(b, origem);
+  const tc = casas(b);
+  if (calmo) { $("eu").style.left = euL; contar($("num"), a.chance); }
+  else {
+    if (window.__tl) window.__tl.progress(1).kill();
+    const tl = window.__tl = gsap.timeline({defaults: {ease: EASE}});
+    tl.from(".r1 .tag, .r1 .orig, .r1 .frase", {y: 14, autoAlpha: 0, duration: .5, stagger: .07})
+      .add(contar($("num"), a.chance), .05)
+      .from("#num", {y: 30, autoAlpha: 0, duration: .6}, 0)
+      .add(tc, .35)
+      .from("#casastxt", {autoAlpha: 0, y: 8, duration: .4}, .9)
+      .from("#pts i", {scaleY: 0, transformOrigin: "50% 100%", duration: .4, stagger: .008}, .3)
+      .fromTo("#eu", {left: troca ? antes : "4%"}, {left: euL, duration: 1.1, ease: "expo.out"}, .45)
+      .from("#rtxt", {autoAlpha: 0, y: 8, duration: .4}, .8)
+      .from(".kpi", {y: 24, autoAlpha: 0, duration: .55, stagger: .07}, .35)
+      .from(".tempo > *", {y: 16, autoAlpha: 0, duration: .5, stagger: .08}, .15);
+    gsap.fromTo(".logo .ap", {fillOpacity: 1}, {fillOpacity: .25, duration: .09, repeat: 3, yoyo: true, ease: "none"});   // a metade apagada pisca: luz que cai e volta
+  }
+  numerosKpi(); apagao();
+  try { history.replaceState(null, "", "#" + slug(b.nome)); } catch (e) {}
+  try { localStorage.setItem("lm-bairro", b.nome); } catch (e) {}
+  if (rolar) $("res").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
+}
+
+function kpis() {
+  const a = atual.anos[P], c = D.cidade[P], o = atual.anos["2024"];
+  const tag = (v, m) => { const r = v / m; return `<span class="c ${r > 1.05 ? "pior" : r < .95 ? "melhor" : ""}">${fmt(r)}× a cidade</span>`; };
+  const dur = a.horas_ano / a.quedas_ano, dc = c.horas_ano / c.quedas_ano;
+  const mud = o ? 100 * (a.chance / o.chance - 1) : null;
+  const v = (n, d, suf = "", pre = "") => `<div class="v" data-v="${n}" data-d="${d}" data-suf="${suf}" data-pre="${pre}">${pre}${fmt(n, d)}${suf}</div>`;
+  $("kpis").innerHTML = [
+    [v(a.quedas_ano, 1), "quedas por casa em 2025", tag(a.quedas_ano, c.quedas_ano)],
+    [v(a.horas_ano, 1, " h"), "sem luz por casa em 2025", tag(a.horas_ano, c.horas_ano)],
+    [v(dur, 1, " h"), "duração média de cada queda", tag(dur, dc)],
+    mud == null ? [`<div class="v">—</div>`, "sem 2024 para comparar", ""] :
+      [v(Math.abs(mud), 0, "%", mud > 0 ? "+" : mud < 0 ? "−" : ""), "na chance, de 2024 para 2025", `<span class="c ${mud > 5 ? "pior" : mud < -5 ? "melhor" : ""}">${pct(o.chance)}% → ${pct(a.chance)}%</span>`],
+  ].map(([vv, l, c]) => `<div class="kpi">${vv}<div class="l">${l}</div>${c}</div>`).join("");
+}
+
+/* ======================================================================
+   mapa dos bairros
+   ====================================================================== */
+const [MX0, MY0, MX1, MY1] = MP.caixa, KX = Math.cos(3.1 * Math.PI / 180), VW = 1000;
+const ESC = VW / ((MX1 - MX0) * KX), VH = Math.round((MY1 - MY0) * ESC);
+const proj = (lon, lat) => [(lon - MX0) * KX * ESC, (MY1 - lat) * ESC];
+const desproj = (x, y) => [x / (KX * ESC) + MX0, MY1 - y / ESC];
+const TONS = ["#e3ecff", "#bcd0ff", "#8fb2ff", "#548cff", "#2b5fd9"];
+const cortes = [.2, .4, .6, .8].map(q => E(R[Math.floor((1 - q) * (R.length - 1))]).chance);
+const tom = c => TONS[cortes.filter(k => c > k).length];
+const svg = $("mapa");
+svg.setAttribute("viewBox", `0 0 ${VW} ${VH}`);
+svg.innerHTML = MP.bairros.map(bm => {
+  const b = porNome(bm.nome), d = bm.aneis.map(a => "M" + a.map(([x, y]) => proj(x, y).map(v => v.toFixed(1)).join(",")).join("L") + "Z").join("");
+  return `<path d="${d}" data-n="${esc(bm.nome)}" fill="${b ? tom(E(b).chance) : "#eef0f3"}" tabindex="-1"><title>${esc(bm.nome)}</title></path>`;
+}).join("") + `<g class="pin" id="pin" opacity="0"><circle class="onda" r="10" fill="none" stroke="#548cff" stroke-width="2"/><path d="M0 0C-9-12-12-17-12-23a12 12 0 0 1 24 0c0 6-3 11-12 23z" fill="#050505"/><circle cy="-23" r="4.5" fill="#548cff"/></g>`;
+const caminhos = [...svg.querySelectorAll("path[data-n]")];
+const pathDe = n => caminhos.find(p => p.dataset.n === n);
+function ladoMapa(b, fixo = false) {
+  const el = $("lado");
+  if (!b) {
+    el.innerHTML = `<p class="es">Nenhum bairro escolhido</p><h3>Passe o mouse ou toque no mapa</h3><p class="ds">Cada bairro mostra a chance de uma casa ficar sem luz em algum momento do dia.</p>${legenda()}`;
+    return;
+  }
+  const a = E(b), o = b.anos[P], pos = R.indexOf(b) + 1;
+  el.innerHTML = `<p class="es">${fixo ? "Bairro escolhido" : "Passando por"} · ${pos}º de ${R.length}</p><h3>${esc(b.nome)}</h3>
+    <p class="pc" id="lado-pc">${pct(a.chance)}<small>%</small></p><p class="ds">1 dia a cada ${Math.round(1 / a.chance)} · ${fmt(o.quedas_ano)} quedas e ${fmt(o.horas_ano)} h sem luz por casa em 2025</p>
+    ${fixo && atual === b ? `<a class="btn o" href="#res" data-topo>Ver os números de ${esc(b.nome)} ↑</a>` : `<button class="btn" type="button" data-n="${esc(b.nome)}">Ver ${esc(b.nome)}</button>`}${legenda()}`;
+}
+function legenda() {
+  return `<div class="legenda"><span class="es">Chance num dia, em 2025</span><div class="esc">${TONS.map(c => `<i style="background:${c}"></i>`).join("")}</div>
+    <div class="nm"><span>${pct(LO)}%</span><span>${pct(HI)}%</span></div><p>Cada cor junta 1/5 dos bairros. A zona rural não aparece no mapa: busque "Zona rural".</p></div>`;
+}
+function marcarMapa(b) { caminhos.forEach(p => p.classList.toggle("sel", p.dataset.n === b.nome)); }
+function soltarPino(lon, lat) {
+  const [x, y] = proj(lon, lat), pin = $("pin");
+  pin.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+  if (calmo) { pin.setAttribute("opacity", 1); return; }
+  gsap.set(pin, {attr: {opacity: 1}});
+  gsap.fromTo("#pin path, #pin circle:not(.onda)", {y: -60, opacity: 0}, {y: 0, opacity: 1, duration: .7, ease: "bounce.out"});
+  gsap.fromTo("#pin .onda", {attr: {r: 4}, opacity: 1}, {attr: {r: 34}, opacity: 0, duration: 1.4, ease: "power2.out", repeat: 2, delay: .55});
+}
+const dm = $("dicam"), mbox = $("mbox");
+let hv = null;
+svg.addEventListener("pointermove", e => {
+  const p = e.target.closest("path[data-n]");
+  if (p !== hv) { hv?.classList.remove("hv"); hv = p; p?.classList.add("hv"); if (p) { p.parentNode.insertBefore(p, $("pin")); if (e.pointerType === "mouse") ladoMapa(porNome(p.dataset.n) || null); } }
+  if (!p) { gsap.to(dm, {autoAlpha: 0, duration: .15}); return; }
+  const r = mbox.getBoundingClientRect(), b = porNome(p.dataset.n);
+  dm.textContent = b ? `${b.nome} · ${pct(E(b).chance)}%` : p.dataset.n;
+  if (calmo) { dm.style.left = e.clientX - r.left + "px"; dm.style.top = e.clientY - r.top + "px"; dm.style.opacity = 1; }
+  else gsap.to(dm, {left: e.clientX - r.left, top: e.clientY - r.top, autoAlpha: 1, duration: .18, ease: "power2.out"});
+});
+svg.addEventListener("pointerleave", () => { hv?.classList.remove("hv"); hv = null; gsap.to(dm, {autoAlpha: 0, duration: .15}); ladoMapa(atual, true); });
+svg.addEventListener("click", e => {
+  const m = svg.getScreenCTM(); if (!m) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), [lon, lat] = desproj(pt.x, pt.y);
+  const r = L0.acharBairro(lon, lat);
+  if (!r) return;
+  soltarPino(lon, lat);
+  const b = porNome(r.nome);
+  ladoMapa(b, true); marcarMapa(b);
+  setTimeout(() => mostrar(b, {origem: {como: "Escolhido no mapa"}}), calmo ? 0 : 650);
+});
+
+/* ======================================================================
+   abas
+   ====================================================================== */
+function moverInd() {
+  const btn = $("t-" + aba), ind = $("ind");
+  if (calmo) { ind.style.left = btn.offsetLeft + "px"; ind.style.width = btn.offsetWidth + "px"; return; }
+  gsap.to(ind, {left: btn.offsetLeft, width: btn.offsetWidth, duration: .45, ease: "expo.out"});
+}
+function painel() {
+  for (const t of ["meses", "ranking", "metodo"]) $("t-" + t).setAttribute("aria-selected", t === aba);
+  moverInd();
+  const el = $("painel"), b = atual;
+  const seletor = `<div class="ano" role="group" aria-label="Ano"><button type="button" data-ano="2025" aria-pressed="${ano === "2025"}">2025</button><button type="button" data-ano="2024" aria-pressed="${ano === "2024"}">2024</button></div>`;
+  let h = "";
+  if (aba === "meses") {
+    const a = b.anos[ano], c = D.cidade[ano];
+    if (!a) h = `<h2>${esc(b.nome)} em ${ano}</h2><p>Sem dados deste bairro em ${ano}.</p>${seletor}`;
+    else {
+      const top = Math.max(...a.meses, ...c.meses) * 1.15, pior = a.meses.indexOf(Math.max(...a.meses));
+      h = `<h2>O pior mês em ${ano} foi ${MESES_L[pior]}</h2>
+        <p>${pct(a.meses[pior])}% de chance por dia em ${esc(b.nome)}. Na cidade, o pico costuma vir em setembro e outubro, no fim da seca.</p>${seletor}
+        <div class="meses">${a.meses.map((v, i) => `<div class="mes" title="${MESES[i]}: ${pct(v)}% (Manaus ${pct(c.meses[i])}%)"><div class="ar">
+          <span class="vl" style="bottom:${(100 * v / top).toFixed(1)}%">${pct(v, 0)}%</span>
+          <div class="br" style="height:${(100 * v / top).toFixed(1)}%"></div>
+          <div class="cd" style="bottom:${(100 * c.meses[i] / top).toFixed(1)}%"></div></div>${MESES[i]}</div>`).join("")}</div>
+        <div class="leg"><span><i></i>${esc(b.nome)}</span><span><i class="d"></i>Média de Manaus</span></div>`;
+    }
+  } else if (aba === "ranking") {
+    const r = rank(ano), top = r[0].anos[ano].chance;
+    h = `<h2>Os ${r.length} bairros em ${ano}</h2><p>Chance de faltar luz num dia. Clique num bairro para ver os números dele.</p>${seletor}
+      <ol class="rk">${r.map((x, i) => `<li class="${x === b ? "eu" : ""}"><button type="button" data-n="${esc(x.nome)}" data-rk><span class="po">${i + 1}</span><span class="n">${esc(x.nome)}</span><span class="tr"><i style="width:${(100 * x.anos[ano].chance / top).toFixed(1)}%"></i></span><span class="pc">${pct(x.anos[ano].chance)}%</span></button></li>`).join("")}</ol>`;
+  } else {
+    const t = D.teste_hoje;
+    h = `<h2>De onde vem o número</h2><p>Tudo vem de dados públicos. A previsão do tempo é buscada ao vivo.</p>
+      <div class="met">
+        <div><h3>Casa por casa</h3><p>Para cada casa, a distribuidora informa à ANEEL quantas vezes a luz caiu e por quantas horas em cada mês (FIC e DIC, na BDGD de 2024 e 2025). A chance do dia é 1 − e<sup>−quedas/dias</sup>, com a média das casas do bairro. Bairros com menos de 100 casas ficam de fora.</p></div>
+        <div><h3>Vários anos juntos</h3><p>O número de hoje junta seis anos (2020 a 2025): quanto o bairro costuma ficar acima ou abaixo da cidade, vezes o nível da cidade em 2025. Os anos de 2020 a 2022 vêm corrigidos pelo número oficial de cada região. Testado sem ver a resposta, errou ${fmt(D.estimativa_ganho[0], 1)}% menos em 2024 e ${fmt(D.estimativa_ganho[1], 1)}% menos em 2025 que o cálculo anterior (só o último ano). É pouco e ainda pode ser sorte. A faixa provável vem desses erros; com só dois anos de teste, ela pode ser estreita demais.</p></div>
+        <div><h3>Conferido com o oficial</h3><p>Somando as casas, os números batem com o DEC e o FEC oficiais da ANEEL, com diferença de −0,4% a −4% em 2024 e de −8% a +2% em 2025.</p></div>
+        <div><h3>Por que a chuva não muda o número</h3><p>Testamos de ${periodo(t.teste)}: juntar o mês e a chuva prevista na véspera à chance típica não acertou melhor (${fmt(t.ganho_total[0], 2)}%, intervalo de ${fmt(t.ganho_total[1], 1)}% a ${fmt(t.ganho_total[2], 1)}%). A ANEEL publica as quedas com uns dois meses de atraso, e não há mapa de quedas ao vivo.</p></div>
+        <div><h3>Alerta de agora</h3><p>A chuva das últimas 3 horas vem dos 12 pluviômetros automáticos do CEMADEN em Manaus. Testamos de fev/2024 a out/2026: depois de 20 mm ou mais em 3 horas, quedas começaram na região ${fmt(D.alerta.faixas[3].razao, 1)}× mais que em horas sem chuva. É um aviso de risco maior, não a certeza de que vai faltar luz. Dados da Rede Observacional do Cemaden/MCTIC.</p></div>
+        <div><h3>Endereço e CEP</h3><p>O ponto do endereço vem do OpenStreetMap, e o CEP, do ViaCEP. O bairro sai do mapa oficial do IBGE (Censo 2022), conferido no seu navegador. Ruas que dividem dois bairros podem cair no vizinho.</p></div>
+        <div><h3>O que não sabemos</h3><p>Ninguém sabe a hora exata da próxima queda. O número é a chance típica de um dia, não um aviso de que vai faltar luz.</p></div>
+        <div><h3>Privacidade</h3><p>Só aparecem bairros com 100 casas ou mais, nunca uma casa sozinha. O site não guarda o que você digita.</p></div>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Chuva prevista na véspera</th><th>Dias</th><th>Aconteceu</th><th>Chance típica</th><th>Típica + mês + chuva</th></tr></thead><tbody>
+      ${t.calibracao.filter(c => c.dias).map(c => `<tr><td>${esc(c.faixa)}</td><td>${c.dias}</td><td>${fmt(c["observada_%"], 2)}%</td><td>${fmt(c["tipica_%"], 2)}%</td><td>${fmt(c["prevista_%"], 2)}%</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  el.innerHTML = `<div class="painel">${h}</div>`;
+  if (calmo) return;
+  gsap.from("#painel .painel", {y: 12, autoAlpha: 0, duration: .4, ease: EASE});
+  gsap.from("#painel .br", {scaleY: 0, duration: .8, ease: "expo.out", stagger: .045, delay: .1});
+  gsap.from("#painel .cd, #painel .vl", {autoAlpha: 0, duration: .4, stagger: .03, delay: .5});
+  gsap.from("#painel .rk li", {x: -10, autoAlpha: 0, duration: .35, ease: EASE, stagger: .012});
+  gsap.from("#painel .rk .tr i", {scaleX: 0, duration: .7, ease: "expo.out", stagger: .012, delay: .1});
+  gsap.from("#painel .met > div, #painel tbody tr", {y: 14, autoAlpha: 0, duration: .45, ease: EASE, stagger: .05});
+}
+function periodo(txt) {
+  const m = txt.match(/(\d{4})-(\d{2})-\d{2} a (\d{4})-(\d{2})-\d{2}/);
+  return m ? `${MESES[+m[2] - 1]}/${m[1]} a ${MESES[+m[4] - 1]}/${m[3]}` : txt;
+}
+
+/* ======================================================================
+   tempo (ao vivo, com reserva)
+   ====================================================================== */
+function diaHoje() { if (!prev) return null; const i = prev.dias.findIndex(d => d.dia === hoje); return i < 0 ? null : i; }
+function cartaoAgora() {
+  const i = diaHoje();
+  $("ag-fonte").textContent = !prev ? "buscando…" : prev.aoVivo ? "ao vivo" : `previsão de ${prev.quando.toLocaleDateString("pt-BR")}`;
+  if (i == null) return;
+  const h = prev.dias[i];
+  $("ag-ch").textContent = `${fmt(h.precipitation_sum ?? 0)} mm`;
+  $("ag-pp").textContent = `${fmt(h.precipitation_probability_max ?? 0, 0)}%`;
+  $("ag-tx").textContent = `${fmt(h.temperature_2m_max ?? 0, 0)} °C`;
+  if (!calmo) gsap.from(".agora dd", {y: 8, autoAlpha: 0, duration: .4, stagger: .07, ease: EASE});
+}
+/* alerta de agora: chuva medida nas últimas 3 h (CEMADEN) perto do ponto escolhido ou do centro do bairro */
+function centroBairro(nome) {
+  const bm = MP.bairros.find(x => x.nome === nome);
+  if (!bm) return null;
+  const anel = bm.aneis.reduce((a, b) => b.length > a.length ? b : a);
+  return [anel.reduce((s, p) => s + p[0], 0) / anel.length, anel.reduce((s, p) => s + p[1], 0) / anel.length];
+}
+async function alertaAgora(b, origem) {
+  const el = $("alerta");
+  if (!window.Alerta || !D.alerta) { el.hidden = true; return; }
+  const dados = await window.Alerta.buscar();
+  if (atual !== b) return;
+  const pt = origem && Number.isFinite(origem.lon) ? [origem.lon, origem.lat] : centroBairro(b.nome);
+  const r = dados && pt ? window.Alerta.paraPonto(pt[0], pt[1], dados, D.alerta.faixas) : null;
+  if (!r) { el.hidden = true; return; }
+  const n = D.alerta.faixas.indexOf(r.faixa), hora = new Date(dados.atualizado).toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
+  const onde = origem && Number.isFinite(origem.lon) ? "perto de você" : `perto de ${esc(b.nome)}`;
+  el.dataset.n = n;
+  el.innerHTML = n === 0
+    ? `<p class="t"><i></i>Sem chuva ${onde} nas últimas 3 horas</p><p>Risco de agora dentro do normal para a hora.</p>`
+    : `<p class="t"><i></i>Choveu ${fmt(r.mm, 1)} mm ${onde} nas últimas 3 horas</p><p>Depois de chuvas assim, quedas começaram na região <b>${fmt(r.faixa.razao, 1)}×</b> mais que em horas sem chuva, nas 3 horas seguintes.</p>`;
+  el.innerHTML += `<small>Pluviômetros do CEMADEN (${r.estacoes} funcionando), às ${hora}. Dados da Rede Observacional do Cemaden/MCTIC.</small>`;
+  el.hidden = false;
+  if (!calmo) gsap.from(el, {y: 10, autoAlpha: 0, duration: .45, ease: EASE});
+}
+
+function tempo() {
+  if (!prev) { $("fonte").textContent = "buscando…"; return; }
+  const p = prev.dias, i = diaHoje();
+  $("fonte").textContent = prev.aoVivo ? "ao vivo · Open-Meteo" : `previsão de ${prev.quando.toLocaleDateString("pt-BR")}`;
+  if (i == null) {
+    $("hoje").innerHTML = `<div style="grid-column:1/-1">Sem previsão para hoje agora. Tente recarregar daqui a pouco.</div>`;
+    $("sete").innerHTML = "";
+  } else {
+    const h = p[i];
+    $("hoje").innerHTML = [
+      [`${fmt(h.precipitation_sum ?? 0)} mm`, "chuva prevista"],
+      [`${fmt(h.precipitation_probability_max ?? 0, 0)}%`, "chance de chover"],
+      [`${fmt(h.wind_gusts_10m_max ?? 0, 0)} km/h`, "rajada de vento"],
+      [`${fmt(h.temperature_2m_max ?? 0, 0)} °C`, "máxima"],
+    ].map(([v, l]) => `<div><strong>${v}</strong>${l}</div>`).join("");
+    const s = p.slice(i, i + 7), top = Math.max(10, ...s.map(d => d.precipitation_sum || 0));
+    $("sete").innerHTML = s.map((d, k) => {
+      const rot = k === 0 ? "hoje" : new Date(d.dia + "T12:00:00").toLocaleDateString("pt-BR", {weekday: "short"}).replace(".", "");
+      return `<div title="${fmt(d.precipitation_sum || 0)} mm"><span>${fmt(d.precipitation_sum || 0, 0)}</span><s style="height:${(100 * (d.precipitation_sum || 0) / top).toFixed(1)}%"></s>${rot}</div>`;
+    }).join("");
+  }
+  if (!calmo) gsap.from("#sete s", {scaleY: 0, duration: .7, ease: "expo.out", stagger: .06, delay: .3});
+  $("aviso").innerHTML = `<b>A chuva prevista não muda a chance de cima.</b> Testamos isso com quase três anos de dados, e a chance típica do bairro continuou sendo a melhor estimativa para o dia.`;
+}
+
+/* ======================================================================
+   busca: bairro, endereço, CEP e localização
+   ====================================================================== */
+const q = $("q"), sug = $("sug"), cb = $("cb");
+const PINO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+let ops = [], sel = -1, ocupado = false;
+function filtrar(k) {
+  return B.filter(b => b.busca.some(s => s.includes(k)) || chave(b.nome).split(" ").some(w => w.startsWith(k)))
+    .sort((x, y) => (chave(x.nome).startsWith(k) ? 0 : 1) - (chave(y.nome).startsWith(k) ? 0 : 1) || x.nome.localeCompare(y.nome)).slice(0, 6);
+}
+function pareceEndereco(txt) { return /\d/.test(txt) || /^(rua|r\.|av|avenida|travessa|tv|beco|estrada|alameda|conjunto|cj)\b/i.test(txt.trim()); }
+function sugerir() {
+  const txt = q.value.trim(), k = chave(txt);
+  const cep = L0.ehCep(txt);
+  ops = k && !cep ? filtrar(k).map(b => ({tipo: "bairro", b})) : [];
+  if (txt.length >= 4) ops.push({tipo: cep ? "cep" : "end", txt});
+  sel = !ops.length ? -1 : pareceEndereco(txt) ? ops.length - 1 : 0;   // parece rua ou CEP: Enter procura o endereço
+  sug.innerHTML = ops.map((o, i) => o.tipo === "bairro"
+    ? `<li role="option" id="op${i}" aria-selected="${i === sel}" data-i="${i}"><span>${esc(o.b.nome)}</span><span class="p">${pct(E(o.b).chance)}% hoje</span></li>`
+    : `<li role="option" id="op${i}" class="end" aria-selected="${i === sel}" data-i="${i}"><span>${PINO}${o.tipo === "cep" ? "Procurar o CEP" : "Procurar o endereço"} “${esc(o.txt)}”</span><span class="p">Enter</span></li>`).join("");
+  const on = ops.length > 0, abriu = on && !sug.classList.contains("on");
+  sug.classList.toggle("on", on); cb.setAttribute("aria-expanded", on);
+  q.setAttribute("aria-activedescendant", sel >= 0 ? "op" + sel : "");
+  if (!calmo && on) gsap.from("#sug li", {x: -8, autoAlpha: 0, duration: .25, ease: EASE, stagger: .025, delay: abriu ? .05 : 0});
+}
+function fechar() { sug.classList.remove("on"); cb.setAttribute("aria-expanded", "false"); }
+function ocupar(on, txt) {
+  ocupado = on; $("ir").disabled = on; $("gps").disabled = on;
+  if (on) status(`<span class="gira"></span>${txt}`); 
+}
+async function porTexto(txt) {
+  if (ocupado) return;
+  if (L0.ehCep(txt)) return porCep(txt);
+  ocupar(true, "Procurando o endereço no mapa…");
+  try {
+    const r = await L0.porEndereco(txt);
+    ocupar(false);
+    if (!r) return status(`Não achamos esse endereço em Manaus. Tente com o número e o bairro, ou <button type="button" data-ir-mapa>escolha no mapa</button>.`, "erro");
+    noPonto(r.lon, r.lat, `Pelo endereço: <b>${esc(r.rotulo)}</b>`);
+  } catch (e) { ocupar(false); status(`O serviço de mapas não respondeu. Tente de novo ou <button type="button" data-ir-mapa>escolha no mapa</button>.`, "erro"); }
+}
+async function porCep(txt) {
+  ocupar(true, "Procurando o CEP…");
+  try {
+    const r = await L0.porCep(txt);
+    ocupar(false);
+    if (r.erro === "cep") return status("Esse CEP não existe. Confira os 8 números.", "erro");
+    if (r.erro === "cidade") return status(`Esse CEP é de ${esc(r.cidade)}. Aqui só tem Manaus.`, "erro");
+    const rot = `Pelo CEP: <b>${esc(r.rua || txt)}</b>`;
+    if (r.ponto) return noPonto(r.ponto.lon, r.ponto.lat, rot);
+    const k = r.bairroCep && chave(r.bairroCep), b = k && B.find(x => chave(x.nome) === k || x.busca.includes(k));
+    if (b) { status(""); return mostrar(b, {origem: {como: rot + " (bairro informado pelos Correios)"}}); }
+    status(`Achamos o CEP${r.bairroCep ? ` (bairro ${esc(r.bairroCep)})` : ""}, mas não o ponto no mapa. <button type="button" data-ir-mapa>Escolha no mapa</button>.`, "erro");
+  } catch (e) { ocupar(false); status(`O ViaCEP não respondeu. Tente de novo ou <button type="button" data-ir-mapa>escolha no mapa</button>.`, "erro"); }
+}
+function noPonto(lon, lat, como) {
+  const r = L0.acharBairro(lon, lat);
+  if (!r) return status(`Esse ponto fica fora dos bairros da cidade (rio ou zona rural). <button type="button" data-n="Zona rural">Ver a zona rural</button>`, "erro");
+  status("");
+  soltarPino(lon, lat);
+  mostrar(porNome(r.nome), {origem: {como, exato: r.exato, lon, lat}});
+}
+async function gps() {
+  if (ocupado) return;
+  ocupar(true, "Pedindo a localização ao aparelho…");
+  try {
+    const p = await L0.minhaPosicao();
+    ocupar(false);
+    noPonto(p.lon, p.lat, "Pela localização do aparelho (não sai do seu navegador)");
+  } catch (e) {
+    ocupar(false);
+    status(e.message === "negado" ? `A localização foi bloqueada. Digite o endereço ou <button type="button" data-ir-mapa>escolha no mapa</button>.`
+      : `Não deu para pegar a localização agora. Digite o endereço ou <button type="button" data-ir-mapa>escolha no mapa</button>.`, "erro");
+  }
+}
+function escolher() {
+  const txt = q.value.trim(); if (!txt) { q.focus(); return; }
+  const o = sel >= 0 ? ops[sel] : null;
+  if (o?.tipo === "bairro") return mostrar(o.b);
+  if (o) { fechar(); q.blur(); return porTexto(o.txt); }
+  const b = filtrar(chave(txt))[0];
+  if (b && !pareceEndereco(txt)) return mostrar(b);
+  fechar(); porTexto(txt);
+}
+q.addEventListener("input", () => { sugerir(); if ($("st").classList.contains("erro")) status(""); });
+q.addEventListener("focus", () => { if (q.value.trim() && !atual) sugerir(); });
+q.addEventListener("keydown", e => {
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && ops.length) {
+    e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : ops.length - 1)) % ops.length;
+    [...sug.children].forEach((li, i) => li.setAttribute("aria-selected", i === sel));
+    q.setAttribute("aria-activedescendant", "op" + sel);
+  } else if (e.key === "Enter") { e.preventDefault(); escolher(); }
+  else if (e.key === "Escape") fechar();
+});
+$("ir").addEventListener("click", escolher);
+$("gps").addEventListener("click", gps);
+sug.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) { sel = +li.dataset.i; escolher(); } });
+const irMapa = () => { document.getElementById("sec-mapa").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"}); };
+document.addEventListener("click", e => {
+  if (!cb.contains(e.target)) fechar();
+  const n = e.target.closest("[data-n]:not(path)");
+  if (n && !sug.contains(n)) {
+    const b = porNome(n.dataset.n);
+    if (n.hasAttribute("data-rk")) { mostrar(b, {rolar: false}); scrollTo({top: $("res").offsetTop - 60, behavior: calmo ? "auto" : "smooth"}); }
+    else { status(""); mostrar(b); }
+  }
+  if (e.target.closest("[data-ir-mapa]")) { e.preventDefault(); irMapa(); }
+  if (e.target.closest("[data-topo]")) { e.preventDefault(); $("res").scrollIntoView({behavior: calmo ? "auto" : "smooth"}); }
+  const y = e.target.closest(".ano button[data-ano]"); if (y) { ano = y.dataset.ano; painel(); }
+  const nv = e.target.closest("nav a[data-aba]"); if (nv && atual) { aba = nv.dataset.aba; painel(); }
+});
+$("irmapa").addEventListener("click", e => { e.preventDefault(); irMapa(); });
+for (const t of ["meses", "ranking", "metodo"]) $("t-" + t).addEventListener("click", () => { aba = t; painel(); });
+$("navbusca").addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: calmo ? "auto" : "smooth"}); setTimeout(() => q.focus(), calmo ? 0 : 450); });
+$("home").addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: calmo ? "auto" : "smooth"}); });
+/* "Como funciona" da privacidade abre e fecha com altura animada */
+$("privb").addEventListener("click", () => {
+  const b = $("privb"), d = $("privd"), abre = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", abre);
+  if (calmo) { d.style.height = abre ? "auto" : "0"; return; }
+  gsap.to(d, {height: abre ? "auto" : 0, duration: .45, ease: "power3.inOut"});
+  if (abre) gsap.from("#privd p", {y: 8, autoAlpha: 0, duration: .35, stagger: .07, delay: .1, ease: EASE});
+});
+
+/* ======================================================================
+   início
+   ====================================================================== */
+$("gerado").textContent = `Números das quedas gerados em ${new Date(D.gerado_em).toLocaleDateString("pt-BR")}, com a BDGD 2025. Mudam quando a ANEEL publicar a próxima.`;
+$("olho").textContent = `Manaus · ${hojeTxt}`;
+const pelaHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return h ? B.find(b => slug(b.nome) === h) : null; };
+addEventListener("hashchange", () => { const b = pelaHash(); if (b && b !== atual) mostrar(b); });
+ladoMapa(null);
+pintar();
+if (!calmo) {
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    let foi = false;
+    const intro = () => {
+      if (foi) return; foi = true;
+      const st = SplitText.create("h1", {type: "words", wordsClass: "w"});
+      gsap.set(".hero .anim", {visibility: "visible"});
+      gsap.timeline({defaults: {ease: EASE}})
+        .from(".olho", {y: 10, autoAlpha: 0, duration: .5})
+        .from(st.words, {yPercent: 110, autoAlpha: 0, rotate: 3, duration: .8, stagger: .06}, "-=.25")
+        .from(".sub", {y: 16, autoAlpha: 0, duration: .6}, "-=.45")
+        .from(".busca", {y: 18, autoAlpha: 0, scale: .98, duration: .6}, "-=.4")
+        .from(".acoes .btn", {y: 12, autoAlpha: 0, duration: .45, stagger: .08}, "-=.35")
+        .from(".priv, .dica", {autoAlpha: 0, duration: .5, stagger: .1}, "-=.25")
+        .from(".agora", {x: 30, autoAlpha: 0, duration: .8}, .35)
+        .add(contar($("ag-pc"), CE.chance, {dur: 1.4}), .7)
+        // a ponte: céu e margens, depois o arco sobe, o tabuleiro abre, os estais aparecem e a vida começa
+        .to(CENA, {ceu: 1, duration: 1.4, ease: "power1.out"}, .1)
+        .to(CENA, {ponte: 1, duration: 2.2, ease: "power2.inOut"}, .5)
+        .to(CENA, {cabos: 1, duration: 1.3, ease: "power1.inOut"}, 1.9)
+        .to(CENA, {vida: 1, duration: .8}, 2.8);
+    };
+    document.fonts.ready.then(intro);
+    setTimeout(intro, 1200);   // se a fonte demorar, não deixa o topo escondido
+    // títulos das seções entram linha a linha ao rolar
+    document.fonts.ready.then(() => gsap.utils.toArray(".rev").forEach(el => {
+      const s = SplitText.create(el, {type: "lines", mask: "lines"});
+      gsap.from(s.lines, {yPercent: 105, duration: .9, ease: "expo.out", stagger: .1, scrollTrigger: {trigger: el, start: "top 85%", once: true}});
+    }));
+    gsap.from(".mapa .cab p", {y: 16, autoAlpha: 0, duration: .6, ease: EASE, scrollTrigger: {trigger: ".mapa", start: "top 80%", once: true}});
+    // bairros do mapa aparecem do centro da cidade para fora
+    const cx0 = VW / 2, cy0 = VH / 2;
+    const ordem = caminhos.map(p => { const bb = p.getBBox(); return Math.hypot(bb.x + bb.width / 2 - cx0, bb.y + bb.height / 2 - cy0); });
+    const mx0 = Math.max(...ordem);
+    gsap.from(caminhos, {opacity: 0, scale: .85, transformOrigin: "50% 50%", duration: .7, ease: "back.out(1.6)",
+      delay: i => ordem[i] / mx0 * .9, scrollTrigger: {trigger: "#mbox", start: "top 80%", once: true}});
+    gsap.from(".lado", {x: 24, autoAlpha: 0, duration: .7, ease: EASE, scrollTrigger: {trigger: "#mbox", start: "top 80%", once: true}});
+    gsap.utils.toArray("footer.rod .wrap > div").forEach((el, i) => gsap.from(el, {y: 24, autoAlpha: 0, duration: .6, delay: i * .08, ease: EASE, scrollTrigger: {trigger: "footer.rod", start: "top 92%", once: true}}));
+    gsap.to(".hero .wrap", {yPercent: -6, ease: "none", scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: true}});
+    // botões principais "magnéticos"
+    document.querySelectorAll("#ir, #navbusca").forEach(el => {
+      const xTo = gsap.quickTo(el, "x", {duration: .4, ease: "power3"}), yTo = gsap.quickTo(el, "y", {duration: .4, ease: "power3"});
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+    });
+  });
+} else document.documentElement.classList.remove("js-anim");
+addEventListener("resize", () => { if (atual) moverInd(); });
+const inicial = pelaHash();
+if (inicial) mostrar(inicial, {rolar: false});
+else { let s = null; try { s = localStorage.getItem("lm-bairro"); } catch (e) {} if (s && porNome(s)) q.value = s; }
+if (calmo) $("ag-pc").innerHTML = `${pct(CE.chance)}<small>%</small>`;
+window.buscarPrevisao().then(r => { prev = r; cartaoAgora(); if (atual) tempo(); });
+cartaoAgora();
+}
+</script>
+</body>
+</html>

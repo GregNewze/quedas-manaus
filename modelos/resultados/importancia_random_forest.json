@@ -1,0 +1,154 @@
+{
+ "modelo": "random_forest",
+ "onde": "dobras de validação 2020–2023 (o teste não é usado)",
+ "pinball_base": 697.1053221650309,
+ "repeticoes": 10,
+ "regra": "fica se a menor piora entre as repetições supera a maior piora do controle aleatório e zero",
+ "ressalva": "as 21 regiões dividem o mesmo clima no mesmo dia; repetições medem o ruído do embaralhamento, não o da amostra de dias",
+ "variaveis": {
+  "grupo_historico": {
+   "piora_media": 267.4562743300502,
+   "piora_min": 263.43137905152025,
+   "piora_max": 272.3448495522882,
+   "ganha_do_controle": true
+  },
+  "hist_media_90d": {
+   "piora_media": 21.11163252328471,
+   "piora_min": 19.068690520052343,
+   "piora_max": 23.353662707681394,
+   "ganha_do_controle": true
+  },
+  "hist_media_365d": {
+   "piora_media": 15.324049669421573,
+   "piora_min": 13.81908842230763,
+   "piora_max": 16.9083710076049,
+   "ganha_do_controle": true
+  },
+  "hist_clima_365d": {
+   "piora_media": 11.333032785078242,
+   "piora_min": 9.873297446274677,
+   "piora_max": 13.076029968850463,
+   "ganha_do_controle": true
+  },
+  "grupo_clima_do_dia": {
+   "piora_media": 9.351415969992203,
+   "piora_min": 7.720613555857369,
+   "piora_max": 11.039164522302173,
+   "ganha_do_controle": true
+  },
+  "grupo_passado_e_fogo": {
+   "piora_media": 7.441761066016985,
+   "piora_min": 6.354931069204241,
+   "piora_max": 8.724271952747785,
+   "ganha_do_controle": true
+  },
+  "grupo_calendario": {
+   "piora_media": 6.7630174479976235,
+   "piora_min": 3.9959753188778393,
+   "piora_max": 8.510835417305032,
+   "ganha_do_controle": true
+  },
+  "cal_doy_sen": {
+   "piora_media": 6.210686896330711,
+   "piora_min": 5.323903470549709,
+   "piora_max": 8.334237957969066,
+   "ganha_do_controle": true
+  },
+  "fogo_7d_z": {
+   "piora_media": 4.4151380264146045,
+   "piora_min": 3.707677798513771,
+   "piora_max": 5.402805862642424,
+   "ganha_do_controle": true
+  },
+  "wx_tmax_anom": {
+   "piora_media": 3.1150546077992916,
+   "piora_min": 2.4496999523958323,
+   "piora_max": 3.86154693847746,
+   "ganha_do_controle": true
+  },
+  "hist_p90_365d": {
+   "piora_media": 2.310978912598685,
+   "piora_min": 1.0314142560961272,
+   "piora_max": 3.5154135586737993,
+   "ganha_do_controle": true
+  },
+  "hist_frac_zero_365d": {
+   "piora_media": 0.7573305541531568,
+   "piora_min": 0.5917599163826992,
+   "piora_max": 0.9133880181712755,
+   "ganha_do_controle": true
+  },
+  "passado_chuva_anteontem": {
+   "piora_media": 0.741262416116021,
+   "piora_min": 0.500725281964435,
+   "piora_max": 0.8855539898421227,
+   "ganha_do_controle": true
+  },
+  "passado_dias_sem_chuva_forte": {
+   "piora_media": 0.7123449530007093,
+   "piora_min": 0.42740706671114026,
+   "piora_max": 0.9859556774778753,
+   "ganha_do_controle": true
+  },
+  "wx_chuva_media_pontos": {
+   "piora_media": 0.5623573923130323,
+   "piora_min": 0.10396953531332542,
+   "piora_max": 0.9699143442135778,
+   "ganha_do_controle": true
+  },
+  "wx_chuva": {
+   "piora_media": 0.47759409109901013,
+   "piora_min": 0.2168392228330731,
+   "piora_max": 0.7355755619367983,
+   "ganha_do_controle": true
+  },
+  "wx_chuva_pico": {
+   "piora_media": 0.39209587960764336,
+   "piora_min": 0.17673268703751432,
+   "piora_max": 0.8307836565483058,
+   "ganha_do_controle": true
+  },
+  "wx_chuva_espalhamento": {
+   "piora_media": 0.20290128684666228,
+   "piora_min": -0.04578728779247854,
+   "piora_max": 0.39811044453654176,
+   "ganha_do_controle": false
+  },
+  "cal_dia_semana": {
+   "piora_media": -0.002242766895963655,
+   "piora_min": -0.09611283992663289,
+   "piora_max": 0.06908534491617502,
+   "ganha_do_controle": false
+  },
+  "wx_rajada": {
+   "piora_media": -0.030769917976130046,
+   "piora_min": -0.22848347906452204,
+   "piora_max": 0.1207595111132207,
+   "ganha_do_controle": false
+  },
+  "ctrl_aleatorio": {
+   "piora_media": -0.03809276081055089,
+   "piora_min": -0.10443547396894814,
+   "piora_max": 0.07175272975516123,
+   "ganha_do_controle": null
+  },
+  "cal_doy_cos": {
+   "piora_media": -0.4668049503515874,
+   "piora_min": -0.8464164135050396,
+   "piora_max": -0.059159628688860266,
+   "ganha_do_controle": false
+  },
+  "cal_mes": {
+   "piora_media": -1.4422658146956053,
+   "piora_min": -1.7739774700024213,
+   "piora_max": -1.172927802235904,
+   "ganha_do_controle": false
+  },
+  "hist_mesmo_mes_ano_ant": {
+   "piora_media": -3.904886292160421,
+   "piora_min": -4.345012365590151,
+   "piora_max": -3.6699229324849227,
+   "ganha_do_controle": false
+  }
+ }
+}

@@ -1,0 +1,23 @@
+# ambiente
+.venv/
+__pycache__/
+.pytest_cache/
+
+# segredos: senhas só no .env (local) e nas env vars sensíveis do Vercel
+.env
+.env.*
+site/.vercel
+site/.env*
+.vercel/
+
+# dados: 5 GB, refeitos pelos scripts de pipeline/ (cada fonte tem seu baixar_*.py)
+data/
+*.part
+
+# registros locais (guardam caminhos e pedidos da máquina)
+*.log
+mlruns/
+modelos/mlflow.db
+
+# capturas de ferramentas de design
+.impeccable/

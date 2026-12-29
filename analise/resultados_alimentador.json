@@ -1,0 +1,55 @@
+{
+ "sementes": [
+  42,
+  1,
+  2
+ ],
+ "clima_igual_em_todas_as_regioes": true,
+ "regiao": {
+  "linhas_teste": 21084,
+  "regua": 497.498,
+  "ganho_com_clima_pct": -0.26,
+  "ic95_com_clima": [
+   -1.91,
+   1.44
+  ],
+  "ganho_sem_clima_pct": -0.82,
+  "ic95_sem_clima": [
+   -2.15,
+   0.51
+  ],
+  "efeito_do_clima_pp": 0.56,
+  "pct_do_erro_no_1pct_pior": 24.2,
+  "ic95_efeito_do_clima_relativo": [
+   -0.24,
+   1.56
+  ]
+ },
+ "alimentador": {
+  "linhas_teste": 370676,
+  "regua": 40.132,
+  "ganho_com_clima_pct": 0.35,
+  "ic95_com_clima": [
+   -0.1,
+   0.84
+  ],
+  "ganho_sem_clima_pct": 0.29,
+  "ic95_sem_clima": [
+   -0.12,
+   0.7
+  ],
+  "efeito_do_clima_pp": 0.06,
+  "pct_do_erro_no_1pct_pior": 57.0,
+  "ic95_efeito_do_clima_relativo": [
+   -0.08,
+   0.22
+  ]
+ },
+ "diferenca_alimentador_menos_regiao_pp": {
+  "ic95": [
+   -0.66,
+   1.86
+  ],
+  "prob_alimentador_melhor": 0.835
+ }
+}

@@ -1,0 +1,34 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # torch fica de fora: só as redes usam, e os testes delas se pulam sem ele
+      - name: Instalar dependências
+        run: |
+          grep -v '^torch' requirements.txt > /tmp/req-ci.txt
+          pip install -r /tmp/req-ci.txt
+
+      # sem data/ (5 GB): os testes @pytest.mark.dados são pulados e o motivo vai para o relatório
+      - name: Rodar os testes
+        run: pytest -q -rs

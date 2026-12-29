@@ -1,0 +1,62 @@
+{
+ "horas_treino": 554288,
+ "horas_teste": 328244,
+ "taxa_base_teste": 0.2623,
+ "regua": {
+  "log_loss": 0.52955,
+  "auc": 0.7228
+ },
+ "era5": {
+  "log_loss": 0.52745,
+  "auc": 0.7276,
+  "ganho_sobre_regua_%": [
+   0.4,
+   0.05,
+   0.73
+  ]
+ },
+ "inmet": {
+  "log_loss": 0.52303,
+  "auc": 0.7342,
+  "ganho_sobre_regua_%": [
+   1.23,
+   0.86,
+   1.6
+  ]
+ },
+ "cem": {
+  "log_loss": 0.52202,
+  "auc": 0.7369,
+  "ganho_sobre_regua_%": [
+   1.42,
+   0.99,
+   1.87
+  ]
+ },
+ "chance_por_chuva_cemaden_3h": {
+  "sem chuva": {
+   "de_mm": 0,
+   "ate_mm": 0.2,
+   "horas": 258638,
+   "chance_queda_3h": 0.2333
+  },
+  "0,2–5 mm": {
+   "de_mm": 0.2,
+   "ate_mm": 5,
+   "horas": 57187,
+   "chance_queda_3h": 0.3346
+  },
+  "5–20 mm": {
+   "de_mm": 5,
+   "ate_mm": 20,
+   "horas": 10410,
+   "chance_queda_3h": 0.5105
+  },
+  "20+ mm": {
+   "de_mm": 20,
+   "ate_mm": null,
+   "horas": 2009,
+   "chance_queda_3h": 0.6511
+  }
+ }
+}

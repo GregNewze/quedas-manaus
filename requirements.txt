@@ -1,0 +1,19 @@
+# Python 3.13
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+pytest==9.2.0
+requests==2.34.2
+matplotlib==3.10.9
+scikit-learn==1.10.0
+lightgbm==4.7.0
+xgboost==3.5.0
+mlflow==3.19.0
+scipy==1.18.1
+# mapa da rede (BDGD) e polígonos dos bairros
+geopandas==1.2.1
+pyogrio==0.13.0
+shapely==2.2.0
+# PyTorch só para as redes (no PC, versão CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu)
+torch==2.16.0

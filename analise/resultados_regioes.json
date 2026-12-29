@@ -1,0 +1,147 @@
+{
+ "nascimento_subestacoes_novas": {
+  "JP": {
+   "primeira_queda": "2023-11-01 00:00:00",
+   "alimentadores": 15
+  },
+  "CT": {
+   "primeira_queda": "2020-05-02 00:00:00",
+   "alimentadores": 25
+  },
+  "DT": {
+   "primeira_queda": "2023-11-01 00:00:00",
+   "alimentadores": 10
+  }
+ },
+ "pct_luz_perdida_sem_regiao_por_ano": {
+  "2017": 7.34,
+  "2018": 7.31,
+  "2019": 3.49,
+  "2020": 3.18,
+  "2021": 3.96,
+  "2022": 7.14,
+  "2023": 2.59,
+  "2024": 1.29,
+  "2025": 0.0,
+  "2026": 0.0
+ },
+ "razao_teste_treino_regiao_atual": {
+  "APARECIDA": 1.421,
+  "CACHOEIRA GRANDE": 1.013,
+  "CACHOEIRINHA": 0.927,
+  "CENTRO": 3.112,
+  "CIDADE NOVA": 0.933,
+  "COMPENSA": 0.73,
+  "DISTRITO INDUSTRIAL I": 0.901,
+  "DISTRITO INDUSTRIAL II": 0.659,
+  "DISTRITO INDUSTRIAL III": 60.439,
+  "FLORES": 0.832,
+  "JARAQUI": 0.166,
+  "JOAO PAULO": 47.627,
+  "MARAPATA": 0.855,
+  "MUTIRAO": 0.693,
+  "PONTA NEGRA": 0.949,
+  "REDENCAO": 0.996,
+  "SANTA ETELVINA": 0.461,
+  "SANTO ANTONIO": 0.992,
+  "SAO JOSE": 0.607,
+  "SERINGAL MIRIM": 0.774,
+  "V 8": 0.878
+ },
+ "razao_teste_treino_conjunto_antigo": {
+  "APARECIDA": 1.082,
+  "CACHOEIRINHA": 1.034,
+  "CIDADE NOVA": 0.859,
+  "DISTRITO INDUSTRIAL I": 1.686,
+  "DISTRITO INDUSTRIAL II": 0.976,
+  "FLORES": 0.949,
+  "MARAPATA": 0.739,
+  "MAUÁ": 0.957,
+  "PONTA NEGRA": 0.832,
+  "REDENÇÃO": 0.928,
+  "SANTO ANTÔNIO": 0.677,
+  "SERINGAL MIRIM": 0.857,
+  "SÃO JOSÉ": 0.677,
+  "V 8": 1.054
+ },
+ "pct_luz_2025_de_alimentadores_novos": {
+  "SAO JOSE": 36.1,
+  "APARECIDA": 2.1,
+  "DISTRITO INDUSTRIAL II": 33.0,
+  "CACHOEIRA GRANDE": 33.8,
+  "SERINGAL MIRIM": 0.0,
+  "SANTA ETELVINA": 34.8,
+  "V 8": 0.0,
+  "JARAQUI": 0.0,
+  "MUTIRAO": 19.0,
+  "COMPENSA": 40.6,
+  "REDENCAO": 0.0,
+  "FLORES": 18.3,
+  "JOAO PAULO": 100.0,
+  "CACHOEIRINHA": 9.3,
+  "CIDADE NOVA": 16.8,
+  "PONTA NEGRA": 0.0,
+  "MARAPATA": 28.2,
+  "CENTRO": 100.0,
+  "SANTO ANTONIO": 8.5,
+  "DISTRITO INDUSTRIAL III": 100.0,
+  "DISTRITO INDUSTRIAL I": 28.2
+ },
+ "mapa_reverso": {
+  "pureza_ponderada_mapa_2024": 0.907,
+  "alimentadores_pureza_abaixo_0_8": 66,
+  "alimentadores_no_mapa": 333,
+  "retroteste_2023_para_2024": {
+   "erro_log_medio_ponderado": 0.057,
+   "pct_luz_sem_conjunto": 2.04,
+   "razao_reconstruido_real": {
+    "APARECIDA": 1.004,
+    "CACHOEIRINHA": 0.957,
+    "CIDADE NOVA": 0.873,
+    "DISTRITO INDUSTRIAL I": 0.994,
+    "DISTRITO INDUSTRIAL II": 0.759,
+    "FLORES": 1.001,
+    "MARAPATA": 1.043,
+    "MAUÁ": 1.051,
+    "PONTA NEGRA": 1.029,
+    "REDENÇÃO": 0.986,
+    "SANTO ANTÔNIO": 1.043,
+    "SERINGAL MIRIM": 1.035,
+    "SÃO JOSÉ": 0.904,
+    "V 8": 0.995
+   }
+  },
+  "pct_luz_sem_conjunto_antigo_por_ano": {
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.0,
+   "2025": 0.86,
+   "2026": 1.28
+  }
+ },
+ "vida_dos_alimentadores": {
+  "total": 380,
+  "de_2017_a_2026": 223,
+  "com_queda_em_2026": 330
+ },
+ "quedas_por_mes_jaraqui": {
+  "2023-06": 276,
+  "2023-07": 282,
+  "2023-08": 252,
+  "2023-09": 347,
+  "2023-10": 275,
+  "2023-11": 115,
+  "2023-12": 93,
+  "2024-01": 115,
+  "2024-02": 148,
+  "2024-03": 147,
+  "2024-04": 177,
+  "2024-05": 98,
+  "2024-06": 155
+ }
+}
