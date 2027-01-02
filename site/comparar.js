@@ -9,7 +9,7 @@
   const slug = s => chave(s).toLowerCase().replace(/ /g, "-");
   const num = (x, d) => Number(x).toLocaleString("pt-BR", {maximumFractionDigits: d});
 
-  const QUASE = 1.1, VEZES_DE = 1.9, CONFIA = 0.8;
+  const QUASE = 1.1, DOBRO_DE = 1.7, VEZES_DE = 1.9, CONFIA = 0.8;
 
   function razao(cA, cB) {
     const hi = Math.max(cA, cB), lo = Math.max(Math.min(cA, cB), 1e-9);
@@ -18,7 +18,8 @@
 
   function vezes(r) {
     if (r < QUASE) return "quase a mesma chance";
-    if (r < VEZES_DE) return `${Math.round((r - 1) * 10) * 10}% mais chance`;
+    if (r < DOBRO_DE) return `${Math.round((r - 1) * 10) * 10}% mais chance`;
+    if (r < VEZES_DE) return "quase o dobro de chance";
     return `cerca de ${num(Math.round(r * 2) / 2, 1)}× mais chance`;
   }
 
@@ -29,14 +30,16 @@
 
   function frase(a, b, confianca) {
     const r = razao(a.chance, b.chance);
-    if (r < QUASE) return {pior: null, razao: r, titulo: `${a.nome} e ${b.nome} têm quase a mesma chance de faltar luz`, confianca: ""};
+    if (r < QUASE) return {pior: null, razao: r, firme: false, titulo: `${a.nome} e ${b.nome} têm quase a mesma chance de faltar luz`, confianca: ""};
     const pior = a.chance >= b.chance ? "a" : "b";
     const [p, m] = pior === "a" ? [a, b] : [b, a];
     const f = faixa(r, confianca);
-    const conf = f && f.mantem != null && f.mantem >= CONFIA
-      ? `Diferenças desse tamanho se repetiram no ano seguinte em ${Math.round(f.mantem * 10)} de cada 10 casos.`
-      : "A diferença é pequena e pode ser acaso do ano.";
-    return {pior, razao: r, titulo: `${p.nome} tem ${vezes(r)} de faltar luz que ${m.nome}`, confianca: conf};
+    // a frase sempre diz o número do teste; abaixo de 8 em 10 ela avisa, sem desmentir o título
+    const n = f && f.mantem != null ? Math.round(f.mantem * 10) : null, firme = n != null && f.mantem >= CONFIA;
+    const conf = n == null ? "" : firme
+      ? `Diferenças desse tamanho se repetiram no ano seguinte em ${n} de cada 10 casos.`
+      : `Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em ${n} de cada 10 casos.`;
+    return {pior, razao: r, firme, titulo: `${p.nome} tem ${vezes(r)} de faltar luz que ${m.nome}`, confianca: conf};
   }
 
   function lerHash(h, bairros, sl = slug) {

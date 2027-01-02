@@ -160,4 +160,5 @@ def test_site_so_guarda_o_nome_do_bairro():
     gravacoes = re.findall(r"localStorage\.setItem\(([^)]*)\)", html)
     assert gravacoes == ['"lm-bairro", b.nome']
     assert "sessionStorage" not in html and "document.cookie" not in html
-    assert 'replaceState(null, "", "#" + slug(b.nome))' in html   # a URL leva só o bairro
+    # a URL leva só o(s) nome(s) de bairro: um só replaceState, montado por Comparar.hashDe com os bairros
+    assert re.findall(r"replaceState\(([^;]*)\);", html) == ['null, "", "#" + Comparar.hashDe(atual, aba === "comparar" && outro && outro !== atual ? outro : null, slug)']

@@ -75,9 +75,10 @@ def js(expr: str):
 
 @sem_node
 def test_vezes():
-    assert js("[1.05,1.43,1.9,2.26,3.1].map(Comparar.vezes)") == [
-        "quase a mesma chance", "40% mais chance", "cerca de 2× mais chance",
-        "cerca de 2,5× mais chance", "cerca de 3× mais chance"]
+    # 1,76 não vira "80% mais" (arredondaria para cima): de 1,7 a 1,9 é "quase o dobro"
+    assert js("[1.05,1.43,1.69,1.76,1.9,2.26,3.1].map(Comparar.vezes)") == [
+        "quase a mesma chance", "40% mais chance", "70% mais chance", "quase o dobro de chance",
+        "cerca de 2× mais chance", "cerca de 2,5× mais chance", "cerca de 3× mais chance"]
 
 
 @sem_node
@@ -91,9 +92,12 @@ def test_frase_pior_e_confianca():
     f = js(f"Comparar.frase({{nome:'Tarumã',chance:.065}},{{nome:'Compensa',chance:.021}},{c})")
     assert f["pior"] == "a" and f["titulo"] == "Tarumã tem cerca de 3× mais chance de faltar luz que Compensa"
     assert f["confianca"] == "Diferenças desse tamanho se repetiram no ano seguinte em 9 de cada 10 casos."
-    g = js(f"Comparar.frase({{nome:'A',chance:.02}},{{nome:'B',chance:.03}},{c})")
-    assert g["pior"] == "b" and g["titulo"] == "B tem 50% mais chance de faltar luz que A"
-    assert g["confianca"] == "A diferença é pequena e pode ser acaso do ano."
+    assert f["firme"] is True
+    g = js(f"Comparar.frase({{nome:'A',chance:.02}},{{nome:'B',chance:.028}},{c})")
+    assert g["pior"] == "b" and g["titulo"] == "B tem 40% mais chance de faltar luz que A"
+    # abaixo de 8 em 10: a frase diz o número e avisa, sem desmentir o título
+    assert g["confianca"] == "Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em 6 de cada 10 casos."
+    assert g["firme"] is False
     h = js(f"Comparar.frase({{nome:'A',chance:.02}},{{nome:'B',chance:.021}},{c})")
     assert h["pior"] is None and h["confianca"] == ""
     assert h["titulo"] == "A e B têm quase a mesma chance de faltar luz"
@@ -114,3 +118,34 @@ def test_hash_ida_e_volta_e_invalidos():
 def test_slug_igual_ao_do_python_para_os_64():  # chave() do pipeline é a fonte da regra
     nomes = [b["nome"] for b in carregar_js(SITE / "bairros.js")["bairros"]]
     assert js("BAIRROS.bairros.map(b=>Comparar.slug(b.nome))") == [eb.chave(n).lower().replace(" ", "-") for n in nomes]
+
+
+# 3. página ----------------------------------------------------------------------------------
+HTML = (SITE / "index.html").read_text("utf-8")
+
+
+def test_aba_e_botao_existem():
+    assert 'id="t-comparar"' in HTML and 'id="comparar"' in HTML
+    assert '<script src="comparar.js"></script>' in HTML
+    assert HTML.index('<script src="comparar.js">') < HTML.index("const D = window.BAIRROS")
+
+
+def test_sem_jargao_no_comparador():
+    i = HTML.index("function comparador(")
+    bloco = HTML[i:HTML.index("\nfunction ", i + 1)]
+    for palavra in ("Spearman", "IC ", "p10", "p90", "intervalo de confiança", "razão", "pode ser acaso"):
+        assert palavra not in bloco
+
+
+def test_index_usa_um_slug_so():
+    assert "const slug = s =>" not in HTML and "Comparar.slug" in HTML and "Comparar.lerHash" in HTML
+
+
+def test_cores_fixas_dos_dois_bairros():
+    assert ".ca{" in HTML and ".cb{" in HTML          # A azul, B preto: título, barra e linha usam as classes
+
+
+def test_media_de_manaus_e_fonte_no_comparador():
+    i = HTML.index("function comparador(")
+    bloco = HTML[i:HTML.index("\nfunction ", i + 1)]
+    assert "Média de Manaus" in bloco and "estimativa" in bloco and "oficial" in bloco

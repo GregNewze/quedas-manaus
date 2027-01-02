@@ -249,6 +249,72 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 th,td{padding:10px 12px;border-bottom:1px solid var(--l);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font:12px var(--mono);color:var(--g);font-weight:400}
+/* comparador: A sempre azul, B sempre preto (título, barra e linha) */
+.cmp-ir{margin-top:22px}
+.ca{color:var(--b)}
+.cb{color:var(--k)}
+.cmp-campos{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:24px;max-width:760px}
+.cmp-f{position:relative;display:block;border:1px solid #d5d7dd;border-radius:6px;background:var(--w);transition:border-color .2s,box-shadow .2s}
+.cmp-f:focus-within{border-color:var(--k);box-shadow:0 0 0 3px var(--b2)}
+.cmp-f input{all:unset;box-sizing:border-box;width:100%;padding:13px 14px 13px 36px;font-size:16px;min-height:48px}
+.cmp-f .dot{position:absolute;left:14px;top:50%;width:12px;height:12px;border-radius:50%;transform:translateY(-50%);background:var(--k)}
+.cmp-f.a .dot{background:var(--b)}
+.cmp-sug{position:absolute;left:-1.5px;right:-1.5px;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:4px;background:var(--w);border:1px solid var(--l);border-radius:6px;box-shadow:0 10px 30px rgba(5,5,5,.08);display:none}
+.cmp-sug.on{display:block}
+.cmp-sug li{padding:10px 12px;border-radius:4px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.cmp-sug li:hover,.cmp-sug li[aria-selected=true]{background:var(--s)}
+.cmp-sug .p{font:13px var(--mono);color:var(--g)}
+.cmp-tr{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--l);border-radius:50%;color:var(--g)}
+.cmp-tr:hover{color:var(--k);border-color:var(--k)}
+.cmp-tr svg{width:18px;height:18px}
+.cmp-vazio{color:var(--g);margin-top:18px}
+.cmp-t{margin-top:30px;max-width:24ch}
+.cmp-c{color:var(--g);margin-top:8px;max-width:62ch}
+.cmp-c.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:8px;vertical-align:1px}
+.cmp-br{margin-top:28px;display:grid;gap:16px;max-width:860px}
+.cmp-br .l{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:14px;align-items:center}
+.cmp-br .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-br .tr{position:relative;height:16px;background:#f0f1f4;border-radius:8px}
+.cmp-br .tr .md{position:absolute;top:-5px;bottom:-5px;width:0;border-left:1.5px dashed var(--g);z-index:1}
+.cmp-br .tr i{display:block;height:100%;border-radius:8px;background:var(--k);transform-origin:left}
+.cmp-br .l.a .tr i{background:var(--b)}
+.cmp-br .v{font:13px var(--mono);color:var(--g);white-space:nowrap}
+.cmp-br .v b{font:600 18px var(--mono);color:var(--k)}
+.cmp-md{font-size:14px;color:var(--g);margin-top:-4px}
+.cmp-md i{display:inline-block;width:0;height:13px;border-left:1.5px dashed var(--g);margin-right:8px;vertical-align:-2px}
+@media(max-width:520px){.cmp-campos{grid-template-columns:minmax(0,1fr)}.cmp-tr{justify-self:center;transform:rotate(90deg)}
+  .cmp-br .l{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.cmp-br .pd{display:none}
+  .cmp-tr{width:38px;height:38px;margin:-2px 0}.cmp-br .tr{grid-column:1/3;grid-row:2}}
+.cmp-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--l);border:1px solid var(--l);border-radius:8px;overflow:hidden;margin-top:26px;max-width:860px}
+@media(max-width:700px){.cmp-k{grid-template-columns:minmax(0,1fr)}}
+.cmp-k>div{background:var(--w);padding:18px 20px}
+.cmp-k h3{font:12px var(--mono);color:var(--g);font-weight:400;margin-bottom:10px}
+.cmp-k p{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--g);padding:3px 0}
+.cmp-k p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-k p i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:8px}
+.cmp-k p.a i{background:var(--b)}
+.cmp-k p.pi{color:var(--k);font-weight:600}
+.cmp-k .tg{font:11px var(--mono);font-weight:400;color:var(--w);background:var(--k);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.cmp-fo{font-size:13px;color:var(--g);margin-top:10px;max-width:860px}
+.cmp-k p em{font-style:normal;font-family:var(--mono)}
+.cmp-m{margin-top:30px;max-width:860px}
+.cmp-m h3{font-size:17px;font-weight:600}
+.cmp-m .gf{position:relative;margin-top:14px;padding-left:44px}
+.cmp-m svg{display:block;width:100%;height:190px;overflow:visible}
+.cmp-m .ey{position:absolute;left:0;font:12px var(--mono);color:var(--g);transform:translateY(-50%)}
+.cmp-m .ms,.cmp-m .nota{margin-left:44px}
+.cmp-m .leg i{border-radius:50%}
+.cmp-m .ms i{font-style:normal}.cmp-m .ms .mc{display:none}
+@media(max-width:400px){.cmp-m .ms .ml{display:none}.cmp-m .ms .mc{display:inline}}
+.cmp-m .gr{stroke:var(--l);stroke-width:1}
+.cmp-m polyline{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cmp-m .la{stroke:var(--b)}
+.cmp-m .lb{stroke:var(--k)}
+.cmp-m .ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font:12px var(--mono);color:var(--g);text-align:center;margin-top:6px}
+.cmp-m .nota{font-size:14px;color:var(--g);margin-top:8px}
+.cmp-sh{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cmp-sh input{font:13px var(--mono);padding:10px 12px;border:1px solid var(--l);border-radius:4px;min-width:min(100%,320px)}
+.cmp-sh .st{font-size:14px;color:var(--g)}
 /* rodapé */
 footer.rod{background:var(--k);color:#b9bcc4;font-size:14px}
 footer.rod .wrap{padding-block:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -340,6 +406,7 @@ footer.rod a{color:var(--w)}
         <div class="esc"><span>menos queda</span><span>mais queda</span></div>
         <p id="rtxt"></p>
       </div>
+      <button type="button" class="btn o cmp-ir" id="comparar">Comparar com outro bairro</button>
     </div>
     <div class="tempo">
       <h3><span>O tempo hoje em Manaus</span><span class="mono" id="fonte"></span></h3>
@@ -376,6 +443,7 @@ footer.rod a{color:var(--w)}
     <button role="tab" id="t-meses" aria-selected="true">Mês a mês</button>
     <button role="tab" id="t-ranking" aria-selected="false">Todos os bairros</button>
     <button role="tab" id="t-metodo" aria-selected="false">Como calculamos</button>
+    <button role="tab" id="t-comparar" aria-selected="false">Comparar</button>
     <span class="ind" id="ind"></span>
   </div>
   <div id="painel"></div>
@@ -399,6 +467,7 @@ footer.rod a{color:var(--w)}
 <script src="local.js"></script>
 <script src="previsao.js"></script>
 <script src="alerta.js"></script>
+<script src="comparar.js"></script>
 <script>
 {
 const D = window.BAIRROS, MP = window.MAPA, L0 = window.Local;
@@ -407,7 +476,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const fmt = (x, d = 1) => Number(x).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const pct = (x, d = 1) => fmt(100 * x, d);
 const chave = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
-const slug = s => chave(s).toLowerCase().replace(/ /g, "-");
+const slug = Comparar.slug;
 const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const MESES_L = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap;
@@ -415,7 +484,7 @@ if (window.gsap) { gsap.registerPlugin(ScrollTrigger, SplitText); gsap.config({n
 const EASE = "power3.out";
 const B = D.bairros.filter(b => b.anos["2025"]);
 const P = D.ano_principal;
-let atual = null, ano = P, aba = "meses", prev = null;
+let atual = null, ano = P, aba = "meses", prev = null, outro = null;
 const porNome = n => B.find(b => b.nome === n);
 
 const hj = new Date();
@@ -680,7 +749,6 @@ function mostrar(b, {rolar = true, origem = null} = {}) {
     gsap.fromTo(".logo .ap", {fillOpacity: 1}, {fillOpacity: .25, duration: .09, repeat: 3, yoyo: true, ease: "none"});   // a metade apagada pisca: luz que cai e volta
   }
   numerosKpi(); apagao();
-  try { history.replaceState(null, "", "#" + slug(b.nome)); } catch (e) {}
   try { localStorage.setItem("lm-bairro", b.nome); } catch (e) {}
   if (rolar) $("res").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
 }
@@ -774,8 +842,9 @@ function moverInd() {
   gsap.to(ind, {left: btn.offsetLeft, width: btn.offsetWidth, duration: .45, ease: "expo.out"});
 }
 function painel() {
-  for (const t of ["meses", "ranking", "metodo"]) $("t-" + t).setAttribute("aria-selected", t === aba);
+  for (const t of ABAS) $("t-" + t).setAttribute("aria-selected", t === aba);
   moverInd();
+  { const tb = $("t-" + aba), fx = tb.parentElement; if (tb.offsetLeft + tb.offsetWidth > fx.scrollLeft + fx.clientWidth || tb.offsetLeft < fx.scrollLeft) fx.scrollLeft = tb.offsetLeft - 16; }   // aba ativa sempre à vista no celular
   const el = $("painel"), b = atual;
   const seletor = `<div class="ano" role="group" aria-label="Ano"><button type="button" data-ano="2025" aria-pressed="${ano === "2025"}">2025</button><button type="button" data-ano="2024" aria-pressed="${ano === "2024"}">2024</button></div>`;
   let h = "";
@@ -796,6 +865,8 @@ function painel() {
     const r = rank(ano), top = r[0].anos[ano].chance;
     h = `<h2>Os ${r.length} bairros em ${ano}</h2><p>Chance de faltar luz num dia. Clique num bairro para ver os números dele.</p>${seletor}
       <ol class="rk">${r.map((x, i) => `<li class="${x === b ? "eu" : ""}"><button type="button" data-n="${esc(x.nome)}" data-rk><span class="po">${i + 1}</span><span class="n">${esc(x.nome)}</span><span class="tr"><i style="width:${(100 * x.anos[ano].chance / top).toFixed(1)}%"></i></span><span class="pc">${pct(x.anos[ano].chance)}%</span></button></li>`).join("")}</ol>`;
+  } else if (aba === "comparar") {
+    h = comparador(b, seletor);
   } else {
     const t = D.teste_hoje;
     h = `<h2>De onde vem o número</h2><p>Tudo vem de dados públicos. A previsão do tempo é buscada ao vivo.</p>
@@ -814,7 +885,11 @@ function painel() {
       </tbody></table></div>`;
   }
   el.innerHTML = `<div class="painel">${h}</div>`;
+  escreverHash();
   if (calmo) return;
+  gsap.from("#painel .cmp-br .tr i", {scaleX: 0, duration: .8, ease: "expo.out", stagger: .1, delay: .15});
+  gsap.from("#cmp-rc rect", {attr: {width: 0}, duration: 1.2, ease: "power2.inOut", delay: .3});
+  gsap.from("#painel .cmp-t, #painel .cmp-c, #painel .cmp-k > div", {y: 12, autoAlpha: 0, duration: .45, ease: EASE, stagger: .06});
   gsap.from("#painel .painel", {y: 12, autoAlpha: 0, duration: .4, ease: EASE});
   gsap.from("#painel .br", {scaleY: 0, duration: .8, ease: "expo.out", stagger: .045, delay: .1});
   gsap.from("#painel .cd, #painel .vl", {autoAlpha: 0, duration: .4, stagger: .03, delay: .5});
@@ -822,6 +897,128 @@ function painel() {
   gsap.from("#painel .rk .tr i", {scaleX: 0, duration: .7, ease: "expo.out", stagger: .012, delay: .1});
   gsap.from("#painel .met > div, #painel tbody tr", {y: 14, autoAlpha: 0, duration: .45, ease: EASE, stagger: .05});
 }
+/* ======================================================================
+   comparador de dois bairros (contas e textos em comparar.js)
+   ====================================================================== */
+const ABAS = ["meses", "ranking", "metodo", "comparar"];
+const TROCA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>`;
+function escreverHash() {
+  if (!atual) return;
+  try { history.replaceState(null, "", "#" + Comparar.hashDe(atual, aba === "comparar" && outro && outro !== atual ? outro : null, slug)); } catch (e) {}
+}
+function campoCmp(lado, b) {
+  const rot = lado === "a" ? "Primeiro bairro" : "Segundo bairro";
+  return `<label class="cmp-f ${lado}"><span class="dot"></span><input data-cmp="${lado}" value="${b ? esc(b.nome) : ""}" placeholder="Bairro, endereço ou CEP" autocomplete="off" spellcheck="false" aria-label="${rot}"><ul class="cmp-sug" role="listbox" aria-label="Sugestões"></ul></label>`;
+}
+function comparador(a, seletor) {
+  const o = outro && outro !== a ? outro : null;
+  const campos = `<div class="cmp-campos">${campoCmp("a", a)}<button type="button" class="cmp-tr" data-cmp-troca aria-label="Inverter os dois bairros"${o ? "" : " disabled"}>${TROCA}</button>${campoCmp("b", o)}</div>`;
+  if (!o) return `<h2>Compare ${esc(a.nome)} com outro bairro</h2>${campos}
+    <p class="cmp-vazio">${outro === a ? `Escolha um bairro diferente de ${esc(a.nome)}.` : `Escolha outro bairro para comparar com ${esc(a.nome)}.`}</p>`;
+  const xa = {nome: a.nome, chance: E(a).chance}, xb = {nome: o.nome, chance: E(o).chance};
+  const f = Comparar.frase(xa, xb, D.confianca);
+  const nA = `<span class="ca">${esc(a.nome)}</span>`, nB = `<span class="cb">${esc(o.nome)}</span>`;
+  const titulo = f.pior === null ? `${nA} e ${nB} têm quase a mesma chance de faltar luz`
+    : f.pior === "a" ? `${nA} tem ${Comparar.vezes(f.razao)} de faltar luz que ${nB}` : `${nB} tem ${Comparar.vezes(f.razao)} de faltar luz que ${nA}`;
+  const top = Math.max(xa.chance, xb.chance, CE.chance), mdL = (100 * CE.chance / top).toFixed(1);
+  const barra = (lado, x) => `<div class="l ${lado}"><span class="n">${esc(x.nome)}</span><span class="tr"><i style="width:${(100 * x.chance / top).toFixed(1)}%"></i><b class="md" style="left:${mdL}%"></b></span><span class="v"><b>${pct(x.chance)}%</b><span class="pd"> por dia</span> · 1 dia a cada ${Math.round(1 / x.chance)}</span></div>`;
+  const ya = a.anos[ano], yb = o.anos[ano];
+  // cartão: o valor pior fica em negrito (mais quedas, mais horas, menos casas sem queda)
+  const cartao = (tit, campo, txt, maiorPior) => {
+    const va = ya && ya[campo], vb = yb && yb[campo];
+    const pa = va != null && vb != null && va !== vb && (maiorPior ? va > vb : va < vb), pb = va != null && vb != null && va !== vb && !pa;
+    const linha = (lado, b, v, pi) => `<p class="${lado}${pi ? " pi" : ""}"><span><i></i>${esc(b.nome)}</span><em>${v != null ? txt(v) : `sem dado em ${ano}`}${pi ? `<small class="tg">pior</small>` : ""}</em></p>`;
+    return `<div><h3>${tit} em ${ano}</h3>${linha("a", a, va, pa)}${linha("b", o, vb, pb)}</div>`;
+  };
+  const topo = Math.max(...(ya ? ya.meses : [0]), ...(yb ? yb.meses : [0])) * 1.15 || 1;
+  const pts = m => m.map((v, i) => `${(i * 600 / 11).toFixed(1)},${(180 - 180 * v / topo).toFixed(1)}`).join(" ");
+  const falta = [!ya && a.nome, !yb && o.nome].filter(Boolean);
+  const ap = D.estimativa.anos_perfil, anosPerfil = `${ap[0]} a ${ap[ap.length - 1]}`;
+  return `<h2 class="cmp-t">${titulo}</h2>
+    ${f.confianca ? `<p class="cmp-c${f.firme ? " ok" : ""}">${f.confianca}</p>` : ""}
+    ${campos}
+    <div class="cmp-br">${barra("a", xa)}${barra("b", xb)}<p class="cmp-md"><i></i>Média de Manaus: ${pct(CE.chance)}% por dia</p></div>
+    <div class="cmp-k">
+      ${cartao("Quedas por casa", "quedas_ano", v => fmt(v, 0), true)}
+      ${cartao("Horas sem luz por casa", "horas_ano", v => `${fmt(v, 0)} h`, true)}
+      ${cartao("Casas sem nenhuma queda", "sem_queda", v => `${pct(v, 1)}%`, false)}
+    </div>
+    <p class="cmp-fo">Chance por dia: estimativa feita com os anos de ${anosPerfil}. Quedas, horas e casas sem queda: registro oficial da ANEEL em ${ano}.</p>
+    <div class="cmp-m"><h3>Mês a mês</h3>${seletor}
+      <div class="gf">${[1, 2, 3].map(k => `<span class="ey" style="top:${(100 - k * 100 / 3).toFixed(1)}%">${pct(topo * k / 3, 0)}%</span>`).join("")}
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Chance de faltar luz em cada mês de ${ano}, nos dois bairros">
+        ${[0, 1, 2, 3].map(k => `<line class="gr" x1="0" y1="${180 - k * 60}" x2="600" y2="${180 - k * 60}"/>`).join("")}
+        <clipPath id="cmp-rc"><rect x="-10" y="-10" width="620" height="200"/></clipPath>
+        <g clip-path="url(#cmp-rc)">${ya ? `<polyline class="la" points="${pts(ya.meses)}"/>` : ""}${yb ? `<polyline class="lb" points="${pts(yb.meses)}"/>` : ""}</g>
+      </svg></div>
+      <div class="ms">${MESES.map(m => `<span><i class="ml">${m}</i><i class="mc">${m[0].toUpperCase()}</i></span>`).join("")}</div>
+      <div class="leg" style="margin-left:44px"><span><i style="background:var(--b)"></i>${esc(a.nome)}</span><span><i style="background:var(--k)"></i>${esc(o.nome)}</span></div>
+      ${falta.length ? `<p class="nota">${esc(falta.join(" e "))} sem dados em ${ano}.</p>` : ""}
+    </div>
+    <div class="cmp-sh"><button type="button" class="btn o" data-cmp-share>Compartilhar esta comparação</button><span class="st" id="cmp-st" role="status"></span></div>`;
+}
+function irAbas(suave = true) {
+  const y = $("t-comparar").getBoundingClientRect().top + scrollY - 90;
+  scrollTo({top: Math.max(0, y), behavior: suave && !calmo ? "smooth" : "auto"});
+}
+function abrirComparar() {
+  aba = "comparar"; painel();
+  irAbas();
+  if (!outro || outro === atual) setTimeout(() => document.querySelector('[data-cmp="b"]')?.focus({preventScroll: true}), calmo ? 0 : 500);
+}
+function escolherLado(lado, b) {
+  if (!b) return;
+  if (lado === "b") { outro = b; painel(); }
+  else mostrar(b, {rolar: false});
+}
+async function acharLado(lado, txt) {
+  const st = $("cmp-st") || null, k = chave(txt);
+  const b = k && !L0.ehCep(txt) && !pareceEndereco(txt) ? filtrar(k)[0] : null;
+  if (b) return escolherLado(lado, b);
+  try {
+    let p = null;
+    if (L0.ehCep(txt)) { const r = await L0.porCep(txt); p = r.ponto; if (!p && r.bairroCep) { const kb = chave(r.bairroCep); const x = B.find(y => chave(y.nome) === kb || y.busca.includes(kb)); if (x) return escolherLado(lado, x); } }
+    else { const r = await L0.porEndereco(txt); p = r && {lon: r.lon, lat: r.lat}; }
+    const r = p && L0.acharBairro(p.lon, p.lat);
+    if (r && porNome(r.nome)) return escolherLado(lado, porNome(r.nome));
+  } catch (e) {}
+  status("Não achamos esse lugar em Manaus. Tente o nome do bairro.", "erro");
+}
+async function compartilhar() {
+  const url = location.origin + location.pathname + location.hash, st = $("cmp-st");
+  const titulo = document.querySelector(".cmp-t")?.textContent || "Comparação de bairros";
+  if (navigator.share) { try { await navigator.share({title: titulo, text: titulo, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(url); st.textContent = "Link copiado."; return; } catch (e) {} }
+  st.innerHTML = `<input readonly value="${esc(url)}" aria-label="Link da comparação">`;
+  const i = st.querySelector("input"); i.focus(); i.select();
+}
+$("painel").addEventListener("input", e => {
+  const inp = e.target.closest("[data-cmp]"); if (!inp) return;
+  const k = chave(inp.value.trim()), ul = inp.nextElementSibling;
+  const l = k && !L0.ehCep(inp.value) ? filtrar(k) : [];
+  ul.innerHTML = l.map((b, i) => `<li role="option" aria-selected="${i === 0}" data-cmp-n="${esc(b.nome)}"><span>${esc(b.nome)}</span><span class="p">${pct(E(b).chance)}%</span></li>`).join("");
+  ul.classList.toggle("on", l.length > 0);
+});
+$("painel").addEventListener("keydown", e => {
+  const inp = e.target.closest("[data-cmp]"); if (!inp) return;
+  if (e.key === "Escape") inp.nextElementSibling.classList.remove("on");
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const li = inp.nextElementSibling.querySelector("li[aria-selected=true]");
+  const txt = inp.value.trim();
+  if (li && !pareceEndereco(txt)) escolherLado(inp.dataset.cmp, porNome(li.dataset.cmpN));
+  else if (txt) acharLado(inp.dataset.cmp, txt);
+});
+$("painel").addEventListener("focusout", e => {
+  const inp = e.target.closest("[data-cmp]"); if (inp) setTimeout(() => inp.nextElementSibling?.classList.remove("on"), 150);
+});
+$("painel").addEventListener("click", e => {
+  const li = e.target.closest("li[data-cmp-n]");
+  if (li) { escolherLado(li.closest(".cmp-f").querySelector("input").dataset.cmp, porNome(li.dataset.cmpN)); return; }
+  if (e.target.closest("[data-cmp-troca]") && outro && outro !== atual) { const velho = atual, novo = outro; outro = velho; mostrar(novo, {rolar: false}); return; }
+  if (e.target.closest("[data-cmp-share]")) compartilhar();
+});
+$("comparar").addEventListener("click", abrirComparar);
 function periodo(txt) {
   const m = txt.match(/(\d{4})-(\d{2})-\d{2} a (\d{4})-(\d{2})-\d{2}/);
   return m ? `${MESES[+m[2] - 1]}/${m[1]} a ${MESES[+m[4] - 1]}/${m[3]}` : txt;
@@ -1004,7 +1201,7 @@ document.addEventListener("click", e => {
   const nv = e.target.closest("nav a[data-aba]"); if (nv && atual) { aba = nv.dataset.aba; painel(); }
 });
 $("irmapa").addEventListener("click", e => { e.preventDefault(); irMapa(); });
-for (const t of ["meses", "ranking", "metodo"]) $("t-" + t).addEventListener("click", () => { aba = t; painel(); });
+for (const t of ABAS) $("t-" + t).addEventListener("click", () => { aba = t; painel(); });
 $("navbusca").addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: calmo ? "auto" : "smooth"}); setTimeout(() => q.focus(), calmo ? 0 : 450); });
 $("home").addEventListener("click", e => { e.preventDefault(); scrollTo({top: 0, behavior: calmo ? "auto" : "smooth"}); });
 /* "Como funciona" da privacidade abre e fecha com altura animada */
@@ -1021,8 +1218,15 @@ $("privb").addEventListener("click", () => {
    ====================================================================== */
 $("gerado").textContent = `Números das quedas gerados em ${new Date(D.gerado_em).toLocaleDateString("pt-BR")}, com a BDGD 2025. Mudam quando a ANEEL publicar a próxima.`;
 $("olho").textContent = `Manaus · ${hojeTxt}`;
-const pelaHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return h ? B.find(b => slug(b.nome) === h) : null; };
-addEventListener("hashchange", () => { const b = pelaHash(); if (b && b !== atual) mostrar(b); });
+const pelaHash = () => Comparar.lerHash(location.hash, B, slug);
+function abrirHash(h, rolar) {
+  if (!h.a) return false;
+  if (h.b) { outro = h.b; aba = "comparar"; }
+  if (h.a !== atual) mostrar(h.a, {rolar: rolar && !h.b}); else painel();
+  if (h.b) { irAbas(false); setTimeout(() => irAbas(false), 600); }   // de novo depois que as fontes e a animação assentam
+  return true;
+}
+addEventListener("hashchange", () => abrirHash(pelaHash(), true));
 ladoMapa(null);
 pintar();
 if (!calmo) {
@@ -1074,9 +1278,7 @@ if (!calmo) {
   });
 } else document.documentElement.classList.remove("js-anim");
 addEventListener("resize", () => { if (atual) moverInd(); });
-const inicial = pelaHash();
-if (inicial) mostrar(inicial, {rolar: false});
-else { let s = null; try { s = localStorage.getItem("lm-bairro"); } catch (e) {} if (s && porNome(s)) q.value = s; }
+if (!abrirHash(pelaHash(), false)) { let s = null; try { s = localStorage.getItem("lm-bairro"); } catch (e) {} if (s && porNome(s)) q.value = s; }
 if (calmo) $("ag-pc").innerHTML = `${pct(CE.chance)}<small>%</small>`;
 window.buscarPrevisao().then(r => { prev = r; cartaoAgora(); if (atual) tempo(); });
 cartaoAgora();
