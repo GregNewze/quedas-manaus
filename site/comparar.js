@@ -23,6 +23,15 @@
     return `cerca de ${num(Math.round(r * 2) / 2, 1)}× mais chance`;
   }
 
+  // o título em pedaços (cada nome sabe de que lado é, para a página colorir) e o texto inteiro
+  const pronto = o => ({...o, titulo: o.partes.map(x => x.t).join("")});
+
+  // rótulos do eixo do gráfico (1/3, 2/3 e o topo): com 1 casa quando o passo é menor que 1 ponto
+  function rotulosEixo(topo) {
+    const d = topo * 100 / 3 < 1 ? 1 : 0;
+    return [1, 2, 3].map(k => `${(topo * 100 * k / 3).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d})}%`);
+  }
+
   function faixa(r, confianca) {
     const fs = (confianca && confianca.faixas) || [];
     return fs.find(f => r >= f.de && (f.ate == null || r < f.ate)) || null;
@@ -30,7 +39,8 @@
 
   function frase(a, b, confianca) {
     const r = razao(a.chance, b.chance);
-    if (r < QUASE) return {pior: null, razao: r, firme: false, titulo: `${a.nome} e ${b.nome} têm quase a mesma chance de faltar luz`, confianca: ""};
+    if (r < QUASE) return pronto({pior: null, razao: r, firme: false, confianca: "",
+      partes: [{t: a.nome, lado: "a"}, {t: " e "}, {t: b.nome, lado: "b"}, {t: " têm quase a mesma chance de faltar luz"}]});
     const pior = a.chance >= b.chance ? "a" : "b";
     const [p, m] = pior === "a" ? [a, b] : [b, a];
     const f = faixa(r, confianca);
@@ -42,7 +52,9 @@
       : f.mantem < ACASO
         ? `Diferença pequena: no ano seguinte, o pior continuou pior em só ${n} de cada 10 casos, quase como tirar cara ou coroa.`
         : `Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em ${n} de cada 10 casos.`;
-    return {pior, razao: r, firme, titulo: `${p.nome} tem ${vezes(r)} de faltar luz que ${m.nome}`, confianca: conf};
+    const lp = pior, lm = pior === "a" ? "b" : "a";
+    return pronto({pior, razao: r, firme, confianca: conf,
+      partes: [{t: p.nome, lado: lp}, {t: ` tem ${vezes(r)} de faltar luz que `}, {t: m.nome, lado: lm}]});
   }
 
   function lerHash(h, bairros, sl = slug) {
@@ -55,5 +67,5 @@
     return b ? `${sl(a.nome)}/${sl(b.nome)}` : sl(a.nome);
   }
 
-  raiz.Comparar = {razao, vezes, frase, lerHash, hashDe, slug, chave};
+  raiz.Comparar = {razao, vezes, frase, lerHash, hashDe, slug, chave, rotulosEixo};
 })(typeof window !== "undefined" ? window : globalThis);

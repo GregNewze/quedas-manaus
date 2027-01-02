@@ -115,28 +115,36 @@ def estimativas() -> tuple[dict, dict]:
 EST: dict = {}
 
 # Comparador: tamanho da diferença entre dois bairros (pior ÷ melhor), em faixas; a última vai até o infinito.
-FAIXAS_RAZAO = (1.0, 1.25, 1.5, 2.0, 3.0)
+# Abaixo de 1,1× o site diz "quase a mesma chance" e não mostra frase de confiança: esses pares ficam fora.
+FAIXAS_RAZAO = (1.1, 1.25, 1.5, 2.0, 3.0)
 PARES_CONFIANCA = ((2023, 2024), (2024, 2025))
 
 
 def confianca_por_razao(t, pares: tuple[tuple[int, int], ...] = PARES_CONFIANCA) -> dict:
     """Para cada faixa de diferença: em que fração dos pares de bairros o pior num ano continuou pior no
-    seguinte. Empate no 2º ano conta como "não manteve"; bairro com chance 0 em algum ano fica de fora.
-    `t` tem as colunas bairro_nome, ano, chance_dia."""
+    seguinte. Empate no 2º ano conta como "não manteve"; bairro com chance 0 em algum ano fica de fora;
+    pares com diferença < 1,1× só são contados em "quase_iguais". `t` tem as colunas bairro_nome, ano, chance_dia
+    (a chance oficial de cada ano, da BDGD; o site compara a estimativa de vários anos, que varia menos, então
+    a tabela tende a ser conservadora)."""
     from itertools import combinations
     c = t.pivot_table(index="bairro_nome", columns="ano", values="chance_dia")
     cont = [[0, 0] for _ in FAIXAS_RAZAO]                       # [pares, mantém] por faixa
+    quase = 0
     for y1, y2 in pares:
         s = c[[y1, y2]].dropna()
         s = s[(s[y1] > 0) & (s[y2] > 0)]
         for a, b in combinations(s.index, 2):
             pior, melhor = (a, b) if s.at[a, y1] >= s.at[b, y1] else (b, a)
             r = s.at[pior, y1] / s.at[melhor, y1]
+            if r < FAIXAS_RAZAO[0]:
+                quase += 1
+                continue
             i = max(k for k, de in enumerate(FAIXAS_RAZAO) if r >= de)
             cont[i][0] += 1
             cont[i][1] += int(s.at[pior, y2] > s.at[melhor, y2])
     ates = list(FAIXAS_RAZAO[1:]) + [None]
-    return {"anos": [[int(a), int(b)] for a, b in pares],
+    return {"anos": [[int(a), int(b)] for a, b in pares], "base": "chance oficial de cada ano (BDGD)",
+            "quase_iguais": quase,
             "faixas": [{"de": de, "ate": ate, "pares": n, "mantem": round(m / n, 4) if n else None}
                        for de, ate, (n, m) in zip(FAIXAS_RAZAO, ates, cont)]}
 

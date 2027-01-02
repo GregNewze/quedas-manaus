@@ -32,13 +32,13 @@ def tabela(linhas):  # (bairro, ano, chance)
 
 # 1. pipeline ---------------------------------------------------------------------------------
 def test_confianca_conta_pares_e_mantem():
-    t = tabela([("A", 2023, .04), ("B", 2023, .01), ("C", 2023, .011),
+    t = tabela([("A", 2023, .04), ("B", 2023, .01), ("C", 2023, .0112),
                 ("A", 2024, .05), ("B", 2024, .02), ("C", 2024, .019)])
     r = eb.confianca_por_razao(t, ((2023, 2024),))
     f = {x["de"]: x for x in r["faixas"]}
-    # A×B r=4 mantém; A×C r≈3,64 mantém; B×C r=1,1 (C pior) não mantém (C ficou melhor)
+    # A×B r=4 mantém; A×C r≈3,57 mantém; B×C r=1,12 (C pior) não mantém (C ficou melhor)
     assert f[3.0]["pares"] == 2 and f[3.0]["mantem"] == 1.0
-    assert f[1.0]["pares"] == 1 and f[1.0]["mantem"] == 0.0
+    assert f[1.1]["pares"] == 1 and f[1.1]["mantem"] == 0.0
     assert f[3.0]["ate"] is None and r["anos"] == [[2023, 2024]]
 
 
@@ -52,8 +52,9 @@ def test_confianca_ignora_zero_e_empate_nao_mantem():
 
 def test_confianca_real_no_bairros_js():
     c = carregar_js(SITE / "bairros.js")["confianca"]
-    assert [x["de"] for x in c["faixas"]] == [1.0, 1.25, 1.5, 2.0, 3.0]
-    assert sum(x["pares"] for x in c["faixas"]) == 2 * 64 * 63 // 2   # 64 bairros, 2 pares de anos
+    assert [x["de"] for x in c["faixas"]] == [1.1, 1.25, 1.5, 2.0, 3.0]
+    assert sum(x["pares"] for x in c["faixas"]) + c["quase_iguais"] == 2 * 64 * 63 // 2   # 64 bairros, 2 pares de anos
+    assert c["base"] == "chance oficial de cada ano (BDGD)"
     assert c["faixas"][-1]["mantem"] >= c["faixas"][0]["mantem"]      # diferença grande se mantém mais
 
 
@@ -177,3 +178,49 @@ def test_comparador_mostra_busca_no_proprio_bloco_e_rola_ate_a_resposta():
 def test_trocar_bairro_no_comparador_nao_troca_o_bairro_salvo():
     assert "salvar = true" in HTML and "if (salvar) try { localStorage.setItem" in HTML
     assert HTML.count("{rolar: false, salvar: false}") >= 2
+
+
+# 5. pendências da revisão ------------------------------------------------------------------------
+def test_pares_quase_iguais_ficam_fora_das_faixas():
+    t = tabela([("A", 2023, .0200), ("B", 2023, .0190), ("A", 2024, .03), ("B", 2024, .01)])
+    r = eb.confianca_por_razao(t, ((2023, 2024),))
+    assert sum(x["pares"] for x in r["faixas"]) == 0 and r["quase_iguais"] == 1
+
+
+@sem_node
+def test_sem_tabela_sem_frase_de_confianca():
+    f = js("Comparar.frase({nome:'Zona rural',chance:.11},{nome:'Compensa',chance:.02},null)")
+    assert f["confianca"] == "" and f["firme"] is False and f["pior"] == "a"
+
+
+@sem_node
+def test_titulo_em_partes_igual_ao_texto():
+    for a, b in ((".065", ".021"), (".02", ".028"), (".02", ".021")):
+        f = js(f"Comparar.frase({{nome:'X',chance:{a}}},{{nome:'Y',chance:{b}}},BAIRROS.confianca)")
+        assert "".join(p["t"] for p in f["partes"]) == f["titulo"]
+        assert {p.get("lado") for p in f["partes"] if p.get("lado")} == {"a", "b"}
+
+
+def test_pagina_usa_as_partes_do_titulo_e_tira_a_frase_sem_perfil():
+    i = HTML.index("function comparador(")
+    corpo = HTML[i:HTML.index("\nfunction ", i + 1)]
+    assert "f.partes" in corpo and "têm quase a mesma chance" not in corpo
+    assert "a.estimativa && o.estimativa ? D.confianca : null" in corpo
+
+
+def test_hash_simples_sai_da_comparacao():
+    i = HTML.index("function abrirHash(")
+    corpo = HTML[i:HTML.index("\n}", i)]
+    assert "outro = null" in corpo
+
+
+def test_campos_do_comparador_sao_combobox_com_setas():
+    assert 'role="combobox"' in HTML[HTML.index("function campoCmp("):HTML.index("function comparador(")]
+    i = HTML.index('$("painel").addEventListener("keydown"')
+    assert "ArrowDown" in HTML[i:i + 1500]
+
+
+@sem_node
+def test_eixo_nao_repete_rotulo():
+    assert js("[.004,.02,.13].map(Comparar.rotulosEixo)") == [
+        ["0,1%", "0,3%", "0,4%"], ["0,7%", "1,3%", "2,0%"], ["4%", "9%", "13%"]]

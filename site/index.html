@@ -911,7 +911,7 @@ function escreverHash() {
 }
 function campoCmp(lado, b) {
   const rot = lado === "a" ? "Primeiro bairro" : "Segundo bairro";
-  return `<label class="cmp-f ${lado}"><span class="dot"></span><input data-cmp="${lado}" value="${b ? esc(b.nome) : ""}" placeholder="Bairro, endereço ou CEP" autocomplete="off" spellcheck="false" aria-label="${rot}"><ul class="cmp-sug" role="listbox" aria-label="Sugestões"></ul></label>`;
+  return `<label class="cmp-f ${lado}"><span class="dot"></span><input data-cmp="${lado}" value="${b ? esc(b.nome) : ""}" placeholder="Bairro, endereço ou CEP" autocomplete="off" spellcheck="false" aria-label="${rot}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmp-sug-${lado}"><ul class="cmp-sug" id="cmp-sug-${lado}" role="listbox" aria-label="Sugestões"></ul></label>`;
 }
 function comparador(a, seletor) {
   const o = outro && outro !== a ? outro : null;
@@ -919,10 +919,8 @@ function comparador(a, seletor) {
   if (!o) return `<h2>Compare ${esc(a.nome)} com outro bairro</h2>${campos}
     <p class="cmp-vazio">${outro === a ? `Escolha um bairro diferente de ${esc(a.nome)}.` : `Escolha outro bairro para comparar com ${esc(a.nome)}.`}</p>`;
   const xa = {nome: a.nome, chance: E(a).chance}, xb = {nome: o.nome, chance: E(o).chance};
-  const f = Comparar.frase(xa, xb, D.confianca);
-  const nA = `<span class="ca">${esc(a.nome)}</span>`, nB = `<span class="cb">${esc(o.nome)}</span>`;
-  const titulo = f.pior === null ? `${nA} e ${nB} têm quase a mesma chance de faltar luz`
-    : f.pior === "a" ? `${nA} tem ${Comparar.vezes(f.razao)} de faltar luz que ${nB}` : `${nB} tem ${Comparar.vezes(f.razao)} de faltar luz que ${nA}`;
+  const f = Comparar.frase(xa, xb, a.estimativa && o.estimativa ? D.confianca : null);   // sem perfil de vários anos, sem frase de confiança
+  const titulo = f.partes.map(x => x.lado ? `<span class="c${x.lado}">${esc(x.t)}</span>` : esc(x.t)).join("");
   const top = Math.max(xa.chance, xb.chance, CE.chance), mdL = (100 * CE.chance / top).toFixed(1);
   const barra = (lado, x) => `<div class="l ${lado}"><span class="n">${esc(x.nome)}</span><span class="tr"><i style="width:${(100 * x.chance / top).toFixed(1)}%"></i><b class="md" style="left:${mdL}%"></b></span><span class="v"><b>${pct(x.chance)}%</b><span class="pd"> por dia</span> · 1 dia a cada ${Math.round(1 / x.chance)}</span></div>`;
   const ya = a.anos[ano], yb = o.anos[ano];
@@ -948,7 +946,7 @@ function comparador(a, seletor) {
     </div>
     <p class="cmp-fo">Chance por dia: estimativa feita com os anos de ${anosPerfil}. Quedas, horas e casas sem queda: registro oficial da ANEEL em ${ano}.</p>
     <div class="cmp-m"><h3>Mês a mês</h3>${seletor}
-      <div class="gf">${[1, 2, 3].map(k => `<span class="ey" style="top:${(100 - k * 100 / 3).toFixed(1)}%">${pct(topo * k / 3, 0)}%</span>`).join("")}
+      <div class="gf">${Comparar.rotulosEixo(topo).map((r, k) => `<span class="ey" style="top:${(100 - (k + 1) * 100 / 3).toFixed(1)}%">${r}</span>`).join("")}
       <svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Chance de faltar luz em cada mês de ${ano}, nos dois bairros">
         ${[0, 1, 2, 3].map(k => `<line class="gr" x1="0" y1="${180 - k * 60}" x2="600" y2="${180 - k * 60}"/>`).join("")}
         <clipPath id="cmp-rc"><rect x="-10" y="-10" width="620" height="200"/></clipPath>
@@ -1003,12 +1001,23 @@ $("painel").addEventListener("input", e => {
   const inp = e.target.closest("[data-cmp]"); if (!inp) return;
   const k = chave(inp.value.trim()), ul = inp.nextElementSibling;
   const l = k && !L0.ehCep(inp.value) ? filtrar(k) : [];
-  ul.innerHTML = l.map((b, i) => `<li role="option" aria-selected="${i === 0}" data-cmp-n="${esc(b.nome)}"><span>${esc(b.nome)}</span><span class="p">${pct(E(b).chance)}%</span></li>`).join("");
+  const lado = inp.dataset.cmp;
+  ul.innerHTML = l.map((b, i) => `<li role="option" id="cmp-op-${lado}-${i}" aria-selected="${i === 0}" data-cmp-n="${esc(b.nome)}"><span>${esc(b.nome)}</span><span class="p">${pct(E(b).chance)}%</span></li>`).join("");
   ul.classList.toggle("on", l.length > 0);
+  inp.setAttribute("aria-expanded", l.length > 0);
+  inp.setAttribute("aria-activedescendant", l.length ? `cmp-op-${lado}-0` : "");
 });
 $("painel").addEventListener("keydown", e => {
   const inp = e.target.closest("[data-cmp]"); if (!inp) return;
-  if (e.key === "Escape") inp.nextElementSibling.classList.remove("on");
+  const ul = inp.nextElementSibling, lis = [...ul.querySelectorAll("li")];
+  if (e.key === "Escape") { ul.classList.remove("on"); inp.setAttribute("aria-expanded", "false"); }
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && lis.length) {
+    e.preventDefault();
+    const i = lis.findIndex(li => li.getAttribute("aria-selected") === "true");
+    const j = (i + (e.key === "ArrowDown" ? 1 : lis.length - 1)) % lis.length;
+    lis.forEach((li, k) => li.setAttribute("aria-selected", k === j));
+    inp.setAttribute("aria-activedescendant", lis[j].id); ul.classList.add("on"); inp.setAttribute("aria-expanded", "true");
+  }
   if (e.key !== "Enter") return;
   e.preventDefault();
   const li = inp.nextElementSibling.querySelector("li[aria-selected=true]");
@@ -1229,6 +1238,7 @@ const pelaHash = () => Comparar.lerHash(location.hash, B, slug);
 function abrirHash(h, rolar) {
   if (!h.a) return false;
   if (h.b) { outro = h.b; aba = "comparar"; }
+  else { outro = null; if (aba === "comparar") aba = "meses"; }
   if (h.a !== atual) mostrar(h.a, {rolar: rolar && !h.b}); else painel();
   if (h.b) { irAbas(false); setTimeout(() => irAbas(false), 600); }   // de novo depois que as fontes e a animação assentam
   return true;
