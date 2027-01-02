@@ -268,6 +268,9 @@ th{font:12px var(--mono);color:var(--g);font-weight:400}
 .cmp-tr:hover{color:var(--k);border-color:var(--k)}
 .cmp-tr svg{width:18px;height:18px}
 .cmp-vazio{color:var(--g);margin-top:18px}
+.cmp-bs{font-size:14px;color:var(--g);margin-top:8px;min-height:0}
+.cmp-bs:empty{display:none}
+.cmp-bs.erro{color:#b3261e}
 .cmp-t{margin-top:30px;max-width:24ch}
 .cmp-c{color:var(--g);margin-top:8px;max-width:62ch}
 .cmp-c.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:8px;vertical-align:1px}
@@ -707,7 +710,7 @@ function casas(b) {
     .to(apag, {keyframes: [{backgroundColor: "#050505", duration: .06}, {backgroundColor: "#548cff", duration: .06}, {backgroundColor: "#050505", duration: .08}, {backgroundColor: "#8fb2ff", duration: .05}, {backgroundColor: "#050505", duration: .1}], stagger: .12}, "+=.15");
 }
 
-function mostrar(b, {rolar = true, origem = null} = {}) {
+function mostrar(b, {rolar = true, origem = null, salvar = true} = {}) {
   if (!b) return;
   const troca = atual && atual !== b;
   atual = b;
@@ -749,7 +752,7 @@ function mostrar(b, {rolar = true, origem = null} = {}) {
     gsap.fromTo(".logo .ap", {fillOpacity: 1}, {fillOpacity: .25, duration: .09, repeat: 3, yoyo: true, ease: "none"});   // a metade apagada pisca: luz que cai e volta
   }
   numerosKpi(); apagao();
-  try { localStorage.setItem("lm-bairro", b.nome); } catch (e) {}
+  if (salvar) try { localStorage.setItem("lm-bairro", b.nome); } catch (e) {}
   if (rolar) $("res").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
 }
 
@@ -912,7 +915,7 @@ function campoCmp(lado, b) {
 }
 function comparador(a, seletor) {
   const o = outro && outro !== a ? outro : null;
-  const campos = `<div class="cmp-campos">${campoCmp("a", a)}<button type="button" class="cmp-tr" data-cmp-troca aria-label="Inverter os dois bairros"${o ? "" : " disabled"}>${TROCA}</button>${campoCmp("b", o)}</div>`;
+  const campos = `<div class="cmp-campos">${campoCmp("a", a)}<button type="button" class="cmp-tr" data-cmp-troca aria-label="Inverter os dois bairros"${o ? "" : " disabled"}>${TROCA}</button>${campoCmp("b", o)}</div><p class="cmp-bs" id="cmp-busca" role="status"></p>`;
   if (!o) return `<h2>Compare ${esc(a.nome)} com outro bairro</h2>${campos}
     <p class="cmp-vazio">${outro === a ? `Escolha um bairro diferente de ${esc(a.nome)}.` : `Escolha outro bairro para comparar com ${esc(a.nome)}.`}</p>`;
   const xa = {nome: a.nome, chance: E(a).chance}, xb = {nome: o.nome, chance: E(o).chance};
@@ -969,12 +972,16 @@ function abrirComparar() {
 function escolherLado(lado, b) {
   if (!b) return;
   if (lado === "b") { outro = b; painel(); }
-  else mostrar(b, {rolar: false});
+  else mostrar(b, {rolar: false, salvar: false});
+  document.activeElement?.blur?.();   // fecha o teclado do celular antes de rolar
+  irAbas();
 }
+function cmpStatus(txt, erro = false) { const el = $("cmp-busca"); if (el) { el.innerHTML = txt; el.classList.toggle("erro", erro); } }
 async function acharLado(lado, txt) {
-  const st = $("cmp-st") || null, k = chave(txt);
+  const k = chave(txt);
   const b = k && !L0.ehCep(txt) && !pareceEndereco(txt) ? filtrar(k)[0] : null;
   if (b) return escolherLado(lado, b);
+  cmpStatus(`<span class="gira"></span>Procurando o lugar no mapa…`);
   try {
     let p = null;
     if (L0.ehCep(txt)) { const r = await L0.porCep(txt); p = r.ponto; if (!p && r.bairroCep) { const kb = chave(r.bairroCep); const x = B.find(y => chave(y.nome) === kb || y.busca.includes(kb)); if (x) return escolherLado(lado, x); } }
@@ -982,7 +989,7 @@ async function acharLado(lado, txt) {
     const r = p && L0.acharBairro(p.lon, p.lat);
     if (r && porNome(r.nome)) return escolherLado(lado, porNome(r.nome));
   } catch (e) {}
-  status("Não achamos esse lugar em Manaus. Tente o nome do bairro.", "erro");
+  cmpStatus("Não achamos esse lugar em Manaus. Tente o nome do bairro.", true);
 }
 async function compartilhar() {
   const url = location.origin + location.pathname + location.hash, st = $("cmp-st");
@@ -1015,7 +1022,7 @@ $("painel").addEventListener("focusout", e => {
 $("painel").addEventListener("click", e => {
   const li = e.target.closest("li[data-cmp-n]");
   if (li) { escolherLado(li.closest(".cmp-f").querySelector("input").dataset.cmp, porNome(li.dataset.cmpN)); return; }
-  if (e.target.closest("[data-cmp-troca]") && outro && outro !== atual) { const velho = atual, novo = outro; outro = velho; mostrar(novo, {rolar: false}); return; }
+  if (e.target.closest("[data-cmp-troca]") && outro && outro !== atual) { const velho = atual, novo = outro; outro = velho; mostrar(novo, {rolar: false, salvar: false}); irAbas(); return; }
   if (e.target.closest("[data-cmp-share]")) compartilhar();
 });
 $("comparar").addEventListener("click", abrirComparar);

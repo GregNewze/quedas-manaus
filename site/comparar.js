@@ -9,7 +9,7 @@
   const slug = s => chave(s).toLowerCase().replace(/ /g, "-");
   const num = (x, d) => Number(x).toLocaleString("pt-BR", {maximumFractionDigits: d});
 
-  const QUASE = 1.1, DOBRO_DE = 1.7, VEZES_DE = 1.9, CONFIA = 0.8;
+  const QUASE = 1.1, DOBRO_DE = 1.7, VEZES_DE = 1.9, CONFIA = 0.8, ACASO = 0.6;
 
   function razao(cA, cB) {
     const hi = Math.max(cA, cB), lo = Math.max(Math.min(cA, cB), 1e-9);
@@ -34,11 +34,14 @@
     const pior = a.chance >= b.chance ? "a" : "b";
     const [p, m] = pior === "a" ? [a, b] : [b, a];
     const f = faixa(r, confianca);
-    // a frase sempre diz o número do teste; abaixo de 8 em 10 ela avisa, sem desmentir o título
-    const n = f && f.mantem != null ? Math.round(f.mantem * 10) : null, firme = n != null && f.mantem >= CONFIA;
+    // a frase sempre diz o número do teste, arredondado para baixo (nunca parece mais firme do que é);
+    // abaixo de 8 em 10 ela avisa, e perto de 5 em 10 diz que é quase cara ou coroa
+    const n = f && f.mantem != null ? Math.floor(f.mantem * 10 + 1e-9) : null, firme = n != null && f.mantem >= CONFIA;
     const conf = n == null ? "" : firme
       ? `Diferenças desse tamanho se repetiram no ano seguinte em ${n} de cada 10 casos.`
-      : `Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em ${n} de cada 10 casos.`;
+      : f.mantem < ACASO
+        ? `Diferença pequena: no ano seguinte, o pior continuou pior em só ${n} de cada 10 casos, quase como tirar cara ou coroa.`
+        : `Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em ${n} de cada 10 casos.`;
     return {pior, razao: r, firme, titulo: `${p.nome} tem ${vezes(r)} de faltar luz que ${m.nome}`, confianca: conf};
   }
 

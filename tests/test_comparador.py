@@ -149,3 +149,31 @@ def test_media_de_manaus_e_fonte_no_comparador():
     i = HTML.index("function comparador(")
     bloco = HTML[i:HTML.index("\nfunction ", i + 1)]
     assert "Média de Manaus" in bloco and "estimativa" in bloco and "oficial" in bloco
+
+
+# 4. correções da revisão final ----------------------------------------------------------------
+@sem_node
+def test_numero_arredonda_para_baixo_e_quase_acaso():
+    conf = {"faixas": [{"de": 1.0, "ate": 1.25, "mantem": 0.5551}, {"de": 1.25, "ate": 1.5, "mantem": 0.7103},
+                       {"de": 1.5, "ate": 2.0, "mantem": 0.7911}, {"de": 2.0, "ate": 3.0, "mantem": 0.8863},
+                       {"de": 3.0, "ate": None, "mantem": 0.9604}]}
+    c = json.dumps(conf)
+    f = js(f"Comparar.frase({{nome:'A',chance:.065}},{{nome:'B',chance:.037}},{c})")   # 1,76×: 0,79 não vira "8 de 10"
+    assert f["confianca"] == "Nem sempre se repete: diferenças desse tamanho se mantiveram no ano seguinte em 7 de cada 10 casos."
+    g = js(f"Comparar.frase({{nome:'A',chance:.023}},{{nome:'B',chance:.02}},{c})")    # 1,15×: 0,555 é quase cara ou coroa
+    assert g["confianca"] == "Diferença pequena: no ano seguinte, o pior continuou pior em só 5 de cada 10 casos, quase como tirar cara ou coroa."
+    assert g["firme"] is False
+
+
+def test_comparador_mostra_busca_no_proprio_bloco_e_rola_ate_a_resposta():
+    i = HTML.index("async function acharLado(")
+    corpo = HTML[i:HTML.index("\nasync function ", i + 1)]
+    assert "status(" not in corpo and "cmpStatus(" in corpo and "Procurando" in corpo
+    assert 'id="cmp-busca"' in HTML
+    j = HTML.index("function escolherLado(")
+    assert "irAbas(" in HTML[j:HTML.index("\n}", j)]
+
+
+def test_trocar_bairro_no_comparador_nao_troca_o_bairro_salvo():
+    assert "salvar = true" in HTML and "if (salvar) try { localStorage.setItem" in HTML
+    assert HTML.count("{rolar: false, salvar: false}") >= 2
